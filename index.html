@@ -1204,7 +1204,7 @@ th {
  <strong>DJ / Reception Host</strong>
  <span class="badge option-ready">1 option · ₱6,000</span>
  </span>
- <small>DJ Divine Grace, ₱6,000 · Mama Mia’s traditional host, ₱4,000</small>
+ <small>DJ Divine Grace, ₱6,000 · Mama Mia’s traditional host, ₱4,000 plus transportation</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1578,7 +1578,8 @@ th {
   <b>Option 2 · Mama Mia’s traditional host</b>
   <div class="venue-price">₱4,000</div>
   <p><b>Supplier category:</b> Traditional reception host, offered by Mama Mia’s Event &amp; Catering Service. This is added on top of the ₱50,000 bundle.</p>
-  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Program coverage and hours, language used, whether music and sound equipment are included, transportation fee, and availability for the wedding date.</p>
+  <p><b>Transportation:</b> Additional ₱500 to ₱1,000. Our total uses ₱1,000 to be safe.</p>
+  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Program coverage and hours, language used, whether music and sound equipment are included, exact transportation fee, and availability for the wedding date.</p>
  </div>
  </div>
 
@@ -1861,7 +1862,7 @@ th {
  <tr>
  <td><b>Other key suppliers</b></td>
  <td><span class="badge pending">To discuss</span></td>
- <td>DJ / host: DJ Divine Grace, ₱6,000, or Mama Mia’s traditional host, ₱4,000. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Coordinator: Party Box, ₱25,000. Still to shortlist: florist</td>
+ <td>DJ / host: DJ Divine Grace, ₱6,000, or Mama Mia’s traditional host, ₱4,000 plus ₱500 to ₱1,000 transportation. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Coordinator: Party Box, ₱25,000. Still to shortlist: florist</td>
  </tr>
  <tr>
  <td><b>Task owners &amp; booking dates</b></td>
@@ -2017,7 +2018,7 @@ th {
  </label>
  <label class="pick-row">
  <input type="radio" name="dj" value="mamamia">
- <span class="pick-name">Mama Mia’s traditional host<small>Host only · Ask if music is included</small></span>
+ <span class="pick-name">Mama Mia’s traditional host<small>Host only · Plus ₱500 to ₱1,000 transportation</small></span>
  <span class="pick-price">₱4,000</span>
  </label>
  </fieldset>
@@ -2263,6 +2264,7 @@ function updateTotal() {
  if (picked) addLine((group === 'set' ? 'The First Islatel · ' : '') + picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
  });
 
+ if (choiceForm.elements.dj.value === 'mamamia') addLine('Host transportation (₱500 to ₱1,000)', 1000); // highest estimate
  if (mamaMia) {
  addIncluded('Church styling');
  addIncluded('Church coordinator');
