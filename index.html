@@ -775,6 +775,21 @@ th {
 .price-list .bundle { border-bottom: 0; color: var(--green); }
 .pick-row[hidden], .pick[hidden] { display: none; }
 
+.top-actions button { white-space: nowrap; }
+@media (max-width: 480px) { .top-actions { gap: 6px; } .top-actions button { padding: 8px 6px; } }
+.tally-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.tally-help { margin: 0 0 12px; text-align: center; color: #fff; font-size: 13px; }
+#tally { overflow-y: auto; align-items: flex-start; }
+#tally .lightbox-inner { margin: auto; width: 100%; max-width: 560px; }
+#tally-img { display: block; width: 100%; height: auto; max-height: none; border-radius: 12px; }
+.hide-costs .cost-grid input { color: transparent; }
+@media print {
+ body.print-tally .deck { display: none; }
+ body.print-tally #tally { display: block !important; position: static; padding: 0; background: #fff; }
+ body.print-tally .tally-actions, body.print-tally .tally-help { display: none; }
+ body.print-tally #tally-img { max-width: 170mm; margin: 0 auto; }
+}
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -859,7 +874,8 @@ th {
  <div class="top-actions">
  <button class="alt" onclick="openAll()">Expand all</button>
  <button class="alt" onclick="closeAll()">Close all</button>
- <button onclick="window.print()">Print / Save PDF</button>
+ <button class="alt cost-toggle" aria-pressed="false" onclick="toggleCosts()">Hide costs</button>
+ <button onclick="openTally()">Save / Print</button>
  </div>
  </div>
 </nav>
@@ -2096,6 +2112,7 @@ th {
  <div class="result-total" aria-live="polite"><span id="result-label">Total</span><strong id="result-total">₱0</strong></div>
 
  <p class="muted" style="margin-top:14px;">Your choices are saved only on this device. Confirm final prices with each supplier before booking. <button type="button" class="alt" id="clear-choice">Clear choices</button></p>
+ <div class="tally-actions" style="justify-content:flex-start;"><button type="button" onclick="openTally()">Save / Print our list</button> <button type="button" class="alt cost-toggle" aria-pressed="false" onclick="toggleCosts()">Hide costs</button></div>
 
  <div class="footer">
  <span>Family discussion draft</span>
@@ -2110,6 +2127,19 @@ th {
  <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
  <img id="lightbox-img" src="" alt="">
  <div class="lightbox-caption" id="lightbox-caption"></div>
+ </div>
+</div>
+
+<div class="lightbox" id="tally" role="dialog" aria-modal="true" aria-label="Our selected options" onclick="closeTally()">
+ <div class="lightbox-inner" onclick="event.stopPropagation()">
+ <div class="tally-actions">
+ <button type="button" onclick="saveTally()">Save image</button>
+ <button type="button" class="alt" onclick="printTally()">Print</button>
+ <button type="button" class="alt cost-toggle" aria-pressed="false" onclick="toggleCosts()">Hide costs</button>
+ <button type="button" class="alt" onclick="closeTally()">Close</button>
+ </div>
+ <p class="tally-help">If nothing happens, press and hold the picture to save it, or open this page in Chrome.</p>
+ <img id="tally-img" alt="List of our selected options">
  </div>
 </div>
 
@@ -2207,6 +2237,7 @@ const choiceForm = document.getElementById('choice-form');
 const peso = n => '₱' + n.toLocaleString('en-PH');
 
 let wasBundle = false;
+let tally = {}; // what the saved list shows
 
 function updateTotal() {
  const lines = document.getElementById('result-lines');
@@ -2214,6 +2245,7 @@ function updateTotal() {
  lines.textContent = '';
  notes.textContent = '';
  let total = 0;
+ const items = [];
  const addLine = (name, amount) => {
  const row = document.createElement('div');
  row.className = 'result-line';
@@ -2223,11 +2255,13 @@ function updateTotal() {
  price.textContent = peso(amount);
  row.append(label, price);
  lines.append(row);
+ items.push({ name, amount });
  total += amount;
  };
  const addIncluded = name => {
  addLine(name, 0);
  lines.lastElementChild.querySelector('b').textContent = 'Included';
+ items[items.length - 1].included = true;
  };
  const addNote = text => {
  const p = document.createElement('p');
@@ -2303,8 +2337,154 @@ function updateTotal() {
  if (mamaMia && choiceForm.elements.coord.value === 'partybox') addNote('Mama Mia’s already includes a church coordinator. Check if Party Box is still needed.');
  if (venue && !islatel && styling !== 'none' && !mamaMia && styling !== 'mmvenue') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
  document.getElementById('result-label').textContent = !venue || (islatel && !feno) || missing.length ? 'Total so far' : 'Total';
- document.getElementById('result-total').textContent = peso(total);
+  document.getElementById('result-total').textContent = peso(total);
+ tally = { items: items.filter(item => item.amount || item.included), missing, total, label: document.getElementById('result-label').textContent };
+ applyCosts();
 }
+
+/* Hide costs: masks every peso amount on the page and restores it when turned off */
+const COST_KEY = 'wedding-hide-costs';
+const PESO_AMOUNT = /₱\d[\d,]*/g;
+const originalText = new Map();
+let costsHidden = false;
+try { costsHidden = localStorage.getItem(COST_KEY) === '1'; } catch (e) {}
+
+function applyCosts() {
+ originalText.forEach((text, node) => { if (node.isConnected) node.nodeValue = text; });
+ originalText.clear();
+ if (costsHidden) {
+ const walker = document.createTreeWalker(document.querySelector('.deck'), NodeFilter.SHOW_TEXT);
+ while (walker.nextNode()) {
+ const node = walker.currentNode;
+ const masked = node.nodeValue.replace(PESO_AMOUNT, '₱•••');
+ if (masked !== node.nodeValue) {
+ originalText.set(node, node.nodeValue);
+ node.nodeValue = masked;
+ }
+ }
+ }
+ document.body.classList.toggle('hide-costs', costsHidden);
+ document.querySelectorAll('.cost-toggle').forEach(button => {
+ button.textContent = costsHidden ? 'Show costs' : 'Hide costs';
+ button.setAttribute('aria-pressed', costsHidden);
+ });
+}
+
+function toggleCosts() {
+ costsHidden = !costsHidden;
+ try { localStorage.setItem(COST_KEY, costsHidden ? '1' : '0'); } catch (e) {}
+ applyCosts();
+ if (document.getElementById('tally').classList.contains('active')) drawTally();
+}
+
+/* Save / Print: draws the chosen options as one picture, which also works inside in-app browsers */
+let tallyFile = null;
+function drawTally() {
+ const canvas = document.createElement('canvas');
+ const ctx = canvas.getContext('2d');
+ const W = 1080, PAD = 72, FONT = 'Arial, sans-serif';
+ const wrap = (text, font, width) => {
+ ctx.font = font;
+ const rows = [''];
+ text.split(' ').forEach(word => {
+ const next = (rows[rows.length - 1] + ' ' + word).trim();
+ if (ctx.measureText(next).width > width && rows[rows.length - 1]) rows.push(word);
+ else rows[rows.length - 1] = next;
+ });
+ return rows;
+ };
+ const itemFont = '34px ' + FONT, noteFont = '28px ' + FONT;
+ const items = tally.items.map(item => ({
+ rows: wrap(costsHidden ? item.name.replace(/ \(₱[^)]*\)/, '') : item.name, itemFont, W - PAD * 2 - (costsHidden ? 0 : 240)),
+ price: item.included ? 'Included' : peso(item.amount)
+ }));
+ const notes = tally.missing.length ? wrap((costsHidden ? 'Still to arrange: ' : 'No price yet: ') + tally.missing.join(', ') + '.', noteFont, W - PAD * 2) : [];
+ const empty = !items.length;
+ const listHeight = empty ? 90 : items.reduce((sum, item) => sum + item.rows.length * 44 + 36, 0);
+ canvas.width = W;
+ canvas.height = 250 + listHeight + (costsHidden ? 20 : 170) + (notes.length ? notes.length * 40 + 30 : 0) + 100;
+
+ ctx.fillStyle = '#fffdfa';
+ ctx.fillRect(0, 0, W, canvas.height);
+ ctx.fillStyle = '#4f6c58';
+ ctx.fillRect(0, 0, W, 16);
+ ctx.textBaseline = 'top';
+ ctx.fillStyle = '#2f2722';
+ ctx.font = '700 58px Georgia, serif';
+ ctx.fillText('Our Wedding Plan', PAD, 76);
+ ctx.fillStyle = '#6f625a';
+ ctx.font = noteFont;
+ ctx.fillText('Selected options · ' + new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' }), PAD, 156);
+
+ let y = 230;
+ if (empty) {
+ ctx.font = itemFont;
+ ctx.fillText('No options chosen yet.', PAD, y + 18);
+ y += 90;
+ }
+ items.forEach(item => {
+ ctx.fillStyle = '#e4d9cd';
+ ctx.fillRect(PAD, y, W - PAD * 2, 2);
+ ctx.fillStyle = '#2f2722';
+ ctx.font = itemFont;
+ item.rows.forEach((row, n) => ctx.fillText(row, PAD, y + 20 + n * 44));
+ if (!costsHidden) {
+ ctx.font = '700 34px ' + FONT;
+ ctx.textAlign = 'right';
+ ctx.fillText(item.price, W - PAD, y + 20);
+ ctx.textAlign = 'left';
+ }
+ y += item.rows.length * 44 + 36;
+ });
+ y += 20;
+ if (!costsHidden) {
+ ctx.fillStyle = '#4f6c58';
+ ctx.fillRect(PAD, y, W - PAD * 2, 110);
+ ctx.fillStyle = '#ffffff';
+ ctx.font = '700 36px ' + FONT;
+ ctx.fillText(tally.label, PAD + 32, y + 38);
+ ctx.font = '700 52px ' + FONT;
+ ctx.textAlign = 'right';
+ ctx.fillText(peso(tally.total), W - PAD - 32, y + 30);
+ ctx.textAlign = 'left';
+ y += 150;
+ }
+ ctx.fillStyle = '#8a6530';
+ ctx.font = noteFont;
+ notes.forEach((row, n) => ctx.fillText(row, PAD, y + n * 40));
+ if (notes.length) y += notes.length * 40 + 30;
+ ctx.fillStyle = '#6f625a';
+ ctx.font = '24px ' + FONT;
+ ctx.fillText(costsHidden ? 'Family discussion draft' : 'Venue and catering for 100 guests · Confirm final prices with suppliers', PAD, y + 8);
+
+ document.getElementById('tally-img').src = canvas.toDataURL('image/png');
+ tallyFile = null;
+ canvas.toBlob(blob => { tallyFile = new File([blob], 'our-wedding-plan.png', { type: 'image/png' }); }, 'image/png');
+}
+
+function openTally() {
+ drawTally();
+ document.getElementById('tally').classList.add('active');
+}
+function closeTally() {
+ document.getElementById('tally').classList.remove('active');
+}
+async function saveTally() {
+ if (tallyFile && navigator.canShare && navigator.canShare({ files: [tallyFile] })) {
+ try { await navigator.share({ files: [tallyFile] }); return; }
+ catch (e) { if (e.name === 'AbortError') return; }
+ }
+ const link = document.createElement('a');
+ link.href = document.getElementById('tally-img').src;
+ link.download = 'our-wedding-plan.png';
+ link.click();
+}
+function printTally() {
+ document.body.classList.add('print-tally');
+ window.print();
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('print-tally'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTally(); });
 
 function saveChoices() {
  try { localStorage.setItem(CHOICE_KEY, JSON.stringify(Object.fromEntries(new FormData(choiceForm)))); } catch (e) {}
