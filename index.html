@@ -1204,7 +1204,7 @@ th {
  <strong>DJ / Reception Host</strong>
  <span class="badge option-ready">1 option · ₱6,000</span>
  </span>
- <small>DJ Divine Grace · DJ and hosting option · No additional transportation fee</small>
+ <small>DJ Divine Grace, ₱6,000 · Mama Mia’s traditional host, ₱4,000</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1565,7 +1565,7 @@ th {
  <div class="panel" id="host">
  <div class="panel-header">
  <h3>DJ / Reception Host Options</h3>
- <span class="badge option-ready">1 option added</span>
+ <span class="badge option-ready">2 options added</span>
  </div>
  <div class="option">
   <b>Option 1 · DJ Divine Grace</b>
@@ -1573,6 +1573,12 @@ th {
   <p><b>Supplier category:</b> DJ / reception host (emcee).</p>
   <p><b>Transportation:</b> No additional transportation fee — supplier is near the venue.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Whether the ₱6,000 covers DJ performance and hosting together, program coverage/duration, sound equipment, music requests, and availability for the wedding date.</p>
+ </div>
+ <div class="option">
+  <b>Option 2 · Mama Mia’s traditional host</b>
+  <div class="venue-price">₱4,000</div>
+  <p><b>Supplier category:</b> Traditional reception host, offered by Mama Mia’s Event &amp; Catering Service. This is added on top of the ₱50,000 bundle.</p>
+  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Program coverage and hours, language used, whether music and sound equipment are included, transportation fee, and availability for the wedding date.</p>
  </div>
  </div>
 
@@ -1855,7 +1861,7 @@ th {
  <tr>
  <td><b>Other key suppliers</b></td>
  <td><span class="badge pending">To discuss</span></td>
- <td>DJ / host: DJ Divine Grace, ₱6,000. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Coordinator: Party Box, ₱25,000. Still to shortlist: florist</td>
+ <td>DJ / host: DJ Divine Grace, ₱6,000, or Mama Mia’s traditional host, ₱4,000. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Coordinator: Party Box, ₱25,000. Still to shortlist: florist</td>
  </tr>
  <tr>
  <td><b>Task owners &amp; booking dates</b></td>
@@ -2008,6 +2014,11 @@ th {
  <input type="radio" name="dj" value="divine">
  <span class="pick-name">DJ Divine Grace<small>No additional transportation fee</small></span>
  <span class="pick-price">₱6,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="dj" value="mamamia">
+ <span class="pick-name">Mama Mia’s traditional host<small>Host only · Ask if music is included</small></span>
+ <span class="pick-price">₱4,000</span>
  </label>
  </fieldset>
 
@@ -2186,7 +2197,7 @@ const PRICES = {
  set: { a: 59500, b: 59500, c: 64500, d: 69500, e: 74500, f: 79500, g: 79500 }, // The First Islatel: venue + catering
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000, mmvenue: 30000, mamamia: 50000 },
  churchpkg: { none: 0, mamamia: 15000 },
- dj: { none: 0, divine: 6000 },
+ dj: { none: 0, divine: 6000, mamamia: 4000 },
  coord: { none: 0, partybox: 25000, mamamia: 12000 }
 };
 const PHOTO_PRICES = { intimate: 11000, cherish: 15000, heartfelt: 23000, lumiere: 21000, signature: 25000, timeless: 35000, celestial: 48000, prelude: 19000, reminisce: 23000, keepsake: 29000, classic: 39000, essential: 43000, evermore: 52000, heirloom: 60000 };
