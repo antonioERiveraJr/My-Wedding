@@ -753,6 +753,9 @@ th {
 .venue-photo.portrait { max-width: 340px; aspect-ratio: 3 / 4; }
 .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
 .photo-grid .media-frame { aspect-ratio: 16 / 9; }
+.photo-grid.tall { margin-top: 12px; }
+.photo-grid.tall .media-frame { aspect-ratio: 1; }
+.photo-grid.tall.three .media-frame { aspect-ratio: 4 / 5; }
 .photo-grid.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .photo-grid, .photo-grid.three { grid-template-columns: 1fr; } }
 
@@ -1052,6 +1055,24 @@ th {
  <div class="option">
   <b>Option 1 · Mama Mia’s Event &amp; Catering Service</b>
   <div class="venue-price">₱50,000 bundle</div>
+  <div class="photo-grid tall three">
+   <div class="media-frame">
+    <img src="assets/mama-mia-church-1.jpg" loading="lazy" alt="Mama Mia’s – church aisle with flower stands" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Mama Mia’s</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
+   <div class="media-frame">
+    <img src="assets/mama-mia-church-2.jpg" loading="lazy" alt="Mama Mia’s – church entrance arch with ferns and flowers" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Mama Mia’s</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
+   <div class="media-frame">
+    <img src="assets/mama-mia-church-3.jpg" loading="lazy" alt="Mama Mia’s – church aisle with drapes and flower stands" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Mama Mia’s</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
+  </div>
+  <p class="muted">Sample work from past events. Confirm which setup the ₱50,000 bundle covers.</p>
   <p><b>Church styling</b> is included in one bundle price, together with venue styling and a church coordinator.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms.</p>
  </div>
@@ -1508,6 +1529,19 @@ th {
    </span>
   </summary>
   <div class="choice-body">
+  <div class="photo-grid tall">
+   <div class="media-frame">
+    <img src="assets/mama-mia-venue-1.jpg" loading="lazy" alt="Mama Mia’s – reception stage and couple’s seat" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Mama Mia’s</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
+   <div class="media-frame">
+    <img src="assets/mama-mia-venue-2.jpg" loading="lazy" alt="Mama Mia’s – reception entrance arch" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Mama Mia’s</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
+  </div>
+  <p class="muted">Sample work from past events. Confirm which setup the ₱50,000 bundle covers.</p>
    <ul>
     <li>Venue stylist</li>
     <li>Church stylist</li>
