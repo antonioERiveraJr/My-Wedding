@@ -769,6 +769,9 @@ th {
 .pick-name { flex: 1; min-width: 0; }
 .pick-name small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .pick-price { font-weight: 700; white-space: nowrap; }
+.set-list { margin: 0; padding: 12px 15px 14px 34px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+.pick select { width: 100%; padding: 12px; font: inherit; font-size: 16px; color: var(--ink); border: 1px solid #cbb7a7; border-radius: 9px; background: #fff; }
+#photopkg-info { margin: 8px 0 0; }
 .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
 .cost-grid label { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
 .cost-grid input {
@@ -1488,9 +1491,141 @@ th {
  <div class="panel" id="photo">
  <div class="panel-header">
  <h3>Photo / video options</h3>
- <span class="badge pending">Open for quotes</span>
+ <span class="badge option-ready">1 quotation</span>
  </div>
- <div class="option"><b>Option 1:</b> [Studio / supplier, coverage hours, raw + edited photos / highlight video, price]</div>
+ <details open class="catering-choice">
+  <summary>
+   <span>
+    <span class="choice-name">Option 1 · Gius Emmanuel Photography</span>
+    <span class="choice-sub">2027 rates · Hair and makeup for bride and groom included in every package</span>
+    <span class="choice-price">₱11,000 to ₱60,000 · Transportation separate</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <p>Tap a package to see what is included. The supplier says packages can be customized.</p>
+   <p style="margin-top:16px;"><b>Wedding day · Photo and makeup</b></p>
+   <details class="set-card">
+    <summary>
+     <span><b>Intimate</b> · <span style="white-space:nowrap">4 hrs</span></span>
+     <span class="set-price"><b>₱11,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4 hours of wedding coverage</li><li>1 photographer</li><li>Hair and makeup for bride and groom</li><li>400+ edited photos</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Cherish</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱15,000</b></span>
+    </summary>
+    <ul class="set-list"><li>12 hours: preparation, ceremony, and reception</li><li>1 photographer</li><li>Hair and makeup for bride and groom</li><li>700+ edited photos</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Heartfelt</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱23,000</b></span>
+    </summary>
+    <ul class="set-list"><li>12 hours: preparation, ceremony, and reception</li><li>2 photographers</li><li>Hair and makeup for bride and groom</li><li>1,000+ edited photos</li><li>Same-day edit on-site photos</li><li>Raw files included</li></ul>
+   </details>
+   <p style="margin-top:16px;"><b>Wedding day · Photo, video, and makeup</b></p>
+   <details class="set-card">
+    <summary>
+     <span><b>Lumière</b> · <span style="white-space:nowrap">4 hrs</span></span>
+     <span class="set-price"><b>₱21,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4 hours of wedding coverage</li><li>1 photographer and 1 videographer</li><li>Hair and makeup for bride and groom</li><li>400+ edited photos</li><li>Wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Signature</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱25,000</b></span>
+    </summary>
+    <ul class="set-list"><li>12 hours: preparation, ceremony, and reception</li><li>1 photographer and 1 videographer</li><li>Hair and makeup for bride and groom</li><li>700+ edited photos</li><li>Wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Timeless</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱35,000</b></span>
+    </summary>
+    <ul class="set-list"><li>12 hours: preparation, ceremony, and reception</li><li>1 photographer and 2 videographers</li><li>Hair and makeup for bride and groom</li><li>Drone shots</li><li>1,000+ edited photos</li><li>Same-day edit wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Celestial</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱48,000</b></span>
+    </summary>
+    <ul class="set-list"><li>12 hours: preparation, ceremony, and reception</li><li>2 photographers and 3 videographers</li><li>Hair and makeup for bride and groom</li><li>Drone shots</li><li>1,000+ edited photos</li><li>Same-day edit wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <p style="margin-top:16px;"><b>With pre-wedding session · Photo and makeup</b></p>
+   <details class="set-card">
+    <summary>
+     <span><b>Prelude</b> · <span style="white-space:nowrap">4 hrs</span></span>
+     <span class="set-price"><b>₱19,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>4 hours of wedding coverage</li><li>1 photographer</li><li>Hair and makeup for bride and groom</li><li>300+ edited pre-wedding photos</li><li>400+ edited wedding photos</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Reminisce</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱23,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>12 hours: preparation, ceremony, and reception</li><li>1 photographer</li><li>Hair and makeup for bride and groom</li><li>300+ edited pre-wedding photos</li><li>700+ edited wedding photos</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Keepsake</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱29,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>12 hours: preparation, ceremony, and reception</li><li>2 photographers on the wedding day</li><li>Hair and makeup for bride and groom</li><li>300+ edited pre-wedding photos</li><li>1,000+ edited wedding photos</li><li>Same-day edit on-site photos</li><li>Drone shots</li><li>Raw files included</li></ul>
+   </details>
+   <p style="margin-top:16px;"><b>With pre-wedding session · Photo, video, and makeup</b></p>
+   <details class="set-card">
+    <summary>
+     <span><b>Classic</b> · <span style="white-space:nowrap">4 hrs</span></span>
+     <span class="set-price"><b>₱39,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>4 hours of wedding coverage</li><li>1 photographer and 1 videographer</li><li>Hair and makeup for bride and groom</li><li>300+ edited pre-wedding photos</li><li>400+ edited wedding photos</li><li>Pre-wedding film and wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Essential</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱43,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>12 hours: preparation, ceremony, and reception</li><li>1 photographer and 1 videographer</li><li>Hair and makeup for bride and groom</li><li>300+ edited pre-wedding photos</li><li>700+ edited photos</li><li>Pre-wedding film and wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Evermore</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱52,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>12 hours: preparation, ceremony, and reception</li><li>1 photographer and 2 videographers</li><li>Hair and makeup for bride and groom</li><li>Drone shots</li><li>300+ edited pre-wedding photos</li><li>1,000+ edited wedding photos</li><li>Pre-wedding film</li><li>Same-day edit wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Heirloom</b> · <span style="white-space:nowrap">12 hrs</span></span>
+     <span class="set-price"><b>₱60,000</b></span>
+    </summary>
+    <ul class="set-list"><li>4-hour pre-wedding session</li><li>12 hours: preparation, ceremony, and reception</li><li>2 photographers and 3 videographers</li><li>Hair and makeup for bride and groom</li><li>Drone shots</li><li>500+ edited pre-wedding photos</li><li>1,000+ edited photos</li><li>Pre-wedding film</li><li>Same-day edit wedding film</li><li>Raw files included</li></ul>
+   </details>
+   <p style="margin-top:16px;"><b>Pre-wedding session only, up to 4 hours</b></p>
+   <ul>
+    <li>Photo and makeup — ₱10,000 (300+ edited photos)</li>
+    <li>Photo, video, and makeup — ₱22,000 (3–5 minute film)</li>
+   </ul>
+   <p><b>Add-ons</b></p>
+   <ul>
+    <li>Album — ₱6,000</li>
+    <li>Rush / same-day edit for photos — ₱5,000</li>
+    <li>Slideshow — ₱3,000</li>
+    <li>Additional hours — ₱1,000 per hour</li>
+    <li>Drone — ₱4,000</li>
+    <li>Reupload — ₱1,000</li>
+    <li>Additional photographer or videographer — ₱6,000</li>
+   </ul>
+   <p><b>Delivery through Google Drive:</b> Photos in 1–4 weeks, films in 1–8 weeks.</p>
+   <p><b>Raw files:</b> We provide the external drive (SSD or hard drive).</p>
+   <p><b>Transportation:</b> Added on top of the package, based on an estimate. The supplier is based in Rosales, Pangasinan; Baguio City; and Valenzuela.</p>
+   <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> March date availability, transportation fee to Bani and Alaminos, down payment, cancellation terms, and rate for mothers’ and entourage makeup. The contract is emailed after the down payment, so ask for a copy to read first.</p>
+  </div>
+ </details>
  <div class="option"><b>Option 2:</b> [Studio / supplier, coverage hours, deliverables, price]</div>
  </div>
 
@@ -1499,7 +1634,7 @@ th {
  <h3>Hair and makeup options</h3>
  <span class="badge pending">Open for quotes</span>
  </div>
- <div class="option"><b>Option 1:</b> [HMUA name, bride + heads included, retouch coverage, out-of-town/travel fee, price]</div>
+ <div class="option"><b>Option 1:</b> Included in every Gius Emmanuel Photography package, for the bride and groom only. Ask about mothers, entourage, and retouch.</div>
  <div class="option"><b>Option 2:</b> [HMUA name, inclusions, travel fee, price]</div>
  </div>
 
@@ -1573,7 +1708,7 @@ th {
  <tr>
  <td><b>Other key suppliers</b></td>
  <td><span class="badge pending">To discuss</span></td>
- <td>DJ / host: DJ Divine Grace, ₱6,000. Still to shortlist: coordinator, photo/video, HMUA, and florist</td>
+ <td>DJ / host: DJ Divine Grace, ₱6,000. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Still to shortlist: coordinator and florist</td>
  </tr>
  <tr>
  <td><b>Task owners &amp; booking dates</b></td>
@@ -1706,14 +1841,45 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>4. Other costs</legend>
+ <legend>4. Photo, video, and makeup</legend>
+ <select name="photopkg" aria-label="Gius Emmanuel Photography package">
+ <option value="">No package chosen</option>
+ <optgroup label="Wedding day · Photo and makeup">
+ <option value="intimate" data-info="4 hours of wedding coverage · 1 photographer · Hair and makeup for bride and groom · 400+ edited photos · Raw files included">Intimate · 4 hrs · ₱11,000</option>
+ <option value="cherish" data-info="12 hours: preparation, ceremony, and reception · 1 photographer · Hair and makeup for bride and groom · 700+ edited photos · Raw files included">Cherish · 12 hrs · ₱15,000</option>
+ <option value="heartfelt" data-info="12 hours: preparation, ceremony, and reception · 2 photographers · Hair and makeup for bride and groom · 1,000+ edited photos · Same-day edit on-site photos · Raw files included">Heartfelt · 12 hrs · ₱23,000</option>
+ </optgroup>
+ <optgroup label="Wedding day · Photo, video, and makeup">
+ <option value="lumiere" data-info="4 hours of wedding coverage · 1 photographer and 1 videographer · Hair and makeup for bride and groom · 400+ edited photos · Wedding film · Raw files included">Lumière · 4 hrs · ₱21,000</option>
+ <option value="signature" data-info="12 hours: preparation, ceremony, and reception · 1 photographer and 1 videographer · Hair and makeup for bride and groom · 700+ edited photos · Wedding film · Raw files included">Signature · 12 hrs · ₱25,000</option>
+ <option value="timeless" data-info="12 hours: preparation, ceremony, and reception · 1 photographer and 2 videographers · Hair and makeup for bride and groom · Drone shots · 1,000+ edited photos · Same-day edit wedding film · Raw files included">Timeless · 12 hrs · ₱35,000</option>
+ <option value="celestial" data-info="12 hours: preparation, ceremony, and reception · 2 photographers and 3 videographers · Hair and makeup for bride and groom · Drone shots · 1,000+ edited photos · Same-day edit wedding film · Raw files included">Celestial · 12 hrs · ₱48,000</option>
+ </optgroup>
+ <optgroup label="With pre-wedding session · Photo and makeup">
+ <option value="prelude" data-info="4-hour pre-wedding session · 4 hours of wedding coverage · 1 photographer · Hair and makeup for bride and groom · 300+ edited pre-wedding photos · 400+ edited wedding photos · Raw files included">Prelude · 4 hrs · ₱19,000</option>
+ <option value="reminisce" data-info="4-hour pre-wedding session · 12 hours: preparation, ceremony, and reception · 1 photographer · Hair and makeup for bride and groom · 300+ edited pre-wedding photos · 700+ edited wedding photos · Raw files included">Reminisce · 12 hrs · ₱23,000</option>
+ <option value="keepsake" data-info="4-hour pre-wedding session · 12 hours: preparation, ceremony, and reception · 2 photographers on the wedding day · Hair and makeup for bride and groom · 300+ edited pre-wedding photos · 1,000+ edited wedding photos · Same-day edit on-site photos · Drone shots · Raw files included">Keepsake · 12 hrs · ₱29,000</option>
+ </optgroup>
+ <optgroup label="With pre-wedding session · Photo, video, and makeup">
+ <option value="classic" data-info="4-hour pre-wedding session · 4 hours of wedding coverage · 1 photographer and 1 videographer · Hair and makeup for bride and groom · 300+ edited pre-wedding photos · 400+ edited wedding photos · Pre-wedding film and wedding film · Raw files included">Classic · 4 hrs · ₱39,000</option>
+ <option value="essential" data-info="4-hour pre-wedding session · 12 hours: preparation, ceremony, and reception · 1 photographer and 1 videographer · Hair and makeup for bride and groom · 300+ edited pre-wedding photos · 700+ edited photos · Pre-wedding film and wedding film · Raw files included">Essential · 12 hrs · ₱43,000</option>
+ <option value="evermore" data-info="4-hour pre-wedding session · 12 hours: preparation, ceremony, and reception · 1 photographer and 2 videographers · Hair and makeup for bride and groom · Drone shots · 300+ edited pre-wedding photos · 1,000+ edited wedding photos · Pre-wedding film · Same-day edit wedding film · Raw files included">Evermore · 12 hrs · ₱52,000</option>
+ <option value="heirloom" data-info="4-hour pre-wedding session · 12 hours: preparation, ceremony, and reception · 2 photographers and 3 videographers · Hair and makeup for bride and groom · Drone shots · 500+ edited pre-wedding photos · 1,000+ edited photos · Pre-wedding film · Same-day edit wedding film · Raw files included">Heirloom · 12 hrs · ₱60,000</option>
+ </optgroup>
+ </select>
+ <p class="muted" id="photopkg-info">Gius Emmanuel Photography · 2027 rates. Every package includes hair and makeup for the bride and groom.</p>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>5. Other costs</legend>
  <p class="muted">Type the amount once there is a quote. Leave blank if there is no price yet.</p>
  <div class="cost-grid">
  <label id="pavilion-catering">Caterer for The Pavilion<input type="number" min="0" step="1" inputmode="numeric" name="catering" data-cost="Caterer for The Pavilion" placeholder="₱"></label>
  <label>Church fee<input type="number" min="0" step="1" inputmode="numeric" name="church" data-cost="Church fee" placeholder="₱"></label>
  <label>Church styling and flowers<input type="number" min="0" step="1" inputmode="numeric" name="churchstyle" data-cost="Church styling and flowers" placeholder="₱"></label>
- <label>Photo / video<input type="number" min="0" step="1" inputmode="numeric" name="photo" data-cost="Photo / video" placeholder="₱"></label>
- <label>Hair and makeup<input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label>
+ <label id="photo-cost">Photo / video<input type="number" min="0" step="1" inputmode="numeric" name="photo" data-cost="Photo / video" placeholder="₱"></label>
+ <label id="photo-fare">Photographer transportation<input type="number" min="0" step="1" inputmode="numeric" name="photofare" data-cost="Photographer transportation" placeholder="₱"></label>
+ <label>Hair and makeup (add mothers and entourage)<input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label>
  <label>Attire and rings<input type="number" min="0" step="1" inputmode="numeric" name="attire" data-cost="Attire and rings" placeholder="₱"></label>
  <label>Coordinator<input type="number" min="0" step="1" inputmode="numeric" name="coord" data-cost="Coordinator" placeholder="₱"></label>
  <label>Other costs<input type="number" min="0" step="1" inputmode="numeric" name="other" data-cost="Other costs" placeholder="₱"></label>
@@ -1832,6 +1998,7 @@ const PRICES = {
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000 },
  dj: { none: 0, divine: 6000 }
 };
+const PHOTO_PRICES = { intimate: 11000, cherish: 15000, heartfelt: 23000, lumiere: 21000, signature: 25000, timeless: 35000, celestial: 48000, prelude: 19000, reminisce: 23000, keepsake: 29000, classic: 39000, essential: 43000, evermore: 52000, heirloom: 60000 };
 const CHOICE_KEY = 'wedding-choices';
 const choiceForm = document.getElementById('choice-form');
 const peso = n => '₱' + n.toLocaleString('en-PH');
@@ -1870,14 +2037,23 @@ function updateTotal() {
  if (picked) addLine((group === 'set' ? 'The First Islatel · ' : '') + picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
  });
 
+ const photo = choiceForm.elements.photopkg;
+ const photoOption = photo.options[photo.selectedIndex];
+ const photoInfo = document.getElementById('photopkg-info');
+ if (!photoInfo.dataset.intro) photoInfo.dataset.intro = photoInfo.textContent;
+ photoInfo.textContent = photo.value ? photoOption.dataset.info : photoInfo.dataset.intro;
+ if (photo.value) addLine('Gius Emmanuel Photography · ' + photoOption.textContent.split(' · ')[0], PHOTO_PRICES[photo.value]);
+ document.getElementById('photo-cost').hidden = !!photo.value;
+ document.getElementById('photo-fare').hidden = !photo.value;
+
  document.getElementById('set-choice').hidden = !islatel;
  document.getElementById('pavilion-catering').hidden = venue !== 'pavilion';
  const missing = [];
  choiceForm.querySelectorAll('input[data-cost]').forEach(input => {
- if (input.name === 'catering' && venue !== 'pavilion') return;
+ if (input.closest('label').hidden) return;
  const amount = Number(input.value);
  if (input.value !== '' && amount >= 0) addLine(input.dataset.cost, amount);
- else if (input.name !== 'other') missing.push(input.dataset.cost);
+ else if (input.name !== 'other' && !(input.name === 'hmua' && photo.value)) missing.push(input.dataset.cost);
  });
 
  if (!venue) addNote('Choose a venue to complete the total.');
