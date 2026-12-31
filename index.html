@@ -980,9 +980,9 @@ th {
  <span>
  <span class="item-head">
  <strong>Ceremony coordinator</strong>
- <span class="badge pending">To canvas</span>
+ <span class="badge option-ready">1 option</span>
  </span>
- <small>Processional, entourage lineup, and ceremony flow</small>
+ <small>Party Box · On the Day of Event · ₱25,000</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1045,9 +1045,22 @@ th {
  <div class="panel" id="ccoord">
  <div class="panel-header">
  <h3>Ceremony coordinator options</h3>
- <span class="badge pending">Open for quotes</span>
+ <span class="badge option-ready">1 option added</span>
  </div>
- <div class="option"><b>Option 1:</b> [Coordinator team, church-only or on-the-day full coverage, inclusions, price]</div>
+ <div class="option">
+  <b>Option 1 · Party Box</b>
+  <div class="venue-price">₱25,000</div>
+  <p><b>Package:</b> On the Day of Event, with a maximum of 1 meeting before the wedding.</p>
+  <ul>
+   <li>On-the-day coordination</li>
+   <li>Supplier management</li>
+   <li>Entourage management</li>
+   <li>Guest management</li>
+   <li>Assistance from preparation to reception</li>
+   <li>Reception program flow management</li>
+  </ul>
+  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of coordinators, hours covered, out-of-town fee for Bani and Alaminos, and payment terms.</p>
+ </div>
  <div class="option"><b>Option 2:</b> [Coordinator team, church-only or on-the-day full coverage, inclusions, price]</div>
  <p class="muted" style="margin-bottom:0;">We can compare a church-only coordinator versus one on-the-day coordination team covering both Bani Church and the reception venue.</p>
  </div>
@@ -1722,7 +1735,7 @@ th {
  <tr>
  <td><b>Other key suppliers</b></td>
  <td><span class="badge pending">To discuss</span></td>
- <td>DJ / host: DJ Divine Grace, ₱6,000. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Still to shortlist: coordinator and florist</td>
+ <td>DJ / host: DJ Divine Grace, ₱6,000. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Coordinator: Party Box, ₱25,000. Still to shortlist: florist</td>
  </tr>
  <tr>
  <td><b>Task owners &amp; booking dates</b></td>
@@ -1885,7 +1898,21 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>5. Other costs</legend>
+ <legend>5. Coordinator</legend>
+ <label class="pick-row">
+ <input type="radio" name="coord" value="none" checked>
+ <span class="pick-name">No coordinator<small>Family will coordinate the day</small></span>
+ <span class="pick-price">₱0</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="coord" value="partybox">
+ <span class="pick-name">Party Box coordinator<small>On the Day of Event · Preparation to reception</small></span>
+ <span class="pick-price">₱25,000</span>
+ </label>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>6. Other costs</legend>
  <p class="muted">Type the amount once there is a quote. Leave blank if there is no price yet.</p>
  <div class="cost-grid">
  <label id="pavilion-catering">Caterer for The Pavilion<input type="number" min="0" step="1" inputmode="numeric" name="catering" data-cost="Caterer for The Pavilion" placeholder="₱"></label>
@@ -1895,7 +1922,6 @@ th {
  <label id="photo-fare">Photographer transportation<input type="number" min="0" step="1" inputmode="numeric" name="photofare" data-cost="Photographer transportation" placeholder="₱"></label>
  <label><span id="hmua-label">Hair and makeup</span><input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label>
  <label>Attire and rings<input type="number" min="0" step="1" inputmode="numeric" name="attire" data-cost="Attire and rings" placeholder="₱"></label>
- <label>Coordinator<input type="number" min="0" step="1" inputmode="numeric" name="coord" data-cost="Coordinator" placeholder="₱"></label>
  <label>Other costs<input type="number" min="0" step="1" inputmode="numeric" name="other" data-cost="Other costs" placeholder="₱"></label>
  </div>
  </fieldset>
@@ -2010,7 +2036,8 @@ const PRICES = {
  venue: { pavilion: 25000, villa: 92280 },
  set: { a: 59500, b: 59500, c: 64500, d: 69500, e: 74500, f: 79500, g: 79500 }, // The First Islatel: venue + catering
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000 },
- dj: { none: 0, divine: 6000 }
+ dj: { none: 0, divine: 6000 },
+ coord: { none: 0, partybox: 25000 }
 };
 const PHOTO_PRICES = { intimate: 11000, cherish: 15000, heartfelt: 23000, lumiere: 21000, signature: 25000, timeless: 35000, celestial: 48000, prelude: 19000, reminisce: 23000, keepsake: 29000, classic: 39000, essential: 43000, evermore: 52000, heirloom: 60000 };
 const CHOICE_KEY = 'wedding-choices';
