@@ -794,6 +794,33 @@ th {
 .cost-grid .skip input { display: inline-block; width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
 .cost-grid input:disabled { background: #f1ece5; color: var(--muted); }
 
+/* Slides: one section, or one Choose & Total step, on screen at a time */
+@media screen {
+ .off { display: none !important; }
+ .has-slides .deck { padding-bottom: 96px; }
+ .has-slides .slide { min-height: 0; margin-bottom: 0; }
+ .has-slides .result-total { bottom: 84px; }
+ .has-slides .top { position: sticky; }
+}
+.nav-link.current { background: var(--ink); color: #fff; border-radius: 999px; }
+.pager { display: none; }
+.has-slides .pager {
+ position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+ display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px;
+ padding: 10px max(12px, calc((100vw - 900px) / 2)); background: rgba(250, 246, 241, 0.97); border-top: 1px solid var(--line);
+}
+.pager button { min-height: 48px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pager button:disabled { opacity: 0.35; cursor: default; }
+.pager span { font-size: 14px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.stepping .pick legend { font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 400; line-height: 1.25; margin-bottom: 14px; }
+.stepping #set-choice legend { font-size: 21px; }
+.stepping > h2, .stepping > .kicker { display: none; }
+.stepping > .intro { display: none; }
+.stepping .pick { margin-top: 6px; }
+#set-choice { margin-top: 28px !important; }
+.step-count { margin: 0; font-size: 14px; font-weight: 700; color: var(--green); }
+@media print { .pager, .step-count { display: none !important; } }
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -876,8 +903,6 @@ th {
  <a class="nav-link" href="#total">07 Choose &amp; Total</a>
  </div>
  <div class="top-actions">
- <button class="alt" onclick="openAll()">Expand all</button>
- <button class="alt" onclick="closeAll()">Close all</button>
  <button class="alt cost-toggle" aria-pressed="false" onclick="toggleCosts()">Hide costs</button>
  <button onclick="openTally()">Save / Print</button>
  </div>
@@ -1211,7 +1236,7 @@ th {
  <span>
  <span class="item-head">
  <strong>Venue stylist</strong>
- <span class="badge option-ready">2 styling options</span>
+ <span class="badge option-ready">3 styling options</span>
  </span>
  <small>Villa Camba, The First Islatel, or the Mama Mia’s ₱50,000 bundle</small>
  </span>
@@ -1846,54 +1871,59 @@ th {
  <!-- SLIDE 06: DECISIONS -->
  <section class="slide" id="decisions">
  <div class="kicker">06 · Decisions</div>
- <h2>Family discussion and next steps</h2>
- <p>Summary of what is already confirmed and the key decisions we want to align on together as a family.</p>
+ <h2>What we need to decide</h2>
+ <p>Bani Church is confirmed. These are the things to agree on as a family.</p>
 
  <div class="table-wrap">
  <table>
  <thead>
  <tr>
- <th>Decision / task</th>
- <th>Current status</th>
- <th>Next steps / notes</th>
+ <th>Decision</th>
+ <th>Status</th>
+ <th>Notes</th>
  </tr>
  </thead>
  <tbody>
  <tr>
- <td><b>Church &amp; ceremony schedule</b></td>
- <td><span class="badge confirmed">Confirmed: Bani Church</span></td>
- <td>Ask the parish office about <b>March 6, 13, or 20</b> (Saturdays), the time slot, fee, and exact address. Avoid March 21–28 (Holy Week and Easter Sunday).</td>
+ <td><b>Wedding date</b></td>
+ <td><span class="badge pending">To decide</span></td>
+ <td>March 6, 13, or 20. Ask the parish which is open, and the fee.</td>
  </tr>
  <tr>
- <td><b>Private reception venue</b></td>
- <td><span class="badge option-ready">3 Options: Pavilion / Villa Camba / The First Islatel</span></td>
- <td>The Pavilion: ₱25,000 / 4 hrs, venue only. Villa Camba: ₱15,000 separate venue fee + Elegant Sapphire catering. The First Islatel Hotel &amp; Leisure — Feno Hall with Feno Catering: combined 100-pax food + venue promo, Sets A/B ₱59,500 to Sets F/G ₱79,500.</td>
+ <td><b>Venue and food</b></td>
+ <td><span class="badge option-ready">3 options</span></td>
+ <td>The Pavilion, Villa Camba, or The First Islatel.</td>
  </tr>
  <tr>
- <td><b>Catering &amp; venue styling</b></td>
- <td><span class="badge option-ready">2 catering + 3 styling references</span></td>
- <td>Compare Villa Camba and Feno Catering. A separate caterer quote is still needed if we choose The Pavilion.</td>
+ <td><b>Styling and coordinator</b></td>
+ <td><span class="badge option-ready">Options ready</span></td>
+ <td>Mama Mia’s, The First Islatel, or Party Box.</td>
  </tr>
  <tr>
- <td><b>Overall budget range</b></td>
- <td><span class="badge pending">To discuss</span></td>
- <td>Agree on target total budget ceiling and cost-sharing / priorities</td>
+ <td><b>Host and photographer</b></td>
+ <td><span class="badge option-ready">Options ready</span></td>
+ <td>DJ Divine Grace or Mama Mia’s host. Gius Emmanuel for photo and makeup.</td>
  </tr>
  <tr>
- <td><b>Other key suppliers</b></td>
- <td><span class="badge pending">To discuss</span></td>
- <td>DJ / host: DJ Divine Grace, ₱6,000, or Mama Mia’s traditional host, ₱4,000 plus ₱500 to ₱1,000 transportation. Photo and makeup: Gius Emmanuel Photography, from ₱11,000. Coordinator: Party Box, ₱25,000. Still to shortlist: florist</td>
+ <td><b>Budget</b></td>
+ <td><span class="badge pending">To decide</span></td>
+ <td>The highest amount we can spend, and who pays for what.</td>
  </tr>
  <tr>
- <td><b>Task owners &amp; booking dates</b></td>
+ <td><b>Guests</b></td>
+ <td><span class="badge pending">To decide</span></td>
+ <td>About 100. Agree on the number for each family.</td>
+ </tr>
+ <tr>
+ <td><b>Who will do what</b></td>
  <td><span class="badge pending">To assign</span></td>
- <td>Assign who will contact parish/suppliers and set target reservation dates</td>
+ <td>One person to ask the parish, one to contact suppliers.</td>
  </tr>
  </tbody>
  </table>
  </div>
 
- <div class="note"><b>Goal of our family meeting:</b> Confirm our target March date at Bani Church, compare The Pavilion, Villa Camba (separate venue fee + Elegant Sapphire catering), and The First Islatel Hotel &amp; Leisure — Feno Hall with Feno Catering (combined food + venue promo), and divide next inquiries smoothly.</div>
+ <div class="note"><b>Next:</b> We will choose one option at a time and see the total cost.</div>
 
  <div class="footer">
  <span>Thank you</span>
@@ -1904,11 +1934,12 @@ th {
  <section class="slide" id="total">
  <div class="kicker">07 · Choose &amp; total</div>
  <h2>Choose our options and see the total</h2>
- <p>Pick one per category. The total at the bottom updates right away. Venue and catering amounts are for 100 guests.</p>
+ <p class="intro">Pick one, then tap Next. The total at the bottom updates right away. Venue and catering amounts are for 100 guests.</p>
 
  <form id="choice-form" onsubmit="return false">
  <fieldset class="pick">
- <legend>1. Venue and catering</legend>
+ <legend>Venue and catering</legend>
+ <p class="muted">Prices are for 100 guests.</p>
  <label class="pick-row">
  <input type="radio" name="venue" value="pavilion">
  <span class="pick-name">The Pavilion<small>Venue only, 4 hours · Caterer not included</small></span>
@@ -1967,7 +1998,7 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>2. Reception styling and bundle</legend>
+ <legend>Reception styling</legend>
  <label class="pick-row">
  <input type="radio" name="styling" value="none" checked>
  <span class="pick-name">Not needed<small>Use what the venue already includes</small></span>
@@ -2011,7 +2042,7 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>3. Church styling</legend>
+ <legend>Church styling</legend>
  <label class="pick-row">
  <input type="radio" name="churchpkg" value="none" checked>
  <span class="pick-name">Not decided yet<small>If there is another quote, type it under Other costs</small></span>
@@ -2030,7 +2061,7 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>4. DJ / reception host</legend>
+ <legend>Host or DJ</legend>
  <label class="pick-row">
  <input type="radio" name="dj" value="none" checked>
  <span class="pick-name">Not needed<small>No DJ or host, simple meal only</small></span>
@@ -2049,7 +2080,8 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>5. Photo, video, and makeup · Gius Emmanuel Photography</legend>
+ <legend>Photo and makeup</legend>
+ <p class="muted">Packages from Gius Emmanuel Photography</p>
  <select name="photopkg" aria-label="Gius Emmanuel Photography package">
  <option value="">Not decided yet</option>
  <option value="skip">Not needed</option>
@@ -2076,11 +2108,11 @@ th {
  <option value="heirloom" data-info="4-hour pre-wedding session · 12 hours: preparation, ceremony, and reception · 2 photographers and 3 videographers · Hair and makeup for bride and groom · Drone shots · 500+ edited pre-wedding photos · 1,000+ edited photos · Pre-wedding film · Same-day edit wedding film · Raw files included">Heirloom · 12 hrs · ₱60,000</option>
  </optgroup>
  </select>
- <p class="muted" id="photopkg-info">Gius Emmanuel Photography · 2027 rates. Every package includes hair and makeup for the bride and groom.</p>
+ <p class="muted" id="photopkg-info">Gius Emmanuel Photography, 2027 rates. Every package includes hair and makeup for the bride and groom.</p>
  </fieldset>
 
  <fieldset class="pick">
- <legend>6. Coordinator</legend>
+ <legend>Coordinator</legend>
  <label class="pick-row">
  <input type="radio" name="coord" value="none" checked>
  <span class="pick-name">Not needed<small>Family will coordinate the day</small></span>
@@ -2099,7 +2131,7 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>7. Other costs</legend>
+ <legend>Other costs</legend>
  <p class="muted">Type the amount once there is a quote. Leave blank if there is no price yet, or tick Not needed.</p>
  <div class="cost-grid">
  <label id="pavilion-catering">Caterer for The Pavilion<input type="number" min="0" step="1" inputmode="numeric" name="catering" data-cost="Caterer for The Pavilion" placeholder="₱"></label>
@@ -2140,6 +2172,12 @@ th {
  </div>
 </div>
 
+<nav class="pager" aria-label="Slides">
+ <button type="button" class="alt" id="pager-back">← Back</button>
+ <span id="pager-count" aria-live="polite"></span>
+ <button type="button" id="pager-next">Next →</button>
+</nav>
+
 <div class="lightbox" id="tally" role="dialog" aria-modal="true" aria-label="Our selected options" onclick="closeTally()">
  <div class="lightbox-inner" onclick="event.stopPropagation()">
  <div class="tally-actions">
@@ -2166,20 +2204,6 @@ function toggle(id, button) {
  const arrow = button.querySelector('.arrow');
  if (arrow) arrow.textContent = '－';
  }
-}
-
-function openAll() {
- document.querySelectorAll('.item').forEach(btn => {
- const id = btn.getAttribute('data-panel');
- const el = id ? document.getElementById(id) : null;
- if (el) {
- btn.insertAdjacentElement('afterend', el);
- el.classList.add('open');
- btn.setAttribute('aria-expanded', 'true');
- const arrow = btn.querySelector('.arrow');
- if (arrow) arrow.textContent = '－';
- }
- });
 }
 
 function closeAll() {
@@ -2529,6 +2553,75 @@ try {
 choiceForm.addEventListener('input', () => { updateTotal(); saveChoices(); });
 document.getElementById('clear-choice').addEventListener('click', () => { choiceForm.reset(); updateTotal(); saveChoices(); });
 updateTotal();
+
+/* Slides: the address (#church, #total-3) decides what shows, so links and the phone's back button work */
+const totalSlide = document.getElementById('total');
+const steps = [...choiceForm.querySelectorAll('fieldset:not(#set-choice)')].map(field => [field]);
+steps[0].push(document.getElementById('set-choice')); // the Feno sets belong to the venue step
+steps.push([...totalSlide.querySelectorAll('.result, .result ~ p, .result ~ .tally-actions')]);
+const stepCount = document.createElement('p');
+stepCount.className = 'step-count';
+choiceForm.before(stepCount);
+
+const frames = [];
+const stepName = step => (step[0].querySelector('legend') || { textContent: 'Our total' }).textContent;
+const navName = id => document.querySelector('.nav-link[href="#' + id + '"]').textContent.replace(/^\d+ /, '');
+document.querySelectorAll('.deck > .slide').forEach(section => {
+ if (section !== totalSlide) return frames.push({ hash: section.id, section, name: navName(section.id) });
+ steps.forEach((step, n) => frames.push({ hash: n ? 'total-' + (n + 1) : 'total', section, step: n, name: stepName(step) }));
+});
+let current = 0;
+
+function showFrame() {
+ const found = frames.findIndex(frame => '#' + frame.hash === location.hash);
+ current = found < 0 ? 0 : found;
+ const { section, step } = frames[current];
+ frames.forEach(frame => frame.section.classList.toggle('off', frame.section !== section));
+ steps.forEach((parts, n) => parts.forEach(part => part.classList.toggle('off', n !== step)));
+ totalSlide.classList.add('stepping');
+ stepCount.textContent = step === steps.length - 1 ? 'Last step' : 'Step ' + (step + 1) + ' of ' + steps.length;
+ document.getElementById('pager-back').disabled = current === 0;
+ document.getElementById('pager-next').disabled = current === frames.length - 1;
+ const next = frames[current + 1];
+ document.getElementById('pager-next').textContent = next ? 'Next: ' + next.name + ' →' : 'End';
+ document.getElementById('pager-count').textContent = (current + 1) + ' / ' + frames.length;
+ const nav = document.querySelector('.nav-links');
+ nav.querySelectorAll('.nav-link').forEach(link => {
+ const active = link.hash === '#' + section.id;
+ link.classList.toggle('current', active);
+ if (active) {
+ link.setAttribute('aria-current', 'page');
+ nav.scrollLeft += link.getBoundingClientRect().left - nav.getBoundingClientRect().left - 12;
+ } else link.removeAttribute('aria-current');
+ });
+ window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function moveFrame(by) {
+ const next = frames[current + by];
+ if (next) location.hash = next.hash;
+}
+document.getElementById('pager-back').addEventListener('click', () => moveFrame(-1));
+document.getElementById('pager-next').addEventListener('click', () => moveFrame(1));
+window.addEventListener('hashchange', showFrame);
+document.addEventListener('keydown', e => {
+ if (document.querySelector('.lightbox.active') || e.target.closest('input, select, textarea')) return;
+ if (e.key === 'ArrowRight') moveFrame(1);
+ if (e.key === 'ArrowLeft') moveFrame(-1);
+});
+/* Swipe left or right, except on things that scroll sideways themselves */
+let touch = null;
+document.addEventListener('touchstart', e => {
+ const blocked = e.touches.length > 1 || e.target.closest('.nav-links, .table-wrap, .lightbox, input, select');
+ touch = blocked ? null : e.touches[0];
+}, { passive: true });
+document.addEventListener('touchend', e => {
+ if (!touch) return;
+ const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
+ if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) moveFrame(dx < 0 ? 1 : -1);
+ touch = null;
+}, { passive: true });
+document.body.classList.add('has-slides');
+showFrame();
 </script>
 </body>
 </html>
