@@ -748,6 +748,8 @@ th {
 @media(min-width:700px) { .catering-choice .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
 
+.venue-photo { max-width: 460px; aspect-ratio: 1; margin-bottom: 14px; }
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -1113,6 +1115,11 @@ th {
    </span>
   </summary>
   <div class="venue-detail">
+   <div class="media-frame venue-photo">
+    <img src="the-pavilion.webp" alt="The Pavilion Events Place" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>The Pavilion Events Place</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
    <div class="venue-facts">
     <span class="venue-fact">Approx. 100 guests</span>
     <span class="venue-fact">Venue only</span>
