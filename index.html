@@ -753,7 +753,8 @@ th {
 .venue-photo.portrait { max-width: 340px; aspect-ratio: 3 / 4; }
 .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
 .photo-grid .media-frame { aspect-ratio: 16 / 9; }
-@media (max-width: 640px) { .photo-grid { grid-template-columns: 1fr; } }
+.photo-grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) { .photo-grid, .photo-grid.three { grid-template-columns: 1fr; } }
 
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
@@ -1172,7 +1173,12 @@ th {
    </span>
   </summary>
   <div class="venue-detail">
-   <div class="photo-grid">
+   <div class="photo-grid three">
+    <div class="media-frame">
+     <img src="assets/first-islatel-hall.jpg" loading="lazy" alt="The First Islatel – Feno Hall with buffet and guest tables" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Tap to enlarge</span>
+     <div class="media-placeholder"><strong>The First Islatel</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
     <div class="media-frame">
      <img src="assets/first-islatel-1.jpg" loading="lazy" alt="The First Islatel – sample wedding setup 1" onclick="openLightbox(this)" onerror="handleImgError(this)">
      <span class="zoom-hint">Tap to enlarge</span>
