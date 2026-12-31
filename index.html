@@ -1983,7 +1983,7 @@ th {
  </label>
  </fieldset>
 
- <fieldset class="pick" id="church-choice">
+ <fieldset class="pick">
  <legend>3. Church styling</legend>
  <label class="pick-row">
  <input type="radio" name="churchpkg" value="none" checked>
@@ -1992,7 +1992,7 @@ th {
  </label>
  <label class="pick-row">
  <input type="radio" name="churchpkg" value="mamamia">
- <span class="pick-name">Mama Mia’s church styling only<small>Church only</small></span>
+ <span class="pick-name">Mama Mia’s church styling<small>Church flowers and decoration</small></span>
  <span class="pick-price">₱15,000</span>
  </label>
  </fieldset>
@@ -2053,9 +2053,9 @@ th {
  <span class="pick-name">Party Box coordinator<small>On the Day of Event · Preparation to reception</small></span>
  <span class="pick-price">₱25,000</span>
  </label>
- <label class="pick-row" id="mm-coord">
+ <label class="pick-row">
  <input type="radio" name="coord" value="mamamia">
- <span class="pick-name">Mama Mia’s church coordinator only<small>Church ceremony only</small></span>
+ <span class="pick-name">Mama Mia’s church coordinator<small>Church ceremony only</small></span>
  <span class="pick-price">₱12,000</span>
  </label>
  </fieldset>
@@ -2194,6 +2194,8 @@ const CHOICE_KEY = 'wedding-choices';
 const choiceForm = document.getElementById('choice-form');
 const peso = n => '₱' + n.toLocaleString('en-PH');
 
+let wasBundle = false;
+
 function updateTotal() {
  const lines = document.getElementById('result-lines');
  const notes = document.getElementById('result-notes');
@@ -2226,6 +2228,21 @@ function updateTotal() {
  const styling = choiceForm.elements.styling.value;
  const islatel = venue === 'islatel';
  const mamaMia = styling === 'mamamia';
+ const { churchpkg, coord } = choiceForm.elements;
+ // The bundle picks its church styling and coordinator; leaving the bundle clears them
+ if (mamaMia) {
+ churchpkg.value = 'mamamia';
+ if (coord.value === 'none') coord.value = 'mamamia';
+ } else if (wasBundle) {
+ churchpkg.value = 'none';
+ if (coord.value === 'mamamia') coord.value = 'none';
+ }
+ wasBundle = mamaMia;
+ [churchpkg, coord].forEach(group => group.forEach(input => {
+ const row = input.closest('.pick-row');
+ if (input.value === 'none') row.hidden = mamaMia;
+ if (input.value === 'mamamia') row.querySelector('.pick-price').textContent = mamaMia ? 'Included' : peso(PRICES[input.name].mamamia);
+ }));
  const feno = choiceForm.elements.set.value;
  Object.keys(PRICES).forEach(group => {
  if (group === (islatel ? 'venue' : 'set')) return; // an Islatel set already includes the venue
@@ -2242,8 +2259,7 @@ function updateTotal() {
  const mmChurch = choiceForm.elements.churchpkg.value === 'mamamia';
  const mmCoord = choiceForm.elements.coord.value === 'mamamia';
  document.getElementById('churchstyle-cost').hidden = mamaMia || mmChurch;
- document.getElementById('church-choice').hidden = mamaMia;
- document.getElementById('mm-coord').hidden = mamaMia;
+
 
  const photo = choiceForm.elements.photopkg;
  const photoOption = photo.options[photo.selectedIndex];
