@@ -766,6 +766,8 @@ th {
 .swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #cbb7a7; }
 @media (max-width: 640px) { .design-grid { grid-template-columns: 1fr; gap: 0; } }
 
+.option .venue-price { display: block; }
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -979,9 +981,9 @@ th {
  <span>
  <span class="item-head">
  <strong>Church stylist</strong>
- <span class="badge option-ready">3 sample designs</span>
+ <span class="badge option-ready">1 option</span>
  </span>
- <small>Simple altar, aisle, and floral arrangements</small>
+ <small>Mama Mia’s · In the ₱50,000 bundle · 3 sample designs</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -990,9 +992,9 @@ th {
  <span>
  <span class="item-head">
  <strong>Ceremony coordinator</strong>
- <span class="badge option-ready">1 option</span>
+ <span class="badge option-ready">2 options</span>
  </span>
- <small>Party Box · On the Day of Event · ₱25,000</small>
+ <small>Party Box, ₱25,000 · Mama Mia’s, in the ₱50,000 bundle</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1045,9 +1047,14 @@ th {
  <div class="panel" id="cstyle">
  <div class="panel-header">
  <h3>Church stylist options</h3>
- <span class="badge pending">Open for quotes</span>
+ <span class="badge option-ready">1 option added</span>
  </div>
- <div class="option"><b>Option 1:</b> [Supplier name, simple altar &amp; aisle floral styling package, inclusions, price]</div>
+ <div class="option">
+  <b>Option 1 · Mama Mia’s Event &amp; Catering Service</b>
+  <div class="venue-price">₱50,000 bundle</div>
+  <p><b>Church styling</b> is included in one bundle price, together with venue styling and a church coordinator.</p>
+  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms.</p>
+ </div>
  <div class="option"><b>Option 2:</b> [Supplier name, simple altar &amp; aisle floral styling package, inclusions, price]</div>
  <p class="muted" style="margin-bottom:0;">Check with Bani Church first if they have an in-house flower setup or accredited church florists.</p>
  <h3 style="margin-top:22px;">Sample church designs</h3>
@@ -1093,7 +1100,7 @@ th {
  <div class="panel" id="ccoord">
  <div class="panel-header">
  <h3>Ceremony coordinator options</h3>
- <span class="badge option-ready">1 option added</span>
+ <span class="badge option-ready">2 options added</span>
  </div>
  <div class="option">
   <b>Option 1 · Party Box</b>
@@ -1109,7 +1116,12 @@ th {
   </ul>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of coordinators, hours covered, out-of-town fee for Bani and Alaminos, and payment terms.</p>
  </div>
- <div class="option"><b>Option 2:</b> [Coordinator team, church-only or on-the-day full coverage, inclusions, price]</div>
+ <div class="option">
+  <b>Option 2 · Mama Mia’s Event &amp; Catering Service</b>
+  <div class="venue-price">₱50,000 bundle</div>
+  <p><b>Church coordinator</b> is included in one bundle price, together with venue styling and church styling.</p>
+  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms.</p>
+ </div>
  <p class="muted" style="margin-bottom:0;">We can compare a church-only coordinator versus one on-the-day coordination team covering both Bani Church and the reception venue.</p>
  </div>
 
@@ -1154,7 +1166,7 @@ th {
  <strong>Venue stylist</strong>
  <span class="badge option-ready">2 styling options</span>
  </span>
- <small>Reception backdrop, couple's table &amp; guest table styling</small>
+ <small>Villa Camba, The First Islatel, or the Mama Mia’s ₱50,000 bundle</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1420,7 +1432,7 @@ th {
 <div class="panel" id="vstyle">
  <div class="panel-header">
  <h3>Venue stylist &amp; decoration comparison</h3>
- <span class="badge option-ready">2 venue references</span>
+ <span class="badge option-ready">3 styling options</span>
  </div>
  <details open class="catering-choice">
   <summary>
@@ -1487,6 +1499,24 @@ th {
    <p class="muted" style="margin-bottom:0;">These are separate event-styling charges. Confirm supplier availability and final scope before booking.</p>
   </div>
  </details>
+ <details open class="catering-choice">
+  <summary>
+   <span>
+    <span class="choice-name">Option 3 · Mama Mia’s Event &amp; Catering Service</span>
+    <span class="choice-sub">Venue styling, church styling, and church coordinator in one price</span>
+    <span class="choice-price">₱50,000 bundle</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <ul>
+    <li>Venue stylist</li>
+    <li>Church stylist</li>
+    <li>Church coordinator</li>
+   </ul>
+   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms. Also ask the venue if it accepts an outside stylist and if there is a fee.</p>
+  </div>
+ </details>
+
  <div class="option highlight"><b>Budget reminder:</b> Keep styling charges separate from venue and catering unless the supplier explicitly confirms that decoration is included in the quoted package.</div>
  </div>
 
@@ -1772,7 +1802,7 @@ th {
  </tr>
  <tr>
  <td><b>Catering &amp; venue styling</b></td>
- <td><span class="badge option-ready">2 catering + 2 styling references</span></td>
+ <td><span class="badge option-ready">2 catering + 3 styling references</span></td>
  <td>Compare Villa Camba and Feno Catering. A separate caterer quote is still needed if we choose The Pavilion.</td>
  </tr>
  <tr>
@@ -1868,7 +1898,7 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>2. Reception styling</legend>
+ <legend>2. Styling</legend>
  <label class="pick-row">
  <input type="radio" name="styling" value="none" checked>
  <span class="pick-name">No added styling<small>Use what the venue already includes</small></span>
@@ -1898,6 +1928,11 @@ th {
  <input type="radio" name="styling" value="b18">
  <span class="pick-name">Backdrop only, premium 18 × 16<small>Backdrop only · The First Islatel stylist</small></span>
  <span class="pick-price">₱15,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="mamamia">
+ <span class="pick-name">Mama Mia’s bundle<small>Venue styling, church styling, and church coordinator</small></span>
+ <span class="pick-price">₱50,000</span>
  </label>
  </fieldset>
 
@@ -1965,7 +2000,7 @@ th {
  <div class="cost-grid">
  <label id="pavilion-catering">Caterer for The Pavilion<input type="number" min="0" step="1" inputmode="numeric" name="catering" data-cost="Caterer for The Pavilion" placeholder="₱"></label>
  <label>Church fee<input type="number" min="0" step="1" inputmode="numeric" name="church" data-cost="Church fee" placeholder="₱"></label>
- <label>Church styling and flowers<input type="number" min="0" step="1" inputmode="numeric" name="churchstyle" data-cost="Church styling and flowers" placeholder="₱"></label>
+ <label id="churchstyle-cost">Church styling and flowers<input type="number" min="0" step="1" inputmode="numeric" name="churchstyle" data-cost="Church styling and flowers" placeholder="₱"></label>
  <label id="photo-cost">Photo / video<input type="number" min="0" step="1" inputmode="numeric" name="photo" data-cost="Photo / video" placeholder="₱"></label>
  <label id="photo-fare">Photographer transportation<input type="number" min="0" step="1" inputmode="numeric" name="photofare" data-cost="Photographer transportation" placeholder="₱"></label>
  <label><span id="hmua-label">Hair and makeup</span><input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label>
@@ -2083,7 +2118,7 @@ window.addEventListener('beforeprint', () => {
 const PRICES = {
  venue: { pavilion: 25000, villa: 92280 },
  set: { a: 59500, b: 59500, c: 64500, d: 69500, e: 74500, f: 79500, g: 79500 }, // The First Islatel: venue + catering
- styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000 },
+ styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000, mamamia: 50000 },
  dj: { none: 0, divine: 6000 },
  coord: { none: 0, partybox: 25000 }
 };
@@ -2123,12 +2158,20 @@ function updateTotal() {
  const venue = choiceForm.elements.venue.value;
  const styling = choiceForm.elements.styling.value;
  const islatel = venue === 'islatel';
+ const mamaMia = styling === 'mamamia';
  const feno = choiceForm.elements.set.value;
  Object.keys(PRICES).forEach(group => {
  if (group === (islatel ? 'venue' : 'set')) return; // an Islatel set already includes the venue
  const picked = choiceForm.querySelector('input[name="' + group + '"]:checked');
+ if (group === 'coord' && mamaMia && picked && picked.value === 'none') return; // the bundle has a church coordinator
  if (picked) addLine((group === 'set' ? 'The First Islatel · ' : '') + picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
  });
+
+ if (mamaMia) {
+ addIncluded('Church styling');
+ addIncluded('Church coordinator');
+ }
+ document.getElementById('churchstyle-cost').hidden = mamaMia;
 
  const photo = choiceForm.elements.photopkg;
  const photoOption = photo.options[photo.selectedIndex];
@@ -2154,7 +2197,9 @@ function updateTotal() {
  if (!venue) addNote('Choose a venue to complete the total.');
  if (islatel && !feno) addNote('Choose a Feno catering set to complete the total.');
  if (missing.length) addNote('No price yet: ' + missing.join(', ') + '.');
- if (venue && !islatel && styling !== 'none') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
+ if (mamaMia) addNote('Confirm with the venue if Mama Mia’s is allowed as an outside stylist and if there is a fee.');
+ if (mamaMia && choiceForm.elements.coord.value === 'partybox') addNote('Mama Mia’s already includes a church coordinator. Check if Party Box is still needed.');
+ if (venue && !islatel && styling !== 'none' && !mamaMia) addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
  document.getElementById('result-label').textContent = !venue || (islatel && !feno) || missing.length ? 'Total so far' : 'Total';
  document.getElementById('result-total').textContent = peso(total);
 }
