@@ -747,6 +747,36 @@ th {
 .catering-choice .menu-card p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
 @media(min-width:700px) { .catering-choice .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
+
+/* Choose & Total */
+.pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
+.pick-row {
+ display: flex; align-items: center; gap: 12px;
+ border: 1px solid var(--line); border-radius: 12px; background: #fff;
+ padding: 12px 15px; margin: 8px 0; cursor: pointer; font-size: 14.5px;
+}
+.pick-row:has(input:checked) { border-color: var(--green); background: var(--green-bg); }
+.pick-row input[type="radio"] { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--green); }
+.pick-name { flex: 1; min-width: 0; }
+.pick-name small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.pick-price { font-weight: 700; white-space: nowrap; }
+.cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.cost-grid label { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+.cost-grid input {
+ display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
+ font: inherit; font-size: 16px; color: var(--ink);
+ border: 1px solid #cbb7a7; border-radius: 9px; background: #fff;
+}
+.result { margin-top: 26px; border: 2px solid var(--green); border-radius: 16px; background: #fff; padding: 20px 22px; }
+.result-line { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.result-line b { white-space: nowrap; }
+.result-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding-top: 14px; }
+.result-total span { font-weight: 700; }
+.result-total strong { font-size: 32px; color: var(--green); }
+.result-warn { margin: 10px 0 0; color: var(--amber); font-size: 14px; }
+@media (max-width: 640px) { .cost-grid { grid-template-columns: 1fr; } }
+@media print { .result, .pick-row { break-inside: avoid; } #clear-choice { display: none; } }
 </style>
 </head>
 <body>
@@ -760,6 +790,7 @@ th {
  <a class="nav-link" href="#reception">04 Reception</a>
  <a class="nav-link" href="#suppliers">05 Suppliers</a>
  <a class="nav-link" href="#decisions">06 Decisions</a>
+ <a class="nav-link" href="#total">07 Choose &amp; Total</a>
  </div>
  <div class="top-actions">
  <button class="alt" onclick="openAll()">Expand all</button>
@@ -860,6 +891,8 @@ th {
  <li>Marriage Contract (only if already civilly married)</li>
  </ul>
  </div>
+
+ <div class="note"><b>March dates:</b> March falls within Lent. Holy Week is March 21–27 and Easter Sunday is March 28, so ask the parish about March 6, 13, or 20, and whether they limit decorations or the Mass during Lent.</div>
 
  <div class="note"><b>Reminder:</b> Verify the latest parish checklist, available March wedding dates, and fee directly with the Bani Church parish office before requesting dated certificates.</div>
 
@@ -1374,7 +1407,7 @@ th {
  <tr>
  <td><b>Church &amp; ceremony schedule</b></td>
  <td><span class="badge confirmed">Confirmed: Bani Church</span></td>
- <td>Inquire at parish office for available March date/time, fee, and exact address</td>
+ <td>Ask the parish office about <b>March 6, 13, or 20</b> (Saturdays), the time slot, fee, and exact address. Avoid March 21–28 (Holy Week and Easter Sunday).</td>
  </tr>
  <tr>
  <td><b>Private reception venue</b></td>
@@ -1383,8 +1416,8 @@ th {
  </tr>
  <tr>
  <td><b>Catering &amp; venue styling</b></td>
- <td><span class="badge pending">To canvas (~100 pax)</span></td>
- <td>Request 2–3 catering + styling quotes to compute full cost with The Pavilion</td>
+ <td><span class="badge option-ready">2 catering + 2 styling references</span></td>
+ <td>Compare Villa Camba and Feno Catering. A separate caterer quote is still needed if we choose The Pavilion.</td>
  </tr>
  <tr>
  <td><b>Overall budget range</b></td>
@@ -1394,7 +1427,7 @@ th {
  <tr>
  <td><b>Other key suppliers</b></td>
  <td><span class="badge pending">To discuss</span></td>
- <td>Shortlist coordinator, host, photo/video, HMUA, and florist</td>
+ <td>DJ / host: DJ Divine Grace, ₱6,000. Still to shortlist: coordinator, photo/video, HMUA, and florist</td>
  </tr>
  <tr>
  <td><b>Task owners &amp; booking dates</b></td>
@@ -1410,6 +1443,130 @@ th {
  <div class="footer">
  <span>Thank you</span>
  <span>06 · Family decisions</span>
+ </div>
+ </section>
+ <!-- SLIDE 07: CHOOSE & TOTAL -->
+ <section class="slide" id="total">
+ <div class="kicker">06 · Choose &amp; total</div>
+ <h2>Choose our options and see the total</h2>
+ <p>Pick one per category. The selected options and total below update right away. Venue and catering amounts are for 100 guests.</p>
+
+ <form id="choice-form" onsubmit="return false">
+ <fieldset class="pick">
+ <legend>1. Venue and catering</legend>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="pavilion">
+ <span class="pick-name">The Pavilion<small>Venue only, 4 hours · Caterer not included</small></span>
+ <span class="pick-price">₱25,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="villa">
+ <span class="pick-name">Villa Camba + Elegant Sapphire catering<small>₱15,000 venue + ₱77,280 catering</small></span>
+ <span class="pick-price">₱92,280</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="islatel-ab">
+ <span class="pick-name">The First Islatel · Feno Set A/B<small>Venue and catering, 4 hours · Promo price</small></span>
+ <span class="pick-price">₱59,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="islatel-c">
+ <span class="pick-name">The First Islatel · Feno Set C<small>Venue and catering, 4 hours · Promo price</small></span>
+ <span class="pick-price">₱64,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="islatel-d">
+ <span class="pick-name">The First Islatel · Feno Set D<small>Venue and catering, 4 hours · Promo price</small></span>
+ <span class="pick-price">₱69,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="islatel-e">
+ <span class="pick-name">The First Islatel · Feno Set E<small>Venue and catering, 4 hours · Promo price</small></span>
+ <span class="pick-price">₱74,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="venue" value="islatel-fg">
+ <span class="pick-name">The First Islatel · Feno Set F/G<small>Venue and catering, 4 hours · Promo price</small></span>
+ <span class="pick-price">₱79,500</span>
+ </label>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>2. Reception styling</legend>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="none" checked>
+ <span class="pick-name">No added styling<small>Use what the venue already includes</small></span>
+ <span class="pick-price">₱0</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="basic">
+ <span class="pick-name">Basic full styling<small>Backdrop, centerpieces, entrance, basic ceiling · The First Islatel stylist</small></span>
+ <span class="pick-price">₱30,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="premium">
+ <span class="pick-name">Premium full styling<small>Backdrop, centerpieces, entrance, premium ceiling · The First Islatel stylist</small></span>
+ <span class="pick-price">₱50,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="b8">
+ <span class="pick-name">Backdrop only, basic 8 × 8<small>Backdrop only · The First Islatel stylist</small></span>
+ <span class="pick-price">₱12,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="b12">
+ <span class="pick-name">Backdrop only, basic 12 × 8<small>Backdrop only · The First Islatel stylist</small></span>
+ <span class="pick-price">₱15,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="styling" value="b18">
+ <span class="pick-name">Backdrop only, premium 18 × 16<small>Backdrop only · The First Islatel stylist</small></span>
+ <span class="pick-price">₱15,000</span>
+ </label>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>3. DJ / reception host</legend>
+ <label class="pick-row">
+ <input type="radio" name="dj" value="none" checked>
+ <span class="pick-name">No DJ / host<small>Simple meal only</small></span>
+ <span class="pick-price">₱0</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="dj" value="divine">
+ <span class="pick-name">DJ Divine Grace<small>No additional transportation fee</small></span>
+ <span class="pick-price">₱6,000</span>
+ </label>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>4. Other costs</legend>
+ <p class="muted">Type the amount once there is a quote. Leave blank if there is no price yet.</p>
+ <div class="cost-grid">
+ <label id="pavilion-catering">Caterer for The Pavilion<input type="number" min="0" step="1" inputmode="numeric" name="catering" data-cost="Caterer for The Pavilion" placeholder="₱"></label>
+ <label>Church fee<input type="number" min="0" step="1" inputmode="numeric" name="church" data-cost="Church fee" placeholder="₱"></label>
+ <label>Church styling and flowers<input type="number" min="0" step="1" inputmode="numeric" name="churchstyle" data-cost="Church styling and flowers" placeholder="₱"></label>
+ <label>Photo / video<input type="number" min="0" step="1" inputmode="numeric" name="photo" data-cost="Photo / video" placeholder="₱"></label>
+ <label>Hair and makeup<input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label>
+ <label>Attire and rings<input type="number" min="0" step="1" inputmode="numeric" name="attire" data-cost="Attire and rings" placeholder="₱"></label>
+ <label>Coordinator<input type="number" min="0" step="1" inputmode="numeric" name="coord" data-cost="Coordinator" placeholder="₱"></label>
+ <label>Other costs<input type="number" min="0" step="1" inputmode="numeric" name="other" data-cost="Other costs" placeholder="₱"></label>
+ </div>
+ </fieldset>
+ </form>
+
+ <div class="result">
+ <h3>Our selected options</h3>
+ <div id="result-lines"></div>
+ <div class="result-total" aria-live="polite"><span id="result-label">Total</span><strong id="result-total">₱0</strong></div>
+ <div id="result-notes"></div>
+ </div>
+
+ <p class="muted" style="margin-top:14px;">Your choices are saved only on this device. Confirm final prices with each supplier before booking. <button type="button" class="alt" id="clear-choice">Clear choices</button></p>
+
+ <div class="footer">
+ <span>Family discussion draft</span>
+ <span>07 · Choose &amp; total</span>
  </div>
  </section>
 </main>
@@ -1501,6 +1658,77 @@ window.addEventListener('beforeprint', () => {
  if (el) btn.insertAdjacentElement('afterend', el);
  });
 });
+
+/* Choose & Total: prices come from the supplier quotes listed above, for 100 guests */
+const PRICES = {
+ venue: { pavilion: 25000, villa: 92280, 'islatel-ab': 59500, 'islatel-c': 64500, 'islatel-d': 69500, 'islatel-e': 74500, 'islatel-fg': 79500 },
+ styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000 },
+ dj: { none: 0, divine: 6000 }
+};
+const CHOICE_KEY = 'wedding-choices';
+const choiceForm = document.getElementById('choice-form');
+const peso = n => '₱' + n.toLocaleString('en-PH');
+
+function updateTotal() {
+ const lines = document.getElementById('result-lines');
+ const notes = document.getElementById('result-notes');
+ lines.textContent = '';
+ notes.textContent = '';
+ let total = 0;
+ const addLine = (name, amount) => {
+ const row = document.createElement('div');
+ row.className = 'result-line';
+ const label = document.createElement('span');
+ const price = document.createElement('b');
+ label.textContent = name;
+ price.textContent = peso(amount);
+ row.append(label, price);
+ lines.append(row);
+ total += amount;
+ };
+ const addNote = text => {
+ const p = document.createElement('p');
+ p.className = 'result-warn';
+ p.textContent = text;
+ notes.append(p);
+ };
+
+ const venue = choiceForm.elements.venue.value;
+ const styling = choiceForm.elements.styling.value;
+ Object.keys(PRICES).forEach(group => {
+ const picked = choiceForm.querySelector('input[name="' + group + '"]:checked');
+ if (picked) addLine(picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
+ });
+
+ document.getElementById('pavilion-catering').hidden = venue !== 'pavilion';
+ const missing = [];
+ choiceForm.querySelectorAll('input[data-cost]').forEach(input => {
+ if (input.name === 'catering' && venue !== 'pavilion') return;
+ const amount = Number(input.value);
+ if (input.value !== '' && amount >= 0) addLine(input.dataset.cost, amount);
+ else if (input.name !== 'other') missing.push(input.dataset.cost);
+ });
+
+ if (!venue) addNote('Choose a venue to complete the total.');
+ if (missing.length) addNote('No price yet: ' + missing.join(', ') + '.');
+ if (venue && !venue.startsWith('islatel') && styling !== 'none') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
+ document.getElementById('result-label').textContent = !venue || missing.length ? 'Total so far' : 'Total';
+ document.getElementById('result-total').textContent = peso(total);
+}
+
+function saveChoices() {
+ try { localStorage.setItem(CHOICE_KEY, JSON.stringify(Object.fromEntries(new FormData(choiceForm)))); } catch (e) {}
+}
+
+try {
+ const saved = JSON.parse(localStorage.getItem(CHOICE_KEY)) || {};
+ Object.keys(saved).forEach(name => {
+ if (choiceForm.elements[name]) choiceForm.elements[name].value = saved[name];
+ });
+} catch (e) {}
+choiceForm.addEventListener('input', () => { updateTotal(); saveChoices(); });
+document.getElementById('clear-choice').addEventListener('click', () => { choiceForm.reset(); updateTotal(); saveChoices(); });
+updateTotal();
 </script>
 </body>
 </html>
