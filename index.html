@@ -794,6 +794,41 @@ th {
 .cost-grid .skip input { display: inline-block; width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
 .cost-grid input:disabled { background: #f1ece5; color: var(--muted); }
 
+/* Wedding date calendar */
+.month-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 620px; margin: 0 0 14px; }
+.month-tabs button { min-height: 46px; font-size: 15px; background: #fff; color: var(--ink); border: 1px solid #cbb7a7; }
+.month-tabs button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.calendar[hidden] { display: none; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 620px; }
+.day-name { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+.calendar .day {
+ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+ min-height: 58px; padding: 4px 0; border: 1px solid var(--line); border-radius: 10px;
+ background: #fff; color: var(--ink); font: inherit; cursor: pointer; position: relative; box-shadow: none;
+}
+.day b { font-size: 18px; line-height: 1.2; }
+.day small { font-size: 12px; line-height: 1.2; min-height: 1.2em; }
+.day input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.calendar .day.best { background: var(--green-bg); border-color: var(--green); }
+.day.best small { color: var(--green); font-weight: 700; }
+.calendar .day.ask { background: #fdf3e2; border-color: #dfc08c; }
+.day.ask small { color: #7a5518; }
+.calendar .day.no { background: #ece6df; border-color: #d8cdc2; color: #6b605a; }
+.day.no b { text-decoration: line-through; }
+.calendar .day:has(input:checked) { background: var(--green); border-color: var(--green); color: #fff; }
+.day:has(input:checked) small { color: #fff; }
+.day:has(input:focus-visible), .day:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.day-info { margin: 12px 0; padding: 12px 14px; border-radius: 10px; background: var(--cream); font-size: 15px; min-height: 48px; }
+.day-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13.5px; color: var(--ink-soft); }
+.day-legend span { display: flex; align-items: center; gap: 8px; }
+.day-legend i { width: 18px; height: 18px; flex: none; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+.day-legend i.best { background: var(--green-bg); border-color: var(--green); }
+.day-legend i.ask { background: #fdf3e2; border-color: #dfc08c; }
+.day-legend i.no { background: #ddd3c9; }
+.backup { display: block; margin: 18px 0 10px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.backup select { margin-top: 4px; }
+@media (max-width: 640px) { .day-legend { grid-template-columns: 1fr; } }
+
 /* Slides: one section, or one Choose & Total step, on screen at a time */
 @media screen {
  .off { display: none !important; }
@@ -917,7 +952,7 @@ th {
  <p class="sub">Church ceremony at <strong>Bani Church</strong> followed by a simple, warm, and meaningful celebration at a private venue.</p>
 
  <div class="meta">
- <span class="pill">Target: March · Date to confirm</span>
+ <span class="pill">Target: February or March · Date to confirm</span>
  <span class="pill confirmed">✓ Church: Bani Church</span>
  <span class="pill">Reception: ~100 guests</span>
  <span class="pill">For family discussion</span>
@@ -936,7 +971,7 @@ th {
  </div>
  <div class="summary-card">
  <span class="label">Target Celebration</span>
- <strong>March · ~100 Guests</strong>
+ <strong>February or March · ~100 Guests</strong>
  <span>Intimate, well-organized family gathering</span>
  </div>
  </div>
@@ -984,7 +1019,7 @@ th {
  <li>Birth Certificate (PSA)</li>
  <li>2×2 ID pictures</li>
  </ul>
- <p class="muted" style="margin-top:10px;margin-bottom:0;">Confirm number of copies, document validity window (usually within 3–6 months before March), and requirements for both parties.</p>
+ <p class="muted" style="margin-top:10px;margin-bottom:0;">Confirm number of copies, document validity window (usually within 3–6 months before the wedding), and requirements for both parties.</p>
  </div>
 
  <div class="panel" id="process">
@@ -1001,9 +1036,9 @@ th {
  </ul>
  </div>
 
- <div class="note"><b>March dates:</b> March falls within Lent. Holy Week is March 21–27 and Easter Sunday is March 28, so ask the parish about March 6, 13, or 20, and whether they limit decorations or the Mass during Lent.</div>
+ <div class="note"><b>February and March dates:</b> Lent starts on February 10. Holy Week is March 21–27 and Easter Sunday is March 28. Ask the parish which Saturday is open, and whether they limit decorations or the Mass during Lent.</div>
 
- <div class="note"><b>Reminder:</b> Verify the latest parish checklist, available March wedding dates, and fee directly with the Bani Church parish office before requesting dated certificates.</div>
+ <div class="note"><b>Reminder:</b> Verify the latest parish checklist, available February and March dates, and fee directly with the Bani Church parish office before requesting dated certificates.</div>
 
  <div class="footer">
  <span>Based on church-provided list</span>
@@ -1080,7 +1115,7 @@ th {
  </div>
  <div class="spec-box">
  <span>Target Schedule</span>
- <strong>March (Time TBD)</strong>
+ <strong>February or March (date and time to confirm)</strong>
  </div>
  <div class="spec-box">
  <span>Church Fee</span>
@@ -1091,7 +1126,7 @@ th {
  <strong>To add exact address</strong>
  </div>
  </div>
- <p class="muted" style="margin-bottom:0;"><b>Next action for Bani Church:</b> Visit or contact the parish office to lock in the available March wedding date &amp; time slot, confirm the church marriage fee/inclusions (priest stipend, choir, carpet/lights), and note the exact parish address for invitations.</p>
+ <p class="muted" style="margin-bottom:0;"><b>Next action for Bani Church:</b> Visit or contact the parish office to lock in the wedding date &amp; time slot, confirm the church marriage fee/inclusions (priest stipend, choir, carpet/lights), and note the exact parish address for invitations.</p>
  </div>
  </div>
  </div>
@@ -1138,7 +1173,7 @@ th {
    <div class="media-placeholder"><strong>Simple white and green</strong><span style="font-size:12px;">Drawing not available</span></div>
   </div>
   <h4>Simple white and green</h4>
-  <p class="muted">Best fit for a March wedding during Lent</p>
+  <p class="muted">Best fit for a wedding during Lent</p>
   <div class="swatches" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#f3ead9"></i><i style="background:#6f8a63"></i></div>
   <ul><li>2 altar flower arrangements</li><li>Ribbon and small greenery on every other pew</li><li>2 altar candles</li><li>No aisle runner</li></ul>
  </div>
@@ -1638,7 +1673,7 @@ th {
  <section class="slide" id="suppliers">
  <div class="kicker">05 · Other wedding suppliers</div>
  <h2>Other essentials to arrange</h2>
- <p>Key wedding suppliers and personal preparations to complete our March celebration.</p>
+ <p>Key wedding suppliers and personal preparations to complete our celebration.</p>
 
  <div class="list">
  <button class="item" aria-expanded="false" data-panel="photo" onclick="toggle('photo', this)">
@@ -1809,7 +1844,7 @@ th {
    <p><b>Delivery through Google Drive:</b> Photos in 1–4 weeks, films in 1–8 weeks.</p>
    <p><b>Raw files:</b> We provide the external drive (SSD or hard drive).</p>
    <p><b>Transportation:</b> Added on top of the package, based on an estimate. The supplier is based in Rosales, Pangasinan; Baguio City; and Valenzuela.</p>
-   <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> March date availability, transportation fee to Bani and Alaminos, down payment, cancellation terms, and rate for mothers’ and entourage makeup. The contract is emailed after the down payment, so ask for a copy to read first.</p>
+   <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> Wedding date availability, transportation fee to Bani and Alaminos, down payment, cancellation terms, and rate for mothers’ and entourage makeup. The contract is emailed after the down payment, so ask for a copy to read first.</p>
   </div>
  </details>
  <div class="option"><b>Option 2:</b> [Studio / supplier, coverage hours, deliverables, price]</div>
@@ -1887,7 +1922,7 @@ th {
  <tr>
  <td><b>Wedding date</b></td>
  <td><span class="badge pending">To decide</span></td>
- <td>March 6, 13, or 20. Ask the parish which is open, and the fee.</td>
+ <td>A Saturday in February or March. See the calendar on the next slide, then ask the parish.</td>
  </tr>
  <tr>
  <td><b>Venue and food</b></td>
@@ -1937,6 +1972,153 @@ th {
  <p class="intro">Pick one, then tap Next. The total at the bottom updates right away. Venue and catering amounts are for 100 guests.</p>
 
  <form id="choice-form" onsubmit="return false">
+ <fieldset class="pick" id="date-choice">
+ <legend>Wedding date</legend>
+ <p class="muted">Tap a date to choose it or to see the conflict.</p>
+ <div class="month-tabs">
+ <button type="button" data-month="february" aria-pressed="false">February 2027</button>
+ <button type="button" data-month="march" aria-pressed="true">March 2027</button>
+ </div>
+ <div class="calendar" id="month-february" hidden>
+ <span class="day-name">Sun</span>
+ <span class="day-name">Mon</span>
+ <span class="day-name">Tue</span>
+ <span class="day-name">Wed</span>
+ <span class="day-name">Thu</span>
+ <span class="day-name">Fri</span>
+ <span class="day-name">Sat</span>
+ <span></span>
+ <label class="day ask" data-note="Very soon. The parish usually needs at least one month, plus time for papers and suppliers."><input type="radio" name="date" value="Monday, February 1, 2027" aria-label="Monday, February 1, 2027. Ask"><b>1</b><small>Ask</small></label>
+ <label class="day ask" data-note="Very soon. The parish usually needs at least one month, plus time for papers and suppliers."><input type="radio" name="date" value="Tuesday, February 2, 2027" aria-label="Tuesday, February 2, 2027. Ask"><b>2</b><small>Ask</small></label>
+ <label class="day ask" data-note="Very soon. The parish usually needs at least one month, plus time for papers and suppliers."><input type="radio" name="date" value="Wednesday, February 3, 2027" aria-label="Wednesday, February 3, 2027. Ask"><b>3</b><small>Ask</small></label>
+ <label class="day ask" data-note="Very soon. The parish usually needs at least one month, plus time for papers and suppliers."><input type="radio" name="date" value="Thursday, February 4, 2027" aria-label="Thursday, February 4, 2027. Ask"><b>4</b><small>Ask</small></label>
+ <label class="day ask" data-note="Very soon. The parish usually needs at least one month, plus time for papers and suppliers."><input type="radio" name="date" value="Friday, February 5, 2027" aria-label="Friday, February 5, 2027. Ask"><b>5</b><small>Ask</small></label>
+ <label class="day ask" data-note="Last Saturday before Lent, but it is Chinese New Year, a special non-working day, and only 5 weeks away."><input type="radio" name="date" value="Saturday, February 6, 2027" aria-label="Saturday, February 6, 2027. Ask"><b>6</b><small>Ask</small></label>
+ <label class="day ask" data-note="Sunday before Lent. The church has regular Masses, so ask the parish. Only 5 weeks away."><input type="radio" name="date" value="Sunday, February 7, 2027" aria-label="Sunday, February 7, 2027. Ask"><b>7</b><small>Ask</small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Monday, February 8, 2027" aria-label="Monday, February 8, 2027"><b>8</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Tuesday, February 9, 2027" aria-label="Tuesday, February 9, 2027"><b>9</b><small></small></label>
+ <button type="button" class="day no" data-note="Ash Wednesday, the start of Lent. A wedding Mass is not held on this day." data-full="Wednesday, February 10, 2027" aria-label="Wednesday, February 10, 2027. Avoid. Ash Wednesday, the start of Lent. A wedding Mass is not held on this day."><b>10</b><small>Avoid</small></button>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Thursday, February 11, 2027" aria-label="Thursday, February 11, 2027"><b>11</b><small></small></label>
+ <label class="day ask" data-note="Friday in Lent. Catholics do not eat meat, so the menu must change."><input type="radio" name="date" value="Friday, February 12, 2027" aria-label="Friday, February 12, 2027. Ask"><b>12</b><small>Ask</small></label>
+ <label class="day ask" data-note="Saturday, but it is Valentine’s weekend and only 6 weeks away. Suppliers may be fully booked."><input type="radio" name="date" value="Saturday, February 13, 2027" aria-label="Saturday, February 13, 2027. Ask"><b>13</b><small>Ask</small></label>
+ <button type="button" class="day no" data-note="Sunday of Lent. A wedding Mass is not held on this day." data-full="Sunday, February 14, 2027" aria-label="Sunday, February 14, 2027. Avoid. Sunday of Lent. A wedding Mass is not held on this day."><b>14</b><small>Avoid</small></button>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Monday, February 15, 2027" aria-label="Monday, February 15, 2027"><b>15</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Tuesday, February 16, 2027" aria-label="Tuesday, February 16, 2027"><b>16</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Wednesday, February 17, 2027" aria-label="Wednesday, February 17, 2027"><b>17</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Thursday, February 18, 2027" aria-label="Thursday, February 18, 2027"><b>18</b><small></small></label>
+ <label class="day ask" data-note="Friday in Lent. Catholics do not eat meat, so the menu must change."><input type="radio" name="date" value="Friday, February 19, 2027" aria-label="Friday, February 19, 2027. Ask"><b>19</b><small>Ask</small></label>
+ <label class="day best" data-note="Saturday, easy for guests. About 7 weeks to prepare, so the papers must start right away."><input type="radio" name="date" value="Saturday, February 20, 2027" aria-label="Saturday, February 20, 2027. Best"><b>20</b><small>Best</small></label>
+ <button type="button" class="day no" data-note="Sunday of Lent. A wedding Mass is not held on this day." data-full="Sunday, February 21, 2027" aria-label="Sunday, February 21, 2027. Avoid. Sunday of Lent. A wedding Mass is not held on this day."><b>21</b><small>Avoid</small></button>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Monday, February 22, 2027" aria-label="Monday, February 22, 2027"><b>22</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Tuesday, February 23, 2027" aria-label="Tuesday, February 23, 2027"><b>23</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Wednesday, February 24, 2027" aria-label="Wednesday, February 24, 2027"><b>24</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Thursday, February 25, 2027" aria-label="Thursday, February 25, 2027"><b>25</b><small></small></label>
+ <label class="day ask" data-note="Friday in Lent. Catholics do not eat meat, so the menu must change."><input type="radio" name="date" value="Friday, February 26, 2027" aria-label="Friday, February 26, 2027. Ask"><b>26</b><small>Ask</small></label>
+ <label class="day best" data-note="Saturday, easy for guests. About 8 weeks to prepare."><input type="radio" name="date" value="Saturday, February 27, 2027" aria-label="Saturday, February 27, 2027. Best"><b>27</b><small>Best</small></label>
+ <button type="button" class="day no" data-note="Sunday of Lent. A wedding Mass is not held on this day." data-full="Sunday, February 28, 2027" aria-label="Sunday, February 28, 2027. Avoid. Sunday of Lent. A wedding Mass is not held on this day."><b>28</b><small>Avoid</small></button>
+ </div>
+ <div class="calendar" id="month-march">
+ <span class="day-name">Sun</span>
+ <span class="day-name">Mon</span>
+ <span class="day-name">Tue</span>
+ <span class="day-name">Wed</span>
+ <span class="day-name">Thu</span>
+ <span class="day-name">Fri</span>
+ <span class="day-name">Sat</span>
+ <span></span>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Monday, March 1, 2027" aria-label="Monday, March 1, 2027"><b>1</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Tuesday, March 2, 2027" aria-label="Tuesday, March 2, 2027"><b>2</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Wednesday, March 3, 2027" aria-label="Wednesday, March 3, 2027"><b>3</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Thursday, March 4, 2027" aria-label="Thursday, March 4, 2027"><b>4</b><small></small></label>
+ <label class="day ask" data-note="Friday in Lent. Catholics do not eat meat, so the menu must change."><input type="radio" name="date" value="Friday, March 5, 2027" aria-label="Friday, March 5, 2027. Ask"><b>5</b><small>Ask</small></label>
+ <label class="day best" data-note="Saturday, easy for guests. About 9 weeks to prepare."><input type="radio" name="date" value="Saturday, March 6, 2027" aria-label="Saturday, March 6, 2027. Best"><b>6</b><small>Best</small></label>
+ <button type="button" class="day no" data-note="Sunday of Lent. A wedding Mass is not held on this day." data-full="Sunday, March 7, 2027" aria-label="Sunday, March 7, 2027. Avoid. Sunday of Lent. A wedding Mass is not held on this day."><b>7</b><small>Avoid</small></button>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Monday, March 8, 2027" aria-label="Monday, March 8, 2027"><b>8</b><small></small></label>
+ <label class="day ask" data-note="Possible Eid’l Fitr holiday, March 9 or 10. The final date is not yet announced."><input type="radio" name="date" value="Tuesday, March 9, 2027" aria-label="Tuesday, March 9, 2027. Ask"><b>9</b><small>Ask</small></label>
+ <label class="day ask" data-note="Possible Eid’l Fitr holiday, March 9 or 10. The final date is not yet announced."><input type="radio" name="date" value="Wednesday, March 10, 2027" aria-label="Wednesday, March 10, 2027. Ask"><b>10</b><small>Ask</small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Thursday, March 11, 2027" aria-label="Thursday, March 11, 2027"><b>11</b><small></small></label>
+ <label class="day ask" data-note="Friday in Lent. Catholics do not eat meat, so the menu must change."><input type="radio" name="date" value="Friday, March 12, 2027" aria-label="Friday, March 12, 2027. Ask"><b>12</b><small>Ask</small></label>
+ <label class="day best" data-note="Saturday, easy for guests. One more week to prepare than March 6."><input type="radio" name="date" value="Saturday, March 13, 2027" aria-label="Saturday, March 13, 2027. Best"><b>13</b><small>Best</small></label>
+ <button type="button" class="day no" data-note="Sunday of Lent. A wedding Mass is not held on this day." data-full="Sunday, March 14, 2027" aria-label="Sunday, March 14, 2027. Avoid. Sunday of Lent. A wedding Mass is not held on this day."><b>14</b><small>Avoid</small></button>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Monday, March 15, 2027" aria-label="Monday, March 15, 2027"><b>15</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Tuesday, March 16, 2027" aria-label="Tuesday, March 16, 2027"><b>16</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Wednesday, March 17, 2027" aria-label="Wednesday, March 17, 2027"><b>17</b><small></small></label>
+ <label class="day ok" data-note="Weekday. Easier to book, but some guests may have work."><input type="radio" name="date" value="Thursday, March 18, 2027" aria-label="Thursday, March 18, 2027"><b>18</b><small></small></label>
+ <label class="day ask" data-note="Feast of St. Joseph. Ask the parish if a wedding is allowed."><input type="radio" name="date" value="Friday, March 19, 2027" aria-label="Friday, March 19, 2027. Ask"><b>19</b><small>Ask</small></label>
+ <label class="day best" data-note="Saturday, easy for guests. The most time to prepare, but Palm Sunday is the next day, so ask for a morning schedule."><input type="radio" name="date" value="Saturday, March 20, 2027" aria-label="Saturday, March 20, 2027. Best"><b>20</b><small>Best</small></label>
+ <button type="button" class="day no" data-note="Palm Sunday, the start of Holy Week." data-full="Sunday, March 21, 2027" aria-label="Sunday, March 21, 2027. Avoid. Palm Sunday, the start of Holy Week."><b>21</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Holy Week. The church is busy and weddings are avoided." data-full="Monday, March 22, 2027" aria-label="Monday, March 22, 2027. Avoid. Holy Week. The church is busy and weddings are avoided."><b>22</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Holy Week. The church is busy and weddings are avoided." data-full="Tuesday, March 23, 2027" aria-label="Tuesday, March 23, 2027. Avoid. Holy Week. The church is busy and weddings are avoided."><b>23</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Holy Week. The church is busy and weddings are avoided." data-full="Wednesday, March 24, 2027" aria-label="Wednesday, March 24, 2027. Avoid. Holy Week. The church is busy and weddings are avoided."><b>24</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Maundy Thursday, a regular holiday." data-full="Thursday, March 25, 2027" aria-label="Thursday, March 25, 2027. Avoid. Maundy Thursday, a regular holiday."><b>25</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Good Friday, a regular holiday. No weddings." data-full="Friday, March 26, 2027" aria-label="Friday, March 26, 2027. Avoid. Good Friday, a regular holiday. No weddings."><b>26</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Black Saturday, a special non-working day. No weddings." data-full="Saturday, March 27, 2027" aria-label="Saturday, March 27, 2027. Avoid. Black Saturday, a special non-working day. No weddings."><b>27</b><small>Avoid</small></button>
+ <button type="button" class="day no" data-note="Easter Sunday. A wedding Mass is not held on this day." data-full="Sunday, March 28, 2027" aria-label="Sunday, March 28, 2027. Avoid. Easter Sunday. A wedding Mass is not held on this day."><b>28</b><small>Avoid</small></button>
+ <label class="day ask" data-note="Lent is over, but this is the week after Easter. Ask the parish. Guests may have work."><input type="radio" name="date" value="Monday, March 29, 2027" aria-label="Monday, March 29, 2027. Ask"><b>29</b><small>Ask</small></label>
+ <label class="day ask" data-note="Lent is over, but this is the week after Easter. Ask the parish. Guests may have work."><input type="radio" name="date" value="Tuesday, March 30, 2027" aria-label="Tuesday, March 30, 2027. Ask"><b>30</b><small>Ask</small></label>
+ <label class="day ask" data-note="Lent is over, but this is the week after Easter. Ask the parish. Guests may have work."><input type="radio" name="date" value="Wednesday, March 31, 2027" aria-label="Wednesday, March 31, 2027. Ask"><b>31</b><small>Ask</small></label>
+ </div>
+ <p class="day-info" id="day-info" aria-live="polite"></p>
+ <div class="day-legend">
+ <span><i class="best"></i>Best: Saturday, no conflict</span>
+ <span><i class="ok"></i>Weekday, no conflict</span>
+ <span><i class="ask"></i>Ask first: possible conflict</span>
+ <span><i class="no"></i>Avoid: Ash Wednesday, Lent Sunday, Holy Week, Easter</span>
+ </div>
+ <label class="backup">Backup date
+ <select name="backup">
+ <option value="">No backup yet</option>
+ <option>Monday, February 1, 2027</option>
+ <option>Tuesday, February 2, 2027</option>
+ <option>Wednesday, February 3, 2027</option>
+ <option>Thursday, February 4, 2027</option>
+ <option>Friday, February 5, 2027</option>
+ <option>Saturday, February 6, 2027</option>
+ <option>Sunday, February 7, 2027</option>
+ <option>Monday, February 8, 2027</option>
+ <option>Tuesday, February 9, 2027</option>
+ <option>Thursday, February 11, 2027</option>
+ <option>Friday, February 12, 2027</option>
+ <option>Saturday, February 13, 2027</option>
+ <option>Monday, February 15, 2027</option>
+ <option>Tuesday, February 16, 2027</option>
+ <option>Wednesday, February 17, 2027</option>
+ <option>Thursday, February 18, 2027</option>
+ <option>Friday, February 19, 2027</option>
+ <option>Saturday, February 20, 2027</option>
+ <option>Monday, February 22, 2027</option>
+ <option>Tuesday, February 23, 2027</option>
+ <option>Wednesday, February 24, 2027</option>
+ <option>Thursday, February 25, 2027</option>
+ <option>Friday, February 26, 2027</option>
+ <option>Saturday, February 27, 2027</option>
+ <option>Monday, March 1, 2027</option>
+ <option>Tuesday, March 2, 2027</option>
+ <option>Wednesday, March 3, 2027</option>
+ <option>Thursday, March 4, 2027</option>
+ <option>Friday, March 5, 2027</option>
+ <option>Saturday, March 6, 2027</option>
+ <option>Monday, March 8, 2027</option>
+ <option>Tuesday, March 9, 2027</option>
+ <option>Wednesday, March 10, 2027</option>
+ <option>Thursday, March 11, 2027</option>
+ <option>Friday, March 12, 2027</option>
+ <option>Saturday, March 13, 2027</option>
+ <option>Monday, March 15, 2027</option>
+ <option>Tuesday, March 16, 2027</option>
+ <option>Wednesday, March 17, 2027</option>
+ <option>Thursday, March 18, 2027</option>
+ <option>Friday, March 19, 2027</option>
+ <option>Saturday, March 20, 2027</option>
+ <option>Monday, March 29, 2027</option>
+ <option>Tuesday, March 30, 2027</option>
+ <option>Wednesday, March 31, 2027</option>
+ <option>April 2027, after Easter</option>
+ </select>
+ </label>
+ <p class="muted">The parish has the final say. Do not pay any supplier until the church confirms the date.</p>
+ </fieldset>
+
  <fieldset class="pick">
  <legend>Venue and catering</legend>
  <p class="muted">Prices are for 100 guests.</p>
@@ -2270,6 +2452,23 @@ const CHOICE_KEY = 'wedding-choices';
 const choiceForm = document.getElementById('choice-form');
 const peso = n => '₱' + n.toLocaleString('en-PH');
 
+/* Calendar: shows why a date is good or in conflict */
+function showDayInfo(picked) {
+ const day = picked && picked.closest('.day');
+ document.getElementById('day-info').textContent = day
+ ? (day.dataset.full || picked.value) + ': ' + day.dataset.note
+ : 'No date chosen yet. The best choices are the Saturdays February 20 and 27, and March 6, 13, and 20.';
+}
+function showMonth(month) {
+ document.querySelectorAll('.month-tabs button').forEach(tab => {
+ const active = tab.dataset.month === month;
+ tab.setAttribute('aria-pressed', active);
+ document.getElementById('month-' + tab.dataset.month).hidden = !active;
+ });
+}
+document.querySelectorAll('.month-tabs button').forEach(tab => tab.addEventListener('click', () => showMonth(tab.dataset.month)));
+document.querySelectorAll('.day.no').forEach(day => day.addEventListener('click', () => showDayInfo(day)));
+
 let wasBundle = false;
 let tally = {}; // what the saved list shows
 
@@ -2301,6 +2500,15 @@ function updateTotal() {
  addLine(name, 0);
  lines.lastElementChild.querySelector('b').textContent = 'Not needed';
  };
+ const { date, backup } = choiceForm.elements;
+ const showDate = (label, value) => {
+ addLine(label + ': ' + value, 0);
+ lines.lastElementChild.querySelector('b').textContent = '';
+ items[items.length - 1].included = items[items.length - 1].noPrice = true;
+ };
+ if (date.value) showDate('Wedding date', date.value);
+ if (backup.value) showDate('Backup date', backup.value);
+ showDayInfo(choiceForm.querySelector('input[name="date"]:checked'));
  const SKIPPED = { styling: 'Reception styling', churchpkg: 'Church styling', dj: 'DJ / host', coord: 'Coordinator' };
  const addNote = text => {
  const p = document.createElement('p');
@@ -2380,6 +2588,8 @@ function updateTotal() {
  else if (input.name !== 'other' && !(input.name === 'hmua' && photoPkg)) missing.push(input.dataset.cost);
  });
 
+ if (!date.value) addNote('Choose a wedding date.');
+ else if (date.value === backup.value) addNote('The backup date is the same as the wedding date. Choose another one.');
  if (unbundled) addNote('One bundle service is not needed, so this now uses Mama Mia’s separate prices.');
  if (!venue) addNote('Choose a venue to complete the total.');
  if (islatel && !feno) addNote('Choose a Feno catering set to complete the total.');
@@ -2448,7 +2658,7 @@ function drawTally() {
  const itemFont = '34px ' + FONT, noteFont = '28px ' + FONT;
  const items = tally.items.map(item => ({
  rows: wrap(costsHidden ? item.name.replace(/ \(₱[^)]*\)/, '') : item.name, itemFont, W - PAD * 2 - (costsHidden ? 0 : 240)),
- price: item.included ? 'Included' : peso(item.amount)
+ price: item.noPrice ? '' : item.included ? 'Included' : peso(item.amount)
  }));
  const notes = tally.missing.length ? wrap((costsHidden ? 'Still to arrange: ' : 'No price yet: ') + tally.missing.join(', ') + '.', noteFont, W - PAD * 2) : [];
  const empty = !items.length;
@@ -2553,11 +2763,12 @@ try {
 choiceForm.addEventListener('input', () => { updateTotal(); saveChoices(); });
 document.getElementById('clear-choice').addEventListener('click', () => { choiceForm.reset(); updateTotal(); saveChoices(); });
 updateTotal();
+if (choiceForm.elements.date.value.includes('February')) showMonth('february');
 
 /* Slides: the address (#church, #total-3) decides what shows, so links and the phone's back button work */
 const totalSlide = document.getElementById('total');
 const steps = [...choiceForm.querySelectorAll('fieldset:not(#set-choice)')].map(field => [field]);
-steps[0].push(document.getElementById('set-choice')); // the Feno sets belong to the venue step
+steps.find(step => step[0].querySelector('[name="venue"]')).push(document.getElementById('set-choice')); // the Feno sets belong to the venue step
 steps.push([...totalSlide.querySelectorAll('.result, .result ~ p, .result ~ .tally-actions')]);
 const stepCount = document.createElement('p');
 stepCount.className = 'step-count';
