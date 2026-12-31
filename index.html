@@ -383,6 +383,51 @@ p {
 .panel-header h3 { margin: 0; }
 
 /* Venue & Church Feature Cards with Image Slots */
+.venue-choice {
+ border: 1px solid var(--line);
+ border-radius: 14px;
+ background: #fffdfa;
+ margin: 14px 0;
+ overflow: hidden;
+}
+.venue-choice[open] { border-color: var(--rose); background: #fffaf8; }
+.venue-choice summary {
+ list-style: none;
+ cursor: pointer;
+ display: grid;
+ grid-template-columns: minmax(0,1fr) auto;
+ gap: 12px;
+ align-items: center;
+ padding: 18px 20px;
+}
+.venue-choice summary::-webkit-details-marker { display:none; }
+.venue-choice summary::after {
+ content: '+';
+ width: 34px; height: 34px;
+ display: grid; place-items: center;
+ border-radius: 50%;
+ background: #f6ece8;
+ color: var(--rose);
+ font-size: 23px;
+ line-height: 1;
+}
+.venue-choice[open] summary::after { content: '−'; }
+.venue-choice-title { display:block; font-size:18px; font-weight:700; color:var(--ink); }
+.venue-choice-sub { display:block; margin-top:5px; color:var(--muted); font-size:13.5px; line-height:1.5; }
+.venue-price { display:inline-block; margin-top:9px; font-weight:700; color:var(--ink); }
+.venue-detail { border-top:1px solid var(--line); padding:18px 20px 20px; }
+.venue-detail p { margin:0 0 10px; }
+.venue-menu { border:1px solid #e5d7ca; background:#fff; border-radius:12px; padding:14px 16px; margin-top:10px; }
+.venue-menu h4 { margin:0 0 6px; color:var(--ink); font-size:15px; }
+.venue-menu p { margin:0; color:var(--muted); line-height:1.6; }
+.venue-facts { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+.venue-fact { background:#f5eee6; border-radius:999px; padding:7px 11px; color:var(--ink); font-size:13px; }
+@media (max-width: 640px) {
+ .venue-choice summary { padding:16px; }
+ .venue-detail { padding:15px 16px 17px; }
+ .venue-choice-title { font-size:16px; }
+}
+
 .feature-card {
  display: grid;
  grid-template-columns: 300px 1fr;
@@ -970,97 +1015,78 @@ th {
 
  <div class="panel" id="venue">
  <div class="panel-header">
- <h3>Reception Venue Options</h3>
- <span class="badge option-ready">2 Options · Open for Comparison</span>
+  <h3>Reception Venue Options</h3>
+  <span class="badge option-ready">2 venues to compare</span>
  </div>
 
- <div class="feature-card">
- <div class="media-frame">
- <img src="the-pavilion.webp" data-fallback="assets/the-pavilion.webp" alt="The Pavilion Events Place" onclick="openLightbox(this)" onerror="handleImgError(this)">
- <span class="zoom-hint">Tap to enlarge</span>
- <div class="media-placeholder">
- <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>
- </svg>
- <strong>The Pavilion Events Place</strong>
- <span style="font-size:12px;">Venue Option 1 Photo Slot</span>
- <code>assets/the-pavilion.webp</code>
- </div>
- </div>
-
- <div>
- <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
- <strong style="font-size:18px;">Option 1: The Pavilion Events Place</strong>
- <span class="badge option-ready">₱25,000 · Venue Only</span>
- </div>
-
- <div class="specs-grid">
- <div class="spec-box">
- <span>Rental Rate</span>
- <strong>₱25,000</strong>
- </div>
- <div class="spec-box">
- <span>Duration</span>
- <strong>4 Hours</strong>
- </div>
- <div class="spec-box">
- <span>Target Guests</span>
- <strong>~100 Pax</strong>
- </div>
- <div class="spec-box">
- <span>Inclusions</span>
- <strong>Venue Only</strong>
- </div>
- </div>
-
- <p class="muted" style="margin-bottom:6px;"><b>Important note:</b> Venue-only rental — <strong>walang kasamang catering package at styling</strong>, kaya kailangan ng hiwalay na catering at venue stylist.</p>
- <p class="muted" style="margin-bottom:0;"><b>To verify before booking:</b> Exact inclusions (air-conditioning, basic lights/sound, chairs/tables, backup generator), free setup/ingress hours, corkage fees for external caterers, and hourly overtime rate.</p>
- </div>
- </div>
-
- <div class="feature-card">
- <div class="media-frame is-placeholder">
-  <div class="media-placeholder" style="display:flex;">
-   <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>
-   </svg>
-   <strong>Villa Camba</strong>
-   <span style="font-size:12px;">Venue Option 2 · Photo to add</span>
+ <details class="venue-choice">
+  <summary>
+   <span>
+    <span class="venue-choice-title">Option 1 · The Pavilion Events Place</span>
+    <span class="venue-choice-sub">Venue-only rental · Separate catering and styling required</span>
+    <span class="venue-price">₱25,000 · 4 hours</span>
+   </span>
+  </summary>
+  <div class="venue-detail">
+   <div class="venue-facts">
+    <span class="venue-fact">Approx. 100 guests</span>
+    <span class="venue-fact">Venue only</span>
+    <span class="venue-fact">4-hour use</span>
+   </div>
+   <p><b>What to plan separately:</b> Catering, reception styling, and other suppliers.</p>
+   <p class="muted" style="margin-bottom:0;"><b>Before booking, confirm:</b> Tables and chairs, air-conditioning, lights and sound, generator, ingress/setup time, corkage, and overtime fees.</p>
   </div>
- </div>
- <div>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-   <strong style="font-size:18px;">Option 2: Villa Camba</strong>
-   <span class="badge option-ready">₱15,000 · Separate Venue Fee</span>
+ </details>
+
+ <details class="venue-choice">
+  <summary>
+   <span>
+    <span class="venue-choice-title">Option 2 · Villa Camba</span>
+    <span class="venue-choice-sub">Decorated venue + Elegant Sapphire catering package</span>
+    <span class="venue-price">₱15,000 venue fee · Catering ₱690/head + 12%</span>
+   </span>
+  </summary>
+  <div class="venue-detail">
+   <div class="venue-facts">
+    <span class="venue-fact">Separate venue fee: ₱15,000</span>
+    <span class="venue-fact">Venue already decorated</span>
+    <span class="venue-fact">Tiffany chairs included in package amenities</span>
+   </div>
+   <p><b>Elegant Sapphire package — quoted catering totals:</b></p>
+   <div class="venue-facts">
+    <span class="venue-fact">100 guests: ₱77,280</span>
+    <span class="venue-fact">150 guests: ₱115,920</span>
+    <span class="venue-fact">300 guests: ₱231,840</span>
+   </div>
+   <p><b>Estimated combined total for 100 guests:</b> ₱92,280 (₱77,280 catering + ₱15,000 venue fee).</p>
+   <p class="muted">Choose from the three quoted menu selections below:</p>
+   <div class="venue-menu">
+    <h4>Menu A</h4>
+    <p>Assorted nuts; roast beef in mushroom sauce; chicken pastel; fish fillet with tartar sauce; sautéed ubod; Chinese flat noodles; pandan rice; buko pandan; iced tea or soft drinks.</p>
+   </div>
+   <div class="venue-menu">
+    <h4>Menu B</h4>
+    <p>Assorted nuts; roast beef in mushroom sauce; chicken teriyaki; fish fillet with tartar sauce; buttered vegetables; sotanghon special; pandan rice; buko pandan; iced tea or soft drinks.</p>
+   </div>
+   <div class="venue-menu">
+    <h4>Menu C</h4>
+    <p>Assorted nuts; beef spareribs with sesame; pork teriyaki; chicken ala Kiev; buttered vegetables; Canton special; pandan rice; buko pandan; iced tea or soft drinks.</p>
+   </div>
+   <p class="muted" style="margin:12px 0 0;"><b>To confirm:</b> Full package inclusions, final guest count, setup/ingress time, and any additional charges.</p>
   </div>
-  <div class="specs-grid">
-   <div class="spec-box"><span>Venue Fee</span><strong>₱15,000</strong></div>
-   <div class="spec-box"><span>Catering Package</span><strong>Elegant Sapphire</strong></div>
-   <div class="spec-box"><span>Package Rate</span><strong>₱690 / head + 12%</strong></div>
-   <div class="spec-box"><span>Chair Inclusion</span><strong>Tiffany chairs</strong></div>
-  </div>
-  <p class="muted"><b>Venue decoration:</b> The venue itself is already decorated, according to the supplier.</p>
-  <p class="muted"><b>Package amenity confirmed:</b> Use of Tiffany chairs is included under the Elegant Sapphire package amenities.</p>
-  <p class="muted"><b>Quoted catering total for 100 guests:</b> ₱77,280 (₱690 × 100 + 12%). With the separate ₱15,000 venue fee, the combined estimate is <strong>₱92,280</strong>.</p>
-  <p class="muted" style="margin-bottom:0;"><b>To verify before booking:</b> Confirm the full Sapphire package inclusions and whether the 12% applies to the package total, plus setup/ingress hours, overtime, and any other fees.</p>
- </div>
+ </details>
 </div>
- </div>
 
- <div class="panel" id="food">
+<div class="panel" id="food">
  <div class="panel-header">
- <h3>Catering options (~100 guests)</h3>
- <span class="badge option-ready">Villa Camba package quoted</span>
+  <h3>Catering options</h3>
+  <span class="badge option-ready">1 package quoted</span>
  </div>
- <div class="option highlight"><b>Villa Camba / Elegant Sapphire Package:</b> ₱690 per head + 12%. Quoted totals: 100 heads — ₱77,280; 150 heads — ₱115,920; 300 heads — ₱231,840. The Villa Camba venue fee of ₱15,000 is separate from catering.</div>
- <div class="option"><b>Menu A:</b> Assorted nuts; roast beef in mushroom sauce; chicken pastel; fish fillet with tartar sauce; sautéed ubod; Chinese flat noodles; pandan rice; buko pandan; iced tea or soft drinks.</div>
- <div class="option"><b>Menu B:</b> Assorted nuts; roast beef in mushroom sauce; chicken teriyaki; fish fillet with tartar sauce; buttered vegetables; sotanghon special; pandan rice; buko pandan; iced tea or soft drinks.</div>
- <div class="option"><b>Menu C:</b> Assorted nuts; beef spareribs with sesame; pork teriyaki; chicken ala Kiev; buttered vegetables; Canton special; pandan rice; buko pandan; iced tea or soft drinks.</div>
- <div class="option"><b>The Pavilion:</b> Venue-only rental (₱25,000 / 4 hrs), so an external caterer is still needed. Compare external catering and styling quotes separately against Villa Camba's quoted package.</div>
- <p class="muted" style="margin-bottom:0;">Confirm package inclusions, final guest count, menu selection, and whether any additional fees apply before booking.</p>
- </div>
+ <div class="option highlight"><b>Villa Camba · Elegant Sapphire:</b> ₱690 per head + 12%. Quoted totals: 100 guests — ₱77,280; 150 guests — ₱115,920; 300 guests — ₱231,840. The ₱15,000 venue fee is separate.</div>
+ <p class="muted" style="margin-bottom:0;">Menu A, B, and C are shown inside <b>Venue Options → Option 2 · Villa Camba</b>. The Pavilion is venue-only and still needs a separate caterer.</p>
+</div>
 
- <div class="panel" id="vstyle">
+<div class="panel" id="vstyle">
  <div class="panel-header">
  <h3>Venue stylist options</h3>
  <span class="badge pending">Needed for Venue-Only Setup</span>
