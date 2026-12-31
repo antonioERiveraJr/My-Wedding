@@ -750,6 +750,11 @@ th {
 
 .venue-photo { max-width: 460px; aspect-ratio: 1; margin-bottom: 14px; }
 
+.venue-photo.portrait { max-width: 340px; aspect-ratio: 3 / 4; }
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.photo-grid .media-frame { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .photo-grid { grid-template-columns: 1fr; } }
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -1139,6 +1144,11 @@ th {
    </span>
   </summary>
   <div class="venue-detail">
+   <div class="media-frame venue-photo portrait">
+    <img src="assets/villa-camba-1.jpg" loading="lazy" alt="Villa Camba – reception table setup" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Villa Camba</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
    <div class="venue-facts">
     <span class="venue-fact">Approx. 100 guests</span>
     <span class="venue-fact">Decorated venue</span>
@@ -1162,6 +1172,19 @@ th {
    </span>
   </summary>
   <div class="venue-detail">
+   <div class="photo-grid">
+    <div class="media-frame">
+     <img src="assets/first-islatel-1.jpg" loading="lazy" alt="The First Islatel – sample wedding setup 1" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Tap to enlarge</span>
+     <div class="media-placeholder"><strong>The First Islatel</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+    <div class="media-frame">
+     <img src="assets/first-islatel-2.jpg" loading="lazy" alt="The First Islatel – sample wedding setup 2" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Tap to enlarge</span>
+     <div class="media-placeholder"><strong>The First Islatel</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+   </div>
+   <p class="muted">Sample setups from past events. Full styling is a separate charge; the food and venue promo includes only a standard stage and backdrop.</p>
    <div class="venue-facts">
     <span class="venue-fact">100 pax</span>
     <span class="venue-fact">Exclusive venue use · 4 hours</span>
@@ -1337,6 +1360,11 @@ th {
    </span>
   </summary>
   <div class="choice-body">
+   <div class="media-frame venue-photo portrait">
+    <img src="assets/villa-camba-1.jpg" loading="lazy" alt="Villa Camba – reception table setup" onclick="openLightbox(this)" onerror="handleImgError(this)">
+    <span class="zoom-hint">Tap to enlarge</span>
+    <div class="media-placeholder"><strong>Villa Camba</strong><span style="font-size:12px;">Photo not available</span></div>
+   </div>
    <p><b>Venue styling / decoration:</b> Villa Camba is listed as a decorated reception venue. Tiffany chairs are included among the recorded venue amenities.</p>
    <p><b>Separate stylist charge:</b> The available Villa Camba venue details record the ₱15,000 venue fee and decorated-venue amenity, but do not itemize an additional stylist fee or separate styling package price.</p>
    <p class="muted" style="margin-bottom:0;">Confirm with Villa Camba whether the existing venue decoration covers the reception backdrop, couple's table, centerpieces, entrance, and ceiling styling, or whether upgrades incur an additional fee.</p>
@@ -1351,6 +1379,19 @@ th {
    </span>
   </summary>
   <div class="choice-body">
+   <div class="photo-grid">
+    <div class="media-frame">
+     <img src="assets/first-islatel-1.jpg" loading="lazy" alt="The First Islatel – sample wedding setup 1" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Tap to enlarge</span>
+     <div class="media-placeholder"><strong>The First Islatel</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+    <div class="media-frame">
+     <img src="assets/first-islatel-2.jpg" loading="lazy" alt="The First Islatel – sample wedding setup 2" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Tap to enlarge</span>
+     <div class="media-placeholder"><strong>The First Islatel</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+   </div>
+   <p class="muted">Sample setups from past events. Full styling is a separate charge; the food and venue promo includes only a standard stage and backdrop.</p>
    <p><b>Premium Wedding Full Styling — ₱50,000</b></p>
    <ul>
     <li>Backdrop</li>
