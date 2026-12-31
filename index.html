@@ -833,8 +833,8 @@ th {
 @media screen {
  .off { display: none !important; }
  .has-slides .deck { padding-bottom: 96px; }
+ .has-slides .deck:has(#total:not(.off)) { padding-bottom: 170px; }
  .has-slides .slide { min-height: 0; margin-bottom: 0; }
- .has-slides .result-total { bottom: 84px; }
  .has-slides .top { position: sticky; }
 }
 .nav-link.current { background: var(--ink); color: #fff; border-radius: 999px; }
@@ -844,15 +844,79 @@ th {
  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 10px;
  padding: 10px max(12px, calc((100vw - 900px) / 2)); background: rgba(250, 246, 241, 0.97); border-top: 1px solid var(--line);
 }
+.pager .result-total { position: static; grid-column: 1 / -1; margin: 0; padding: 8px 18px; box-shadow: none; }
+.pager .result-total strong { font-size: 25px; }
+.pager .result-total.off { display: none; }
+.month-title { display: none; }
+
+/* TV and PC: use the width so a slide fits the screen; fitSlide() then sizes the text */
+@media screen {
+ .wide .top { padding: 6px 20px; }
+ .wide .top-inner { max-width: none; flex-wrap: nowrap; }
+ .wide .top-actions { width: auto; flex-wrap: nowrap; }
+ .wide .deck { max-width: none; margin: 10px auto 0; padding: 0 20px 76px !important; }
+ .wide .slide { padding: 22px 30px 18px; }
+ .wide .slide > .footer { display: none; }
+ .wide h1 { font-size: 46px; margin: 8px 0 10px; }
+ .wide h2 { font-size: 30px; margin: 4px 0 6px; }
+ .wide .summary-grid { max-width: none; margin-top: 18px; }
+ .wide .list { gap: 12px; margin-top: 12px; }
+ .wide .item { min-height: 0; padding: 12px 16px; }
+ .wide .note { margin-top: 12px; padding: 10px 16px; }
+ .wide .nav-links { gap: 2px; }
+ .wide .nav-link { padding: 6px 7px; font-size: 12px; }
+ .wide h1 br, .wide #decisions .note, .wide .stepping > .tally-actions, .wide .calendar-hint { display: none; }
+ .wide .sub { max-width: none; }
+ .wide .meta { margin-top: 12px; }
+ .wide td, .wide th { padding: 6px 14px; }
+ /* an opened item takes the whole slide */
+ .wide .slide:has(.panel.open) > :is(.kicker, h2, p, .note), .wide .list:has(.panel.open) > .item[aria-expanded="false"] { display: none; }
+ .wide .item[aria-expanded="true"] small { display: none; }
+ .wide .panel.open:has(> .option ~ .option, > .catering-choice ~ .catering-choice, > .venue-choice ~ .venue-choice) { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; align-items: start; }
+ .wide .panel.open:has(> .option ~ .option, > .catering-choice ~ .catering-choice, > .venue-choice ~ .venue-choice) > * { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }
+ .wide .panel.open:has(> .option ~ .option, > .catering-choice ~ .catering-choice, > .venue-choice ~ .venue-choice) > :is(.option, .catering-choice, .venue-choice) { grid-column: auto; }
+ .wide .panel .photo-grid.three { grid-template-columns: repeat(3, 1fr); }
+ .wide .list > .item[aria-expanded="true"], .wide .list > .panel.open { grid-column: 1 / -1; }
+ .wide .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+ .wide .pick > * { grid-column: 1 / -1; margin: 0; }
+ .wide .pick > .pick-row { grid-column: auto; align-items: flex-start; flex-wrap: wrap; gap: 4px 12px; padding: 10px 13px; }
+ .wide .pick-name { flex: 1 0 70%; }
+ .wide .pick-price { margin-left: 32px; }
+ .wide #set-choice { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+ .wide #set-choice .pick-row { gap: 0 9px; padding: 7px 9px; }
+ .wide #set-choice .pick-row input { width: 17px; height: 17px; margin-top: 3px; }
+ .wide #set-choice .pick-name small { font-size: 12.5px; line-height: 1.3; }
+ .wide #set-choice .pick-price { margin-left: 26px; }
+ .wide .stepping .pick legend { margin-bottom: 6px; }
+ .wide .cost-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+ .wide #date-choice { grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+ .wide .month-tabs { display: none; }
+ .wide .calendar, .wide .calendar[hidden] { display: grid; grid-column: auto; max-width: none; gap: 4px; }
+ .wide .month-title { display: block; grid-column: 1 / -1; font-weight: 700; font-size: 17px; }
+ .wide .calendar .day { min-height: 36px; padding: 0; gap: 0; }
+ .wide .day small { font-size: 11.5px; }
+ .wide #date-choice .day-legend { order: 1; }
+ .wide #date-choice > .day-legend ~ p { order: 2; }
+ .wide .day b { font-size: 16px; }
+ .wide .day-info, .wide .backup { grid-column: auto; min-height: 0; padding: 8px 12px; }
+ .wide .backup { padding: 0; }
+ .wide .backup select { padding: 8px 12px; }
+ .wide .day-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+ .wide .result { margin-top: 8px; padding: 14px 22px; }
+ .wide #result-lines { columns: 2; column-gap: 40px; }
+ .wide .result-line { break-inside: avoid; padding: 6px 0; }
+ .wide .pager { grid-template-columns: auto auto minmax(0, 1fr) minmax(230px, auto); padding: 8px 20px; }
+ .wide .pager .result-total { grid-column: 3; grid-row: 1; }
+ .wide #pager-next { grid-column: 4; }
+ .wide .pager button { padding: 8px 22px; font-size: 15px; }
+}
 .pager button { min-height: 48px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pager button:disabled { opacity: 0.35; cursor: default; }
-.pager span { font-size: 14px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.pager > span { font-size: 14px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .stepping .pick legend { font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-weight: 400; line-height: 1.25; margin-bottom: 14px; }
-.stepping #set-choice legend { font-size: 21px; }
 .stepping > h2, .stepping > .kicker { display: none; }
 .stepping > .intro { display: none; }
 .stepping .pick { margin-top: 6px; }
-#set-choice { margin-top: 28px !important; }
 .step-count { margin: 0; font-size: 14px; font-weight: 700; color: var(--green); }
 @media print { .pager, .step-count { display: none !important; } }
 
@@ -948,7 +1012,7 @@ th {
  <!-- SLIDE 01: COVER -->
  <section class="slide cover" id="overview">
  <div class="kicker">Family Wedding Planning Presentation</div>
- <h1>Our Wedding<br>Plan</h1>
+ <h1>Our Wedding <br>Plan</h1>
  <p class="sub">Church ceremony at <strong>Bani Church</strong> followed by a simple, warm, and meaningful celebration at a private venue.</p>
 
  <div class="meta">
@@ -1103,7 +1167,7 @@ th {
  </svg>
  <strong>Bani Church</strong>
  <span style="font-size:12px;">Official Church Photo Slot</span>
- <code>assets/bani-church.jpg</code>
+ <span style="font-size:12px;">Photo to follow</span>
  </div>
  </div>
 
@@ -1161,7 +1225,6 @@ th {
   <p><b>Bundle:</b> ₱50,000 for venue styling, church styling, and church coordinator. Booked separately they cost ₱57,000, so the bundle saves ₱7,000.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms.</p>
  </div>
- <div class="option"><b>Option 2:</b> [Supplier name, simple altar &amp; aisle floral styling package, inclusions, price]</div>
  <p class="muted" style="margin-bottom:0;">Check with Bani Church first if they have an in-house flower setup or accredited church florists.</p>
  <h3 style="margin-top:22px;">Sample church designs</h3>
  <p class="muted">Drawings to show a stylist what we like. This is not the actual inside of Bani Church, and there is no price yet.</p>
@@ -1282,7 +1345,7 @@ th {
  <span>
  <span class="item-head">
  <strong>DJ / Reception Host</strong>
- <span class="badge option-ready">1 option · ₱6,000</span>
+ <span class="badge option-ready">2 options</span>
  </span>
  <small>DJ Divine Grace, ₱6,000 · Mama Mia’s traditional host, ₱4,000 plus transportation</small>
  </span>
@@ -1847,7 +1910,6 @@ th {
    <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> Wedding date availability, transportation fee to Bani and Alaminos, down payment, cancellation terms, and rate for mothers’ and entourage makeup. The contract is emailed after the down payment, so ask for a copy to read first.</p>
   </div>
  </details>
- <div class="option"><b>Option 2:</b> [Studio / supplier, coverage hours, deliverables, price]</div>
  </div>
 
  <div class="panel" id="hmua">
@@ -1869,7 +1931,6 @@ th {
    <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> Makeup artist and sample work, trial makeup, retouch before the reception, call time, and the rate for mothers and entourage, who are not listed in the package.</p>
   </div>
  </details>
- <div class="option"><b>Option 2:</b> [HMUA name, inclusions, travel fee, price]</div>
  </div>
 
  <div class="panel" id="flowers">
@@ -1877,7 +1938,7 @@ th {
  <h3>Entourage &amp; bridal flowers</h3>
  <span class="badge pending">Open for quotes</span>
  </div>
- <div class="option"><b>Option 1:</b> [Florist / bundle with church stylist, bridal bouquet, groom boutonniere, parents &amp; entourage flowers, price]</div>
+ <div class="option">No quote yet. Ask the church stylist if the bouquet and entourage flowers can be added to their package.</div>
  </div>
 
  <div class="panel" id="personal">
@@ -1974,12 +2035,13 @@ th {
  <form id="choice-form" onsubmit="return false">
  <fieldset class="pick" id="date-choice">
  <legend>Wedding date</legend>
- <p class="muted">Tap a date to choose it or to see the conflict.</p>
+ <p class="muted calendar-hint">Tap a date to choose it or to see the conflict.</p>
  <div class="month-tabs">
  <button type="button" data-month="february" aria-pressed="false">February 2027</button>
  <button type="button" data-month="march" aria-pressed="true">March 2027</button>
  </div>
  <div class="calendar" id="month-february" hidden>
+ <strong class="month-title">February 2027</strong>
  <span class="day-name">Sun</span>
  <span class="day-name">Mon</span>
  <span class="day-name">Tue</span>
@@ -2018,6 +2080,7 @@ th {
  <button type="button" class="day no" data-note="Sunday of Lent. A wedding Mass is not held on this day." data-full="Sunday, February 28, 2027" aria-label="Sunday, February 28, 2027. Avoid. Sunday of Lent. A wedding Mass is not held on this day."><b>28</b><small>Avoid</small></button>
  </div>
  <div class="calendar" id="month-march">
+ <strong class="month-title">March 2027</strong>
  <span class="day-name">Sun</span>
  <span class="day-name">Mon</span>
  <span class="day-name">Tue</span>
@@ -2615,7 +2678,8 @@ function applyCosts() {
  originalText.forEach((text, node) => { if (node.isConnected) node.nodeValue = text; });
  originalText.clear();
  if (costsHidden) {
- const walker = document.createTreeWalker(document.querySelector('.deck'), NodeFilter.SHOW_TEXT);
+ document.querySelectorAll('.deck, .pager').forEach(root => {
+ const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
  while (walker.nextNode()) {
  const node = walker.currentNode;
  const masked = node.nodeValue.replace(PESO_AMOUNT, '₱•••');
@@ -2624,6 +2688,7 @@ function applyCosts() {
  node.nodeValue = masked;
  }
  }
+ });
  }
  document.body.classList.toggle('hide-costs', costsHidden);
  document.querySelectorAll('.cost-toggle').forEach(button => {
@@ -2767,35 +2832,74 @@ if (choiceForm.elements.date.value.includes('February')) showMonth('february');
 
 /* Slides: the address (#church, #total-3) decides what shows, so links and the phone's back button work */
 const totalSlide = document.getElementById('total');
-const steps = [...choiceForm.querySelectorAll('fieldset:not(#set-choice)')].map(field => [field]);
-steps.find(step => step[0].querySelector('[name="venue"]')).push(document.getElementById('set-choice')); // the Feno sets belong to the venue step
+const steps = [...choiceForm.querySelectorAll('fieldset')].map(field => [field]);
 steps.push([...totalSlide.querySelectorAll('.result, .result ~ p, .result ~ .tally-actions')]);
 const stepCount = document.createElement('p');
 stepCount.className = 'step-count';
 choiceForm.before(stepCount);
+
+const totalBar = document.querySelector('.result-total');
+const pager = document.querySelector('.pager');
+pager.prepend(totalBar);
+window.addEventListener('beforeprint', () => totalSlide.querySelector('.result').after(totalBar));
+window.addEventListener('afterprint', () => pager.prepend(totalBar));
+
+/* TV and PC: pick the largest text size at which the whole slide fits the screen */
+const wideScreen = window.matchMedia('(min-width: 860px) and (orientation: landscape)');
+function fitSlide() {
+ document.body.classList.toggle('wide', wideScreen.matches);
+ const slide = document.querySelector('.deck > .slide:not(.off)');
+ slide.style.zoom = slide.style.minHeight = '';
+ if (!wideScreen.matches) return;
+ const room = window.innerHeight - document.querySelector('.top').offsetHeight - pager.offsetHeight - 20;
+ const smallest = 0.8;
+ let zoom = 1.8;
+ while (zoom > smallest) {
+ slide.style.zoom = zoom;
+ if (slide.getBoundingClientRect().height <= room) break;
+ zoom = Math.max(smallest, Math.round((zoom - 0.05) * 100) / 100);
+ }
+ // too long to fit even at the smallest size: scroll at a readable size instead
+ if (slide.querySelector('.panel.open') && slide.getBoundingClientRect().height > room * 1.05) zoom = window.innerHeight < 700 ? 1 : 1.3;
+ slide.style.zoom = zoom;
+ slide.style.minHeight = room / zoom + 'px';
+}
+window.addEventListener('resize', fitSlide);
+choiceForm.addEventListener('input', fitSlide);
+document.querySelector('.deck').addEventListener('click', e => { if (e.target.closest('.item, summary, .day, #clear-choice, .cost-toggle')) setTimeout(fitSlide); });
 
 const frames = [];
 const stepName = step => (step[0].querySelector('legend') || { textContent: 'Our total' }).textContent;
 const navName = id => document.querySelector('.nav-link[href="#' + id + '"]').textContent.replace(/^\d+ /, '');
 document.querySelectorAll('.deck > .slide').forEach(section => {
  if (section !== totalSlide) return frames.push({ hash: section.id, section, name: navName(section.id) });
- steps.forEach((step, n) => frames.push({ hash: n ? 'total-' + (n + 1) : 'total', section, step: n, name: stepName(step) }));
+ steps.forEach((step, n) => frames.push({ hash: n ? 'total-' + (n + 1) : 'total', section, step: n, name: stepName(step), islatelOnly: step[0].id === 'set-choice' }));
 });
 let current = 0;
+const inUse = frame => !frame.islatelOnly || choiceForm.elements.venue.value === 'islatel';
+
+function updatePager() {
+ const active = frames.filter(inUse);
+ const place = active.indexOf(frames[current]);
+ const next = active[place + 1];
+ const stepsInUse = active.filter(frame => frame.section === totalSlide);
+ stepCount.textContent = next ? 'Step ' + (stepsInUse.indexOf(frames[current]) + 1) + ' of ' + stepsInUse.length : 'Last step';
+ document.getElementById('pager-back').disabled = place === 0;
+ document.getElementById('pager-next').disabled = !next;
+ document.getElementById('pager-next').textContent = next ? 'Next: ' + next.name + ' →' : 'End';
+ document.getElementById('pager-count').textContent = (place + 1) + ' / ' + active.length;
+}
+choiceForm.addEventListener('input', updatePager);
 
 function showFrame() {
  const found = frames.findIndex(frame => '#' + frame.hash === location.hash);
  current = found < 0 ? 0 : found;
+ if (!inUse(frames[current])) current--; // a link to the Feno sets without that venue
  const { section, step } = frames[current];
  frames.forEach(frame => frame.section.classList.toggle('off', frame.section !== section));
  steps.forEach((parts, n) => parts.forEach(part => part.classList.toggle('off', n !== step)));
  totalSlide.classList.add('stepping');
- stepCount.textContent = step === steps.length - 1 ? 'Last step' : 'Step ' + (step + 1) + ' of ' + steps.length;
- document.getElementById('pager-back').disabled = current === 0;
- document.getElementById('pager-next').disabled = current === frames.length - 1;
- const next = frames[current + 1];
- document.getElementById('pager-next').textContent = next ? 'Next: ' + next.name + ' →' : 'End';
- document.getElementById('pager-count').textContent = (current + 1) + ' / ' + frames.length;
+ updatePager();
  const nav = document.querySelector('.nav-links');
  nav.querySelectorAll('.nav-link').forEach(link => {
  const active = link.hash === '#' + section.id;
@@ -2805,10 +2909,13 @@ function showFrame() {
  nav.scrollLeft += link.getBoundingClientRect().left - nav.getBoundingClientRect().left - 12;
  } else link.removeAttribute('aria-current');
  });
+ totalBar.classList.toggle('off', section !== totalSlide);
+ fitSlide();
  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function moveFrame(by) {
- const next = frames[current + by];
+ const active = frames.filter(inUse);
+ const next = active[active.indexOf(frames[current]) + by];
  if (next) location.hash = next.hash;
 }
 document.getElementById('pager-back').addEventListener('click', () => moveFrame(-1));
