@@ -790,6 +790,10 @@ th {
  body.print-tally #tally-img { max-width: 170mm; margin: 0 auto; }
 }
 
+.cost-grid .skip { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 4px 0; font-weight: 400; cursor: pointer; }
+.cost-grid .skip input { display: inline-block; width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
+.cost-grid input:disabled { background: #f1ece5; color: var(--muted); }
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -1966,7 +1970,7 @@ th {
  <legend>2. Reception styling and bundle</legend>
  <label class="pick-row">
  <input type="radio" name="styling" value="none" checked>
- <span class="pick-name">No added styling<small>Use what the venue already includes</small></span>
+ <span class="pick-name">Not needed<small>Use what the venue already includes</small></span>
  <span class="pick-price">₱0</span>
  </label>
  <label class="pick-row">
@@ -2010,13 +2014,18 @@ th {
  <legend>3. Church styling</legend>
  <label class="pick-row">
  <input type="radio" name="churchpkg" value="none" checked>
- <span class="pick-name">No church stylist chosen<small>If there is another quote, type it under Other costs</small></span>
- <span class="pick-price">₱0</span>
+ <span class="pick-name">Not decided yet<small>If there is another quote, type it under Other costs</small></span>
+ <span class="pick-price">No price yet</span>
  </label>
  <label class="pick-row">
  <input type="radio" name="churchpkg" value="mamamia">
  <span class="pick-name">Mama Mia’s church styling<small>Church flowers and decoration</small></span>
  <span class="pick-price">₱15,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="churchpkg" value="skip">
+ <span class="pick-name">Not needed<small>Use what the church already has</small></span>
+ <span class="pick-price">₱0</span>
  </label>
  </fieldset>
 
@@ -2024,7 +2033,7 @@ th {
  <legend>4. DJ / reception host</legend>
  <label class="pick-row">
  <input type="radio" name="dj" value="none" checked>
- <span class="pick-name">No DJ / host<small>Simple meal only</small></span>
+ <span class="pick-name">Not needed<small>No DJ or host, simple meal only</small></span>
  <span class="pick-price">₱0</span>
  </label>
  <label class="pick-row">
@@ -2042,7 +2051,8 @@ th {
  <fieldset class="pick">
  <legend>5. Photo, video, and makeup · Gius Emmanuel Photography</legend>
  <select name="photopkg" aria-label="Gius Emmanuel Photography package">
- <option value="">No package chosen</option>
+ <option value="">Not decided yet</option>
+ <option value="skip">Not needed</option>
  <optgroup label="Wedding day · Photo and makeup">
  <option value="intimate" data-info="4 hours of wedding coverage · 1 photographer · Hair and makeup for bride and groom · 400+ edited photos · Raw files included">Intimate · 4 hrs · ₱11,000</option>
  <option value="cherish" data-info="12 hours: preparation, ceremony, and reception · 1 photographer · Hair and makeup for bride and groom · 700+ edited photos · Raw files included">Cherish · 12 hrs · ₱15,000</option>
@@ -2073,7 +2083,7 @@ th {
  <legend>6. Coordinator</legend>
  <label class="pick-row">
  <input type="radio" name="coord" value="none" checked>
- <span class="pick-name">No coordinator<small>Family will coordinate the day</small></span>
+ <span class="pick-name">Not needed<small>Family will coordinate the day</small></span>
  <span class="pick-price">₱0</span>
  </label>
  <label class="pick-row">
@@ -2090,15 +2100,15 @@ th {
 
  <fieldset class="pick">
  <legend>7. Other costs</legend>
- <p class="muted">Type the amount once there is a quote. Leave blank if there is no price yet.</p>
+ <p class="muted">Type the amount once there is a quote. Leave blank if there is no price yet, or tick Not needed.</p>
  <div class="cost-grid">
  <label id="pavilion-catering">Caterer for The Pavilion<input type="number" min="0" step="1" inputmode="numeric" name="catering" data-cost="Caterer for The Pavilion" placeholder="₱"></label>
- <label>Church fee<input type="number" min="0" step="1" inputmode="numeric" name="church" data-cost="Church fee" placeholder="₱"></label>
+ <div class="cost"><label>Church fee<input type="number" min="0" step="1" inputmode="numeric" name="church" data-cost="Church fee" placeholder="₱"></label><label class="skip"><input type="checkbox" name="skip_church"> Not needed</label></div>
  <label id="churchstyle-cost">Church styling and flowers<input type="number" min="0" step="1" inputmode="numeric" name="churchstyle" data-cost="Church styling and flowers" placeholder="₱"></label>
  <label id="photo-cost">Photo / video<input type="number" min="0" step="1" inputmode="numeric" name="photo" data-cost="Photo / video" placeholder="₱"></label>
- <label id="photo-fare">Photographer transportation<input type="number" min="0" step="1" inputmode="numeric" name="photofare" data-cost="Photographer transportation" placeholder="₱"></label>
- <label><span id="hmua-label">Hair and makeup</span><input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label>
- <label>Attire and rings<input type="number" min="0" step="1" inputmode="numeric" name="attire" data-cost="Attire and rings" placeholder="₱"></label>
+ <div class="cost" id="photo-fare"><label>Photographer transportation<input type="number" min="0" step="1" inputmode="numeric" name="photofare" data-cost="Photographer transportation" placeholder="₱"></label><label class="skip"><input type="checkbox" name="skip_photofare"> Not needed</label></div>
+ <div class="cost"><label><span id="hmua-label">Hair and makeup</span><input type="number" min="0" step="1" inputmode="numeric" name="hmua" data-cost="Hair and makeup" placeholder="₱"></label><label class="skip"><input type="checkbox" name="skip_hmua"> Not needed</label></div>
+ <div class="cost"><label>Attire and rings<input type="number" min="0" step="1" inputmode="numeric" name="attire" data-cost="Attire and rings" placeholder="₱"></label><label class="skip"><input type="checkbox" name="skip_attire"> Not needed</label></div>
  <label>Other costs<input type="number" min="0" step="1" inputmode="numeric" name="other" data-cost="Other costs" placeholder="₱"></label>
  </div>
  </fieldset>
@@ -2227,7 +2237,7 @@ const PRICES = {
  venue: { pavilion: 25000, villa: 92280 },
  set: { a: 59500, b: 59500, c: 64500, d: 69500, e: 74500, f: 79500, g: 79500 }, // The First Islatel: venue + catering
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000, mmvenue: 30000, mamamia: 50000 },
- churchpkg: { none: 0, mamamia: 15000 },
+ churchpkg: { none: 0, mamamia: 15000, skip: 0 },
  dj: { none: 0, divine: 6000, mamamia: 4000 },
  coord: { none: 0, partybox: 25000, mamamia: 12000 }
 };
@@ -2263,6 +2273,11 @@ function updateTotal() {
  lines.lastElementChild.querySelector('b').textContent = 'Included';
  items[items.length - 1].included = true;
  };
+ const addSkipped = name => {
+ addLine(name, 0);
+ lines.lastElementChild.querySelector('b').textContent = 'Not needed';
+ };
+ const SKIPPED = { styling: 'Reception styling', churchpkg: 'Church styling', dj: 'DJ / host', coord: 'Coordinator' };
  const addNote = text => {
  const p = document.createElement('p');
  p.className = 'result-warn';
@@ -2271,10 +2286,16 @@ function updateTotal() {
  };
 
  const venue = choiceForm.elements.venue.value;
+  const { churchpkg, coord } = choiceForm.elements;
+ // Dropping one service from the bundle switches to Mama Mia's separate prices
+ const unbundled = wasBundle && choiceForm.elements.styling.value === 'mamamia' && (churchpkg.value === 'skip' || coord.value === 'none');
+ if (unbundled) {
+ choiceForm.elements.styling.value = 'mmvenue';
+ wasBundle = false;
+ }
  const styling = choiceForm.elements.styling.value;
  const islatel = venue === 'islatel';
  const mamaMia = styling === 'mamamia';
- const { churchpkg, coord } = choiceForm.elements;
  // The bundle picks its church styling and coordinator; leaving the bundle clears them
  if (mamaMia) {
  churchpkg.value = 'mamamia';
@@ -2286,7 +2307,7 @@ function updateTotal() {
  wasBundle = mamaMia;
  [churchpkg, coord].forEach(group => group.forEach(input => {
  const row = input.closest('.pick-row');
- if (input.value === 'none') row.hidden = mamaMia;
+ if (input.name === 'churchpkg' && input.value === 'none') row.hidden = mamaMia;
  if (input.value === 'mamamia') row.querySelector('.pick-price').textContent = mamaMia ? 'Included' : peso(PRICES[input.name].mamamia);
  }));
  const feno = choiceForm.elements.set.value;
@@ -2295,6 +2316,7 @@ function updateTotal() {
  const picked = choiceForm.querySelector('input[name="' + group + '"]:checked');
  if (group === 'churchpkg' && (mamaMia || picked.value === 'none')) return; // in the bundle, or typed under Other costs
  if (group === 'coord' && mamaMia && picked.value !== 'partybox') return; // the bundle has a church coordinator
+ if (picked && SKIPPED[group] && (picked.value === 'skip' || picked.value === 'none')) return addSkipped(SKIPPED[group]);
  if (picked) addLine((group === 'set' ? 'The First Islatel · ' : '') + picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
  });
 
@@ -2305,30 +2327,36 @@ function updateTotal() {
  }
  const mmChurch = choiceForm.elements.churchpkg.value === 'mamamia';
  const mmCoord = choiceForm.elements.coord.value === 'mamamia';
- document.getElementById('churchstyle-cost').hidden = mamaMia || mmChurch;
+ document.getElementById('churchstyle-cost').hidden = mamaMia || churchpkg.value !== 'none';
 
 
  const photo = choiceForm.elements.photopkg;
+  const photoPkg = photo.value === 'skip' ? '' : photo.value;
+ const photoSkipped = photo.value === 'skip';
  const photoOption = photo.options[photo.selectedIndex];
  const photoInfo = document.getElementById('photopkg-info');
  if (!photoInfo.dataset.intro) photoInfo.dataset.intro = photoInfo.textContent;
- photoInfo.textContent = photo.value ? photoOption.dataset.info : photoInfo.dataset.intro;
- if (photo.value) addLine('Gius Emmanuel Photography · ' + photoOption.textContent.split(' · ')[0], PHOTO_PRICES[photo.value]);
- document.getElementById('hmua-label').textContent = photo.value ? 'Extra makeup: mothers and entourage' : 'Hair and makeup';
- if (photo.value) addIncluded('Hair and makeup, bride and groom');
+ photoInfo.textContent = photoPkg ? photoOption.dataset.info : photoInfo.dataset.intro;
+ if (photoPkg) addLine('Gius Emmanuel Photography · ' + photoOption.textContent.split(' · ')[0], PHOTO_PRICES[photoPkg]);
+ document.getElementById('hmua-label').textContent = photoPkg ? 'Extra makeup: mothers and entourage' : 'Hair and makeup';
+ if (photoPkg) addIncluded('Hair and makeup, bride and groom');
  document.getElementById('photo-cost').hidden = !!photo.value;
- document.getElementById('photo-fare').hidden = !photo.value;
+ if (photoSkipped) addSkipped('Photo / video');
+ document.getElementById('photo-fare').hidden = !photoPkg;
 
  document.getElementById('set-choice').hidden = !islatel;
  document.getElementById('pavilion-catering').hidden = venue !== 'pavilion';
  const missing = [];
  choiceForm.querySelectorAll('input[data-cost]').forEach(input => {
- if (input.closest('label').hidden) return;
+ const skip = choiceForm.elements['skip_' + input.name];
+ if (skip) input.disabled = skip.checked;
+ if (input.closest('label').hidden || input.closest('.cost[hidden]') || (skip && skip.checked)) return;
  const amount = Number(input.value);
  if (input.value !== '' && amount >= 0) addLine(input.name === 'hmua' ? document.getElementById('hmua-label').textContent : input.dataset.cost, amount);
- else if (input.name !== 'other' && !(input.name === 'hmua' && photo.value)) missing.push(input.dataset.cost);
+ else if (input.name !== 'other' && !(input.name === 'hmua' && photoPkg)) missing.push(input.dataset.cost);
  });
 
+ if (unbundled) addNote('One bundle service is not needed, so this now uses Mama Mia’s separate prices.');
  if (!venue) addNote('Choose a venue to complete the total.');
  if (islatel && !feno) addNote('Choose a Feno catering set to complete the total.');
  if (missing.length) addNote('No price yet: ' + missing.join(', ') + '.');
@@ -2493,7 +2521,9 @@ function saveChoices() {
 try {
  const saved = JSON.parse(localStorage.getItem(CHOICE_KEY)) || {};
  Object.keys(saved).forEach(name => {
- if (choiceForm.elements[name]) choiceForm.elements[name].value = saved[name];
+ const field = choiceForm.elements[name];
+ if (field && field.type === 'checkbox') field.checked = true;
+ else if (field) field.value = saved[name];
  });
 } catch (e) {}
 choiceForm.addEventListener('input', () => { updateTotal(); saveChoices(); });
