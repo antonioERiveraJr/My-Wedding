@@ -728,6 +728,25 @@ th {
  .panel { display: block !important; box-shadow: none; margin-top: 10px; }
  .footer { position: static; margin-top: 20px; }
 }
+
+.catering-choice { border:1px solid var(--line); border-radius:15px; margin:14px 0; overflow:hidden; background:#fffdfa; }
+.catering-choice.villa { border-color:#cdbb91; background:linear-gradient(135deg,#fffdf8,#fbf5e9); }
+.catering-choice.pavilion { border-style:dashed; background:#fff; }
+.catering-choice summary { list-style:none; cursor:pointer; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; }
+.catering-choice summary::-webkit-details-marker { display:none; }
+.catering-choice summary::after { content:'+'; flex:0 0 34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#f3e9df; color:var(--ink); font-size:22px; }
+.catering-choice[open] summary::after { content:'−'; }
+.catering-choice .choice-name { display:block; font-size:17px; font-weight:700; color:var(--ink); }
+.catering-choice .choice-sub { display:block; margin-top:5px; color:var(--muted); font-size:13px; line-height:1.5; }
+.catering-choice .choice-price { display:block; margin-top:9px; color:var(--ink); font-weight:700; }
+.catering-choice .choice-body { padding:16px 20px 20px; border-top:1px solid var(--line); }
+.catering-choice .choice-body p { margin:0 0 10px; }
+.catering-choice .menu-grid { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+.catering-choice .menu-card { background:#fff; border:1px solid #e4d9cd; border-radius:12px; padding:13px 15px; }
+.catering-choice .menu-card h4 { margin:0 0 5px; font-size:15px; color:var(--ink); }
+.catering-choice .menu-card p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
+@media(min-width:700px) { .catering-choice .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
 </style>
 </head>
 <body>
@@ -1043,20 +1062,54 @@ th {
    <span>
     <span class="venue-choice-title">Option 2 · Villa Camba</span>
     <span class="venue-choice-sub">Decorated venue + Elegant Sapphire catering package</span>
-    <span class="venue-price">₱15,000 venue fee · Catering ₱690/head + 12%</span>
+    <span class="venue-price">₱15,000 v<div class="panel" id="food">
+ <div class="panel-header">
+  <h3>Catering Options</h3>
+  <span class="badge option-ready">Compare suppliers</span>
+ </div>
+ <p class="muted">Magkahiwalay ang catering setup ng dalawang venue. Piliin ang option para makita ang details.</p>
+
+ <details class="catering-choice villa">
+  <summary>
+   <span>
+    <span class="choice-name">Villa Camba · Elegant Sapphire Catering</span>
+    <span class="choice-sub">In-house quoted package · Menus A, B and C available</span>
+    <span class="choice-price">₱690 / head + 12%</span>
    </span>
   </summary>
-  <div class="venue-detail">
-   <div class="venue-facts">
-    <span class="venue-fact">Separate venue fee: ₱15,000</span>
-    <span class="venue-fact">Venue already decorated</span>
-    <span class="venue-fact">Tiffany chairs included in package amenities</span>
-   </div>
-   <p><b>Elegant Sapphire package — quoted catering totals:</b></p>
+  <div class="choice-body">
    <div class="venue-facts">
     <span class="venue-fact">100 guests: ₱77,280</span>
     <span class="venue-fact">150 guests: ₱115,920</span>
     <span class="venue-fact">300 guests: ₱231,840</span>
+   </div>
+   <p><b>Choose from the supplier's quoted menus:</b></p>
+   <div class="menu-grid">
+    <div class="menu-card"><h4>Menu A</h4><p>Assorted nuts; roast beef in mushroom sauce; chicken pastel; fish fillet with tartar sauce; sautéed ubod; Chinese flat noodles; pandan rice; buko pandan; iced tea or soft drinks.</p></div>
+    <div class="menu-card"><h4>Menu B</h4><p>Assorted nuts; roast beef in mushroom sauce; chicken teriyaki; fish fillet with tartar sauce; buttered vegetables; sotanghon special; pandan rice; buko pandan; iced tea or soft drinks.</p></div>
+    <div class="menu-card"><h4>Menu C</h4><p>Assorted nuts; beef spareribs with sesame; pork teriyaki; chicken ala Kiev; buttered vegetables; Canton special; pandan rice; buko pandan; iced tea or soft drinks.</p></div>
+   </div>
+   <p class="muted" style="margin:12px 0 0;">Villa Camba venue fee is separate: ₱15,000. Estimated combined total for 100 guests: ₱92,280.</p>
+  </div>
+ </details>
+
+ <details class="catering-choice pavilion">
+  <summary>
+   <span>
+    <span class="choice-name">The Pavilion · External Catering</span>
+    <span class="choice-sub">No catering package included in the venue rental</span>
+    <span class="choice-price">For supplier quotation</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <p><b>Current status:</b> The Pavilion's ₱25,000 / 4-hour rate is venue-only.</p>
+   <p>No catering menu or food rate has been confirmed for this option yet. We need to request a separate caterer's quotation and compare its per-head rate, menu, inclusions, service staff, tableware, delivery/setup, and any corkage or outside-caterer fees.</p>
+   <p class="muted" style="margin-bottom:0;">This is a separate catering option from Villa Camba's Elegant Sapphire package.</p>
+  </div>
+ </details>
+</div>
+
+venue-fact">300 guests: ₱231,840</span>
    </div>
    <p><b>Estimated combined total for 100 guests:</b> ₱92,280 (₱77,280 catering + ₱15,000 venue fee).</p>
    <p class="muted">Choose from the three quoted menu selections below:</p>
