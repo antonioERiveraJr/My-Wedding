@@ -771,12 +771,45 @@ th {
 .result { margin-top: 26px; border: 2px solid var(--green); border-radius: 16px; background: #fff; padding: 20px 22px; }
 .result-line { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
 .result-line b { white-space: nowrap; }
-.result-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding-top: 14px; }
+.result-total {
+ position: sticky; bottom: 12px; z-index: 5;
+ display: flex; justify-content: space-between; align-items: center; gap: 16px;
+ margin-top: 14px; padding: 12px 20px; border-radius: 14px;
+ background: var(--green); color: #fff; box-shadow: 0 8px 24px rgba(40, 60, 46, 0.28);
+}
 .result-total span { font-weight: 700; }
-.result-total strong { font-size: 32px; color: var(--green); }
+.result-total strong { font-size: 28px; line-height: 1.2; }
+/* The total bar can only stick if its slide does not clip */
+#total { overflow: visible; }
+#total::before { border-radius: 20px 20px 0 0; }
+.set-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin: 8px 0; }
+.set-card[open] { border-color: var(--rose); }
+.catering-choice .set-card summary { padding: 13px 15px; font-size: 15px; }
+.catering-choice .set-card summary > span:first-child { flex: 1; }
+.catering-choice .set-card summary::after { content: '+'; flex-basis: 28px; height: 28px; font-size: 18px; }
+.catering-choice .set-card[open] summary::after { content: '−'; }
+.set-price { white-space: nowrap; }
+.set-price s { color: var(--muted); font-size: 13px; margin-right: 4px; }
+.set-card dl { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; margin: 0; padding: 14px 15px 16px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.set-card dt { font-weight: 700; }
+.set-card dt small { display: block; font-weight: 400; color: var(--muted); }
+.set-card dd { margin: 0; color: var(--ink-soft); }
+.set-card dd ul { margin: 0; line-height: 1.6; }
+@media (max-width: 640px) {
+ .set-card dl { grid-template-columns: 1fr; gap: 2px; }
+ .set-card dd { margin-bottom: 10px; }
+ .set-price s { display: block; text-align: right; margin: 0; }
+ /* Decisions table reads as stacked cards on phones */
+ #decisions table { min-width: 0; }
+ #decisions thead { display: none; }
+ #decisions tr { display: block; padding: 14px 15px; border-bottom: 1px solid var(--line); }
+ #decisions tr:last-child { border-bottom: 0; }
+ #decisions td { display: block; padding: 0; border: 0; }
+ #decisions td + td { margin-top: 6px; }
+}
 .result-warn { margin: 10px 0 0; color: var(--amber); font-size: 14px; }
 @media (max-width: 640px) { .cost-grid { grid-template-columns: 1fr; } }
-@media print { .result, .pick-row { break-inside: avoid; } #clear-choice { display: none; } }
+@media print { .result, .pick-row, .result-total { break-inside: avoid; } .result-total { position: static; background: #fff; color: var(--ink); border: 2px solid var(--green); } #clear-choice { display: none; } }
 </style>
 </head>
 <body>
@@ -840,7 +873,7 @@ th {
 
  <!-- SLIDE 02: CHURCH REQUIREMENTS -->
  <section class="slide" id="requirements">
- <div class="kicker">01 · Church requirements</div>
+ <div class="kicker">02 · Church requirements</div>
  <h2>Church wedding requirements</h2>
  <p>Based on the requirements checklist for our church ceremony at <strong>Bani Church</strong>. Tap each category below to view the complete list.</p>
 
@@ -904,7 +937,7 @@ th {
 
  <!-- SLIDE 03: CHURCH CEREMONY -->
  <section class="slide" id="ceremony">
- <div class="kicker">02 · Church ceremony</div>
+ <div class="kicker">03 · Church ceremony</div>
  <h2>Church ceremony arrangements</h2>
  <p><strong>Bani Church</strong> is now our official ceremony venue. Tap a category below to review church details, styling, and ceremony coordination.</p>
 
@@ -1015,7 +1048,7 @@ th {
 
  <!-- SLIDE 04: RECEPTION VENUE -->
  <section class="slide" id="reception">
- <div class="kicker">03 · Reception venue</div>
+ <div class="kicker">04 · Reception venue</div>
  <h2>Private venue and reception</h2>
  <p>After the ceremony at Bani Church, family and guests (~100 pax) will proceed to our private reception venue. Tap each item to review our options.</p>
 
@@ -1037,7 +1070,7 @@ th {
  <strong>Catering package</strong>
  <span class="badge option-ready">Villa Camba + The First Islatel</span>
  </span>
- <small>Option 1: Villa Camba · Elegant Sapphire | Option 2: The First Islatel · Feno Catering</small>
+ <small>Villa Camba: Elegant Sapphire, venue separate. The First Islatel: Feno Sets A to G, 4-hour venue included</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1127,19 +1160,7 @@ th {
     <span class="venue-fact">Exclusive venue use · 4 hours</span>
     <span class="venue-fact">Food + venue promo</span>
    </div>
-   <p><b>Package pricing for 100 guests</b></p>
-   <div class="table-wrap">
-    <table style="min-width:440px;">
-     <thead><tr><th>Package</th><th>Original price</th><th>Promo price</th></tr></thead>
-     <tbody>
-      <tr><td>Set A/B</td><td>₱69,500</td><td><b>₱59,500</b></td></tr>
-      <tr><td>Set C</td><td>₱74,500</td><td><b>₱64,500</b></td></tr>
-      <tr><td>Set D</td><td>₱79,500</td><td><b>₱69,500</b></td></tr>
-      <tr><td>Set E</td><td>₱84,500</td><td><b>₱74,500</b></td></tr>
-      <tr><td>Set F/G</td><td>₱89,500</td><td><b>₱79,500</b></td></tr>
-     </tbody>
-    </table>
-   </div>
+   <p><b>Catering and 4-hour venue in one price:</b> ₱59,500 (Set A or B) up to ₱79,500 (Set F or G) for 100 guests. See the full menu of each set under <b>Catering package</b>.</p>
    <p><b>Package basic inclusions</b></p>
    <ul>
     <li>Professional food catering (as stated)</li>
@@ -1155,7 +1176,7 @@ th {
    <p><b>Catering supplier:</b> Feno Catering</p>
    <p><b>Address:</b> Brgy. Lucap, Alaminos City</p>
    <p><b>Contact:</b> 0968-851-5485 · islatel.marketing@gmail.com · www.islatelph.com</p>
-   <p class="muted" style="margin-bottom:12px;"><b>To confirm with supplier:</b> Which exact menu corresponds to Sets A/B through F/G, final menu selections, promo validity, payment terms, overtime/add-on charges, and availability for the wedding date. The promotional flyer also states that prices may change without prior notice and event suppliers should be accredited.</p>
+   <p class="muted" style="margin-bottom:12px;"><b>To confirm with supplier:</b> Promo validity, payment terms, overtime/add-on charges, and availability for the wedding date. The promotional flyer also states that prices may change without prior notice and event suppliers should be accredited.</p>
 
   </div>
  </details>
@@ -1187,24 +1208,95 @@ th {
   <summary>
    <span>
     <span class="choice-name">Option 2 · The First Islatel Hotel &amp; Leisure — Feno Catering</span>
-    <span class="choice-sub">Feno Hall venue and food catering are quoted together as one 100-pax promotional package.</span>
-    <span class="choice-price">Promo package rates from ₱59,500</span>
+    <span class="choice-sub">Sets A to G · Catering with 4-hour Feno Hall venue, 100 guests</span>
+    <span class="choice-price">₱59,500 to ₱79,500 · Venue included</span>
    </span>
   </summary>
   <div class="choice-body">
-   <p><b>Package pricing for 100 guests</b></p>
-   <div class="table-wrap">
-    <table style="min-width:440px;">
-     <thead><tr><th>Feno Catering set</th><th>Original price</th><th>Promo price</th></tr></thead>
-     <tbody>
-      <tr><td>Set A/B</td><td>₱69,500</td><td><b>₱59,500</b></td></tr>
-      <tr><td>Set C</td><td>₱74,500</td><td><b>₱64,500</b></td></tr>
-      <tr><td>Set D</td><td>₱79,500</td><td><b>₱69,500</b></td></tr>
-      <tr><td>Set E</td><td>₱84,500</td><td><b>₱74,500</b></td></tr>
-      <tr><td>Set F/G</td><td>₱89,500</td><td><b>₱79,500</b></td></tr>
-     </tbody>
-    </table>
-   </div>
+   <p><b>All sets are for 100 guests and already include 4 hours of exclusive Feno Hall use.</b> Tap a set to see its menu.</p>
+   <details class="set-card">
+    <summary>
+     <span><b>Set A</b> · Filipino</span>
+     <span class="set-price"><s>₱69,500</s> <b>₱59,500</b></span>
+    </summary>
+    <dl>
+     <dt>Main</dt><dd><ul><li>Stir-fried seasonal vegetables</li><li>Pork katsu <i>or</i> beef with black pepper</li><li>Sweet &amp; sour chicken <i>or</i> chicken teriyaki</li><li>Yakisoba noodles</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert</dt><dd>Not listed in this set</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Set B</b> · Filipino</span>
+     <span class="set-price"><s>₱69,500</s> <b>₱59,500</b></span>
+    </summary>
+    <dl>
+     <dt>Main</dt><dd><ul><li>Chopsuey</li><li>Lumpiang shanghai <i>or</i> lechon kawali</li><li>Crispy fried chicken <i>or</i> sinigang na bangus belly</li><li>Pansit guisado</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert</dt><dd>Not listed in this set</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Set C</b> · Filipino</span>
+     <span class="set-price"><s>₱74,500</s> <b>₱64,500</b></span>
+    </summary>
+    <dl>
+     <dt>Main</dt><dd><ul><li>Stir-fried vegetables</li><li>Fried spareribs with teriyaki sauce</li><li>Fish fillet with sweet chili sauce</li><li>Pansit guisado</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert <small>choose one</small></dt><dd>Banana fritters, buko pandan, coffee jelly, or fruit cocktail</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Set D</b></span>
+     <span class="set-price"><s>₱79,500</s> <b>₱69,500</b></span>
+    </summary>
+    <dl>
+     <dt>Soup</dt><dd>Crab and corn soup</dd>
+     <dt>Main</dt><dd><ul><li>Stir-fried vegetables</li><li>Fried spareribs with teriyaki sauce</li><li>Fish fillet with sweet chili sauce</li><li>Pansit guisado <i>or</i> chow mien</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert <small>choose one</small></dt><dd>Banana fritters, buko pandan, coffee jelly, or fruit cocktail</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Set E</b></span>
+     <span class="set-price"><s>₱84,500</s> <b>₱74,500</b></span>
+    </summary>
+    <dl>
+     <dt>Soup</dt><dd>Crab and corn soup</dd>
+     <dt>Main</dt><dd><ul><li>Chow mien <i>or</i> lo han tsai</li><li>Chicken karaage</li><li>Baked shells</li><li>Fried spareribs with Kingdao sauce</li><li>Mongolian beef</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert <small>choose one</small></dt><dd>Banana fritters, buko pandan, coffee jelly, or fruit cocktail</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Set F</b> · Bestsellers</span>
+     <span class="set-price"><s>₱89,500</s> <b>₱79,500</b></span>
+    </summary>
+    <dl>
+     <dt>Soup</dt><dd>Spinach soup</dd>
+     <dt>Appetizer</dt><dd>Crab rangoon</dd>
+     <dt>Main</dt><dd><ul><li>Chow mien <i>or</i> lo han tsai</li><li>Chicken karaage</li><li>Baked shells with ponzu sauce</li><li>Fried spareribs with Kingdao sauce (carving station)</li><li>Mongolian beef</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert <small>choose one</small></dt><dd>Banana fritters, buko pandan, coffee jelly, or fruit cocktail</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Set G</b> · International</span>
+     <span class="set-price"><s>₱89,500</s> <b>₱79,500</b></span>
+    </summary>
+    <dl>
+     <dt>Soup</dt><dd>Tom yum soup</dd>
+     <dt>Appetizer</dt><dd>Shrimp sesame toast</dd>
+     <dt>Main</dt><dd><ul><li>Chow mien <i>or</i> lo han tsai</li><li>Light soy sauce chicken</li><li>Fish fillet with sweet chili sauce</li><li>Fried spareribs with Kingdao sauce (carving station)</li><li>Roasted beef</li><li>Steamed rice</li></ul></dd>
+     <dt>Dessert <small>choose one</small></dt><dd>Banana fritters, buko pandan, coffee jelly, or fruit cocktail</dd>
+     <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
+    </dl>
+   </details>
    <p><b>Basic catering + venue inclusions</b></p>
    <ul>
     <li>Professional food catering (as stated in quotation)</li>
@@ -1217,7 +1309,7 @@ th {
    <p><b>Supplier details:</b> The First Islatel Hotel &amp; Leisure · Feno Hall · Feno Catering</p>
    <p><b>Address:</b> Brgy. Lucap, Alaminos City</p>
    <p><b>Contact:</b> 0968-851-5485 · islatel.marketing@gmail.com · www.islatelph.com</p>
-   <p class="muted" style="margin-bottom:0;"><b>Important pricing note:</b> The supplier flyer quotes a combined food-and-venue package. It does not provide separate venue and catering amounts, so these must remain combined in the comparison. Confirm which menu corresponds to each set, promo validity, payment terms, add-on/overtime charges, and event-date availability.</p>
+   <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> Promo validity, payment terms, add-on/overtime charges, extra-guest rate, and event-date availability. The flyer gives one combined price, with no separate venue and catering amounts.</p>
   </div>
  </details>
 
@@ -1301,7 +1393,7 @@ th {
 
  <!-- SLIDE 05: OTHER SUPPLIERS -->
  <section class="slide" id="suppliers">
- <div class="kicker">04 · Other wedding suppliers</div>
+ <div class="kicker">05 · Other wedding suppliers</div>
  <h2>Other essentials to arrange</h2>
  <p>Key wedding suppliers and personal preparations to complete our March celebration.</p>
 
@@ -1390,7 +1482,7 @@ th {
 
  <!-- SLIDE 06: DECISIONS -->
  <section class="slide" id="decisions">
- <div class="kicker">05 · Decisions</div>
+ <div class="kicker">06 · Decisions</div>
  <h2>Family discussion and next steps</h2>
  <p>Summary of what is already confirmed and the key decisions we want to align on together as a family.</p>
 
@@ -1447,9 +1539,9 @@ th {
  </section>
  <!-- SLIDE 07: CHOOSE & TOTAL -->
  <section class="slide" id="total">
- <div class="kicker">06 · Choose &amp; total</div>
+ <div class="kicker">07 · Choose &amp; total</div>
  <h2>Choose our options and see the total</h2>
- <p>Pick one per category. The selected options and total below update right away. Venue and catering amounts are for 100 guests.</p>
+ <p>Pick one per category. The total at the bottom updates right away. Venue and catering amounts are for 100 guests.</p>
 
  <form id="choice-form" onsubmit="return false">
  <fieldset class="pick">
@@ -1465,28 +1557,48 @@ th {
  <span class="pick-price">₱92,280</span>
  </label>
  <label class="pick-row">
- <input type="radio" name="venue" value="islatel-ab">
- <span class="pick-name">The First Islatel · Feno Set A/B<small>Venue and catering, 4 hours · Promo price</small></span>
+ <input type="radio" name="venue" value="islatel">
+ <span class="pick-name">The First Islatel + Feno Catering<small>4-hour venue and catering in one price · Choose Set A to G</small></span>
+ <span class="pick-price">from ₱59,500</span>
+ </label>
+ </fieldset>
+
+ <fieldset class="pick" id="set-choice" hidden>
+ <legend>Choose the Feno catering set</legend>
+ <p class="muted">Each price is for 100 guests and includes the 4-hour venue.</p>
+ <label class="pick-row">
+ <input type="radio" name="set" value="a">
+ <span class="pick-name">Feno Set A · Filipino<small>Stir-fried seasonal vegetables, pork katsu <i>or</i> beef with black pepper, sweet &amp; sour chicken <i>or</i> chicken teriyaki, yakisoba noodles, rice, 1 drink</small></span>
  <span class="pick-price">₱59,500</span>
  </label>
  <label class="pick-row">
- <input type="radio" name="venue" value="islatel-c">
- <span class="pick-name">The First Islatel · Feno Set C<small>Venue and catering, 4 hours · Promo price</small></span>
+ <input type="radio" name="set" value="b">
+ <span class="pick-name">Feno Set B · Filipino<small>Chopsuey, lumpiang shanghai <i>or</i> lechon kawali, crispy fried chicken <i>or</i> sinigang na bangus belly, pansit guisado, rice, 1 drink</small></span>
+ <span class="pick-price">₱59,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="set" value="c">
+ <span class="pick-name">Feno Set C · Filipino<small>Stir-fried vegetables, fried spareribs with teriyaki sauce, fish fillet with sweet chili sauce, pansit guisado, rice, 1 dessert, 1 drink</small></span>
  <span class="pick-price">₱64,500</span>
  </label>
  <label class="pick-row">
- <input type="radio" name="venue" value="islatel-d">
- <span class="pick-name">The First Islatel · Feno Set D<small>Venue and catering, 4 hours · Promo price</small></span>
+ <input type="radio" name="set" value="d">
+ <span class="pick-name">Feno Set D<small>Crab and corn soup, stir-fried vegetables, fried spareribs with teriyaki sauce, fish fillet with sweet chili sauce, pansit guisado <i>or</i> chow mien, rice, 1 dessert, 1 drink</small></span>
  <span class="pick-price">₱69,500</span>
  </label>
  <label class="pick-row">
- <input type="radio" name="venue" value="islatel-e">
- <span class="pick-name">The First Islatel · Feno Set E<small>Venue and catering, 4 hours · Promo price</small></span>
+ <input type="radio" name="set" value="e">
+ <span class="pick-name">Feno Set E<small>Crab and corn soup, chow mien <i>or</i> lo han tsai, chicken karaage, baked shells, fried spareribs with Kingdao sauce, Mongolian beef, rice, 1 dessert, 1 drink</small></span>
  <span class="pick-price">₱74,500</span>
  </label>
  <label class="pick-row">
- <input type="radio" name="venue" value="islatel-fg">
- <span class="pick-name">The First Islatel · Feno Set F/G<small>Venue and catering, 4 hours · Promo price</small></span>
+ <input type="radio" name="set" value="f">
+ <span class="pick-name">Feno Set F · Bestsellers<small>Spinach soup, crab rangoon, chow mien <i>or</i> lo han tsai, chicken karaage, baked shells with ponzu sauce, fried spareribs with Kingdao sauce (carving station), Mongolian beef, rice, 1 dessert, 1 drink</small></span>
+ <span class="pick-price">₱79,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="set" value="g">
+ <span class="pick-name">Feno Set G · International<small>Tom yum soup, shrimp sesame toast, chow mien <i>or</i> lo han tsai, light soy sauce chicken, fish fillet with sweet chili sauce, fried spareribs with Kingdao sauce (carving station), roasted beef, rice, 1 dessert, 1 drink</small></span>
  <span class="pick-price">₱79,500</span>
  </label>
  </fieldset>
@@ -1558,9 +1670,9 @@ th {
  <div class="result">
  <h3>Our selected options</h3>
  <div id="result-lines"></div>
- <div class="result-total" aria-live="polite"><span id="result-label">Total</span><strong id="result-total">₱0</strong></div>
  <div id="result-notes"></div>
  </div>
+ <div class="result-total" aria-live="polite"><span id="result-label">Total</span><strong id="result-total">₱0</strong></div>
 
  <p class="muted" style="margin-top:14px;">Your choices are saved only on this device. Confirm final prices with each supplier before booking. <button type="button" class="alt" id="clear-choice">Clear choices</button></p>
 
@@ -1661,7 +1773,8 @@ window.addEventListener('beforeprint', () => {
 
 /* Choose & Total: prices come from the supplier quotes listed above, for 100 guests */
 const PRICES = {
- venue: { pavilion: 25000, villa: 92280, 'islatel-ab': 59500, 'islatel-c': 64500, 'islatel-d': 69500, 'islatel-e': 74500, 'islatel-fg': 79500 },
+ venue: { pavilion: 25000, villa: 92280 },
+ set: { a: 59500, b: 59500, c: 64500, d: 69500, e: 74500, f: 79500, g: 79500 }, // The First Islatel: venue + catering
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000 },
  dj: { none: 0, divine: 6000 }
 };
@@ -1695,11 +1808,15 @@ function updateTotal() {
 
  const venue = choiceForm.elements.venue.value;
  const styling = choiceForm.elements.styling.value;
+ const islatel = venue === 'islatel';
+ const feno = choiceForm.elements.set.value;
  Object.keys(PRICES).forEach(group => {
+ if (group === (islatel ? 'venue' : 'set')) return; // an Islatel set already includes the venue
  const picked = choiceForm.querySelector('input[name="' + group + '"]:checked');
- if (picked) addLine(picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
+ if (picked) addLine((group === 'set' ? 'The First Islatel · ' : '') + picked.closest('.pick-row').querySelector('.pick-name').firstChild.textContent.trim(), PRICES[group][picked.value]);
  });
 
+ document.getElementById('set-choice').hidden = !islatel;
  document.getElementById('pavilion-catering').hidden = venue !== 'pavilion';
  const missing = [];
  choiceForm.querySelectorAll('input[data-cost]').forEach(input => {
@@ -1710,9 +1827,10 @@ function updateTotal() {
  });
 
  if (!venue) addNote('Choose a venue to complete the total.');
+ if (islatel && !feno) addNote('Choose a Feno catering set to complete the total.');
  if (missing.length) addNote('No price yet: ' + missing.join(', ') + '.');
- if (venue && !venue.startsWith('islatel') && styling !== 'none') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
- document.getElementById('result-label').textContent = !venue || missing.length ? 'Total so far' : 'Total';
+ if (venue && !islatel && styling !== 'none') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
+ document.getElementById('result-label').textContent = !venue || (islatel && !feno) || missing.length ? 'Total so far' : 'Total';
  document.getElementById('result-total').textContent = peso(total);
 }
 
