@@ -756,6 +756,16 @@ th {
 .photo-grid.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .photo-grid, .photo-grid.three { grid-template-columns: 1fr; } }
 
+.design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.design-card { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 10px 10px 14px; margin-bottom: 14px; }
+.design-card .media-frame { aspect-ratio: 8 / 5; }
+.design-card h4 { margin: 12px 4px 2px; font-size: 16px; }
+.design-card p { margin: 0 4px 8px; }
+.design-card ul { margin: 8px 4px 0; padding-left: 18px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.swatches { display: flex; gap: 6px; margin: 0 4px; }
+.swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #cbb7a7; }
+@media (max-width: 640px) { .design-grid { grid-template-columns: 1fr; gap: 0; } }
+
 /* Choose & Total */
 .pick { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
 .pick legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -969,7 +979,7 @@ th {
  <span>
  <span class="item-head">
  <strong>Church stylist</strong>
- <span class="badge pending">To canvas</span>
+ <span class="badge option-ready">3 sample designs</span>
  </span>
  <small>Simple altar, aisle, and floral arrangements</small>
  </span>
@@ -1040,6 +1050,44 @@ th {
  <div class="option"><b>Option 1:</b> [Supplier name, simple altar &amp; aisle floral styling package, inclusions, price]</div>
  <div class="option"><b>Option 2:</b> [Supplier name, simple altar &amp; aisle floral styling package, inclusions, price]</div>
  <p class="muted" style="margin-bottom:0;">Check with Bani Church first if they have an in-house flower setup or accredited church florists.</p>
+ <h3 style="margin-top:22px;">Sample church designs</h3>
+ <p class="muted">Drawings to show a stylist what we like. This is not the actual inside of Bani Church, and there is no price yet.</p>
+ <div class="design-grid">
+ <div class="design-card">
+  <div class="media-frame">
+   <img src="assets/church-simple.svg" loading="lazy" alt="Simple white and green church design sample" onclick="openLightbox(this)" onerror="handleImgError(this)">
+   <span class="zoom-hint">Tap to enlarge</span>
+   <div class="media-placeholder"><strong>Simple white and green</strong><span style="font-size:12px;">Drawing not available</span></div>
+  </div>
+  <h4>Simple white and green</h4>
+  <p class="muted">Best fit for a March wedding during Lent</p>
+  <div class="swatches" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#f3ead9"></i><i style="background:#6f8a63"></i></div>
+  <ul><li>2 altar flower arrangements</li><li>Ribbon and small greenery on every other pew</li><li>2 altar candles</li><li>No aisle runner</li></ul>
+ </div>
+ <div class="design-card">
+  <div class="media-frame">
+   <img src="assets/church-classic.svg" loading="lazy" alt="Classic white and blush church design sample" onclick="openLightbox(this)" onerror="handleImgError(this)">
+   <span class="zoom-hint">Tap to enlarge</span>
+   <div class="media-placeholder"><strong>Classic white and blush</strong><span style="font-size:12px;">Drawing not available</span></div>
+  </div>
+  <h4>Classic white and blush</h4>
+  <p class="muted">A fuller look that is still soft and neat</p>
+  <div class="swatches" aria-hidden="true"><i style="background:#fffaf0"></i><i style="background:#e3aca9"></i><i style="background:#c67f86"></i></div>
+  <ul><li>4 altar arrangements and altar table flowers</li><li>Ribbons on all pews, flowers on every other pew</li><li>White aisle runner with petals</li><li>2 flower stands at the entrance</li></ul>
+ </div>
+ <div class="design-card">
+  <div class="media-frame">
+   <img src="assets/church-garden.svg" loading="lazy" alt="Romantic garden church design sample" onclick="openLightbox(this)" onerror="handleImgError(this)">
+   <span class="zoom-hint">Tap to enlarge</span>
+   <div class="media-placeholder"><strong>Romantic garden</strong><span style="font-size:12px;">Drawing not available</span></div>
+  </div>
+  <h4>Romantic garden</h4>
+  <p class="muted">Most flowers and setup time, usually the highest cost</p>
+  <div class="swatches" aria-hidden="true"><i style="background:#7c2f42"></i><i style="background:#c67f86"></i><i style="background:#e6b48f"></i></div>
+  <ul><li>Flower arch at the entrance</li><li>Flowers on every pew</li><li>Candles in glass along the aisle</li><li>6 altar arrangements and altar table flowers</li><li>Aisle runner</li></ul>
+ </div>
+ </div>
+ <p class="muted" style="margin-bottom:0;"><b>Ask the parish before choosing:</b> Limits on flowers during Lent, whether candles, petals, an arch, and an aisle runner are allowed, setup time, and who removes the decorations.</p>
  </div>
 
  <div class="panel" id="ccoord">
