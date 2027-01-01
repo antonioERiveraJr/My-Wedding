@@ -30,7 +30,7 @@
 html { scroll-behavior: smooth; }
 body {
  margin: 0;
- background: #e9e1d9;
+ background: linear-gradient(135deg, #fbe6e8, #fdf1e4 35%, #e8f2ea 68%, #ebe5f3) fixed;
  color: var(--ink);
  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
  line-height: 1.6;
@@ -136,7 +136,7 @@ button.alt:hover {
  top: 0;
  height: 5px;
  width: 100%;
- background: linear-gradient(90deg, var(--rose), #d6b69d, #8d7663);
+ background: linear-gradient(90deg, #f6cfd3, #fadcc4, #f8edc0, #cfe3d2, #cbdff0, #dccfe8);
 }
 
 .kicker {
@@ -219,6 +219,9 @@ p {
  color: var(--green);
 }
 
+.motif { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 18px; font-size: 14px; }
+.motif span { display: inline-flex; align-items: center; gap: 7px; }
+.motif i { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(40, 35, 32, 0.18); }
 .summary-grid {
  display: grid;
  grid-template-columns: repeat(3, 1fr);
@@ -894,6 +897,8 @@ th {
  .wide h1 br, .wide #decisions .note, .wide .stepping > .tally-actions, .wide .calendar-hint { display: none; }
  .wide .sub { max-width: none; }
  .wide .meta { margin-top: 12px; }
+ .wide #decisions td:first-child { white-space: nowrap; }
+ .wide #decisions td { padding-top: 5px; padding-bottom: 5px; }
  .wide td, .wide th { padding: 6px 14px; }
  /* an opened item takes the whole slide */
  .wide .slide:has(.panel.open) > :is(.kicker, h2, p, .note), .wide .list:has(.panel.open) > .item[aria-expanded="false"] { display: none; }
@@ -1049,6 +1054,16 @@ th {
  <span class="pill confirmed">✓ Church: Bani Church</span>
  <span class="pill">Reception: ~100 guests</span>
  <span class="pill">For family discussion</span>
+ </div>
+
+ <div class="motif">
+ <b>Wedding theme: Pastel colors</b>
+ <span><i style="background:#f6cfd3"></i>Blush</span>
+ <span><i style="background:#fadcc4"></i>Peach</span>
+ <span><i style="background:#f8edc0"></i>Butter</span>
+ <span><i style="background:#cfe3d2"></i>Sage</span>
+ <span><i style="background:#cbdff0"></i>Baby blue</span>
+ <span><i style="background:#dccfe8"></i>Lavender</span>
  </div>
 
  <div class="summary-grid">
@@ -2114,6 +2129,7 @@ th {
  </div>
  <ul class="todo">
  <li>Wedding gown &amp; groom attire</li>
+ <li>Entourage attire in our pastel shades</li>
  <li>Wedding rings &amp; arrhae / cord / veil / candles</li>
  <li>Shoes and accessories</li>
  <li>Finalized ~100-guest list &amp; invitations</li>
@@ -2174,7 +2190,12 @@ th {
  <tr>
  <td><b>Host and photographer</b></td>
  <td><span class="badge option-ready">Options ready</span></td>
- <td>DJ Divine Grace or Mama Mia’s host. Gius Emmanuel for photo and makeup, or J4C for photobooth and photos.</td>
+ <td>DJ Divine Grace or Mama Mia’s host. Gius Emmanuel for photo and makeup, or J4C for photos.</td>
+ </tr>
+ <tr>
+ <td><b>Theme colors</b></td>
+ <td><span class="badge pending">To decide</span></td>
+ <td>Pastel. Pick 2 or 3 main shades for the entourage, flowers, styling, and souvenirs.</td>
  </tr>
  <tr>
  <td><b>Budget</b></td>
