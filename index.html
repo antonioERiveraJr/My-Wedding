@@ -835,8 +835,25 @@ th {
 
 .lechon { display: block; margin-top: 18px; font-size: 14.5px; font-weight: 600; }
 .lechon small { display: block; margin-bottom: 6px; font-weight: 400; font-size: 13px; color: var(--green); }
-.wide #set-choice > .lechon { grid-column: auto; margin: 0; padding: 7px 9px; border: 1px dashed var(--green); border-radius: 12px; }
+.wide #islatel-addons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wide #islatel-addons .lechon { margin-top: 6px; }
 .wide .lechon select { padding: 8px; }
+
+.souvenirs { display: grid; gap: 12px; }
+.souvenir { padding: 14px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.souvenir > b, .souvenir > small { display: block; }
+.souvenir > small { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+.sv-count { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.sv-count[hidden] { display: none; }
+.sv-count label { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.sv-count input { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--ink); border: 1px solid #cbb7a7; border-radius: 9px; background: #fff; }
+.hide-costs .sv-count input[name$="_price"] { color: transparent; }
+.sv-sum { margin: 10px 0 0; font-weight: 700; color: var(--green); font-size: 14.5px; }
+.sv-sum:empty { display: none; }
+.wide .souvenirs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.pick-photo { width: 84px; height: 66px; flex: none; object-fit: cover; border-radius: 8px; }
+.wide #islatel-addons .pick-photo { order: -1; width: 100%; height: 130px; }
 
 /* Slides: one section, or one Choose & Total step, on screen at a time */
 @media screen {
@@ -885,7 +902,7 @@ th {
  .wide .panel.open:has(> .option ~ .option, > .catering-choice ~ .catering-choice, > .venue-choice ~ .venue-choice) > * { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }
  .wide .panel.open:has(> .option ~ .option, > .catering-choice ~ .catering-choice, > .venue-choice ~ .venue-choice) > :is(.option, .catering-choice, .venue-choice) { grid-column: auto; }
  .wide .panel .photo-grid.three { grid-template-columns: repeat(3, 1fr); }
- .wide .panel .photo-grid .zoom-hint { display: none; }
+ .wide .panel .photo-grid:not(.bars) .zoom-hint { display: none; }
  .wide .list > .item[aria-expanded="true"], .wide .list > .panel.open { grid-column: 1 / -1; }
  .wide .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
  .wide .pick > * { grid-column: 1 / -1; margin: 0; }
@@ -913,8 +930,10 @@ th {
  .wide .backup select { padding: 8px 12px; }
  .wide .day-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; }
  .wide .result { margin-top: 8px; padding: 14px 22px; }
- .wide #result-lines { columns: 2; column-gap: 40px; }
- .wide .result-line { break-inside: avoid; padding: 6px 0; }
+ .wide #result-lines { columns: 3; column-gap: 30px; }
+ .wide .result-warn { margin-top: 5px; break-inside: avoid; }
+ .wide #result-notes { columns: 2; column-gap: 30px; }
+ .wide .result-line { break-inside: avoid; padding: 3px 0; }
  .wide .pager { grid-template-columns: auto auto minmax(0, 1fr) minmax(230px, auto); padding: 8px 20px; }
  .wide .pager .result-total { grid-column: 3; grid-row: 1; }
  .wide #pager-next { grid-column: 4; }
@@ -1302,6 +1321,7 @@ th {
   <p><b>Bundle:</b> ₱50,000 for venue styling, church styling, and church coordinator. Booked separately they cost ₱57,000, so the bundle saves ₱7,000.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms.</p>
  </div>
+ <p><b>Do we still need a reception coordinator?</b> Maybe not a paid one. DJ Divine Grace can guide the program flow with the suppliers. Family and friends must handle the seating plan, guests, and supplier arrivals and setup.</p>
  <p class="muted" style="margin-bottom:0;">We can compare a church-only coordinator versus one on-the-day coordination team covering both Bani Church and the reception venue.</p>
  </div>
 
@@ -1590,6 +1610,41 @@ th {
      <dt>Drink <small>choose one, single serve</small></dt><dd>Iced tea, soda (Coke products), cucumber juice, or orange juice</dd>
     </dl>
    </details>
+   <p style="margin-top:16px;"><b>The First Islatel add-on bars</b></p>
+   <ul>
+    <li>Salad bar — ₱8,000</li>
+    <li>Juice bar — ₱8,000</li>
+    <li>Grazing table — ₱12,000</li>
+    <li>Mobile bar — ₱14,000</li>
+   </ul>
+   <div class="photo-grid bars">
+    <div class="media-frame">
+     <img src="assets/first-islatel-bar-salad-1.jpg" loading="lazy" alt="The First Islatel – Salad bar" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Salad bar</span>
+     <div class="media-placeholder"><strong>Salad bar</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+    <div class="media-frame">
+     <img src="assets/first-islatel-bar-juice-1.jpg" loading="lazy" alt="The First Islatel – Juice bar" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Juice bar</span>
+     <div class="media-placeholder"><strong>Juice bar</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+    <div class="media-frame">
+     <img src="assets/first-islatel-bar-grazing-1.jpg" loading="lazy" alt="The First Islatel – Grazing table" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Grazing table</span>
+     <div class="media-placeholder"><strong>Grazing table</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+    <div class="media-frame">
+     <img src="assets/first-islatel-bar-mobile-1.jpg" loading="lazy" alt="The First Islatel – Mobile bar" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Mobile bar</span>
+     <div class="media-placeholder"><strong>Mobile bar</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+    <div class="media-frame">
+     <img src="assets/first-islatel-bar-mobile-2.jpg" loading="lazy" alt="The First Islatel – Mobile bar" onclick="openLightbox(this)" onerror="handleImgError(this)">
+     <span class="zoom-hint">Mobile bar</span>
+     <div class="media-placeholder"><strong>Mobile bar</strong><span style="font-size:12px;">Photo not available</span></div>
+    </div>
+   </div>
+   <p class="muted">Book at least 7 days before. Ask for the menu, number of servings, and hours of service.</p>
    <p style="margin-top:16px;"><b>The First Islatel lechon service</b></p>
    <details class="set-card">
     <summary>
@@ -1767,6 +1822,8 @@ th {
   <div class="venue-price">₱6,000</div>
   <p><b>Supplier category:</b> DJ / reception host (emcee).</p>
   <p><b>Transportation:</b> No additional transportation fee — supplier is near the venue.</p>
+  <p><b>Can also help with:</b> Coordinating the program flow with the other suppliers while hosting.</p>
+  <p><b>We need to provide:</b> Ushers or usherettes from family and friends. With 100 guests and a seating plan, she cannot host and seat guests at the same time.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Whether the ₱6,000 covers DJ performance and hosting together, program coverage/duration, sound equipment, music requests, and availability for the wedding date.</p>
  </div>
  <div class="option">
@@ -1819,6 +1876,14 @@ th {
  <span>
  <span class="item-head"><strong>Attire and personal items</strong></span>
  <small>Wedding gown, suit/barong, rings, invitations &amp; guest list</small>
+ </span>
+ <span class="arrow">＋</span>
+ </button>
+
+ <button class="item" aria-expanded="false" data-panel="souvenirs" onclick="toggle('souvenirs', this)">
+ <span>
+ <span class="item-head"><strong>Souvenirs</strong></span>
+ <small>Photobooth print for guests, separate gift for ninong and ninang</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -2053,8 +2118,18 @@ th {
  <li>Shoes and accessories</li>
  <li>Finalized ~100-guest list &amp; invitations</li>
  <li>Principal sponsors (Ninong &amp; Ninang) list</li>
- <li>Simple souvenirs / giveaways (optional)</li>
  </ul>
+ </div>
+
+ <div class="panel" id="souvenirs">
+ <div class="panel-header">
+ <h3>Souvenir plan</h3>
+ <span class="badge option-ready">Estimate</span>
+ </div>
+ <div class="option"><b>Guests</b><p>The photobooth print is their souvenir. One print per group, 2 hours. Put our names and wedding date on the layout.</p></div>
+ <div class="option"><b>Ninong and ninang</b><p>A separate gift for each. Usual budget: ₱200 to ₱500 each.</p><ul><li>Honey, coffee, and salt set — about ₱280</li><li>Tote bag, mug, and coffee set — about ₱250</li><li>Rosary in a box — about ₱150</li><li>Handwoven blanket — about ₱750</li></ul></div>
+ <div class="option"><b>Close entourage (optional)</b><p>Best man, maid of honor, bearers, and flower girls. The others can use the photobooth.</p><ul><li>Personalized handkerchief — about ₱60</li><li>Rosary in a pouch — about ₱60</li><li>Ref magnet — about ₱25</li></ul></div>
+ <p class="muted">Prices are a guide from online shops, per piece. Delivery and personalization may cost extra. Set the number and price in Choose &amp; Total.</p>
  </div>
 
  <div class="note"><b>Transportation:</b> Own car available. Confirm travel time between Bani Church and the reception venue, and check if extra transport is needed for family or entourage.</div>
@@ -2341,6 +2416,35 @@ th {
  <span class="pick-name">Feno Set G · International<small>Tom yum soup, shrimp sesame toast, chow mien <i>or</i> lo han tsai, light soy sauce chicken, fish fillet with sweet chili sauce, fried spareribs with Kingdao sauce (carving station), roasted beef, rice, 1 dessert, 1 drink</small></span>
  <span class="pick-price">₱79,500</span>
  </label>
+ </fieldset>
+
+ <fieldset class="pick" id="islatel-addons" hidden>
+ <legend>The First Islatel add-ons</legend>
+ <p class="muted">Optional. Tick as many as you like. Book at least 7 days before.</p>
+ <label class="pick-row">
+ <input type="checkbox" name="bar_salad">
+ <img class="pick-photo" src="assets/first-islatel-bar-salad-1.jpg" loading="lazy" alt="Salad bar at The First Islatel">
+ <span class="pick-name">Salad bar<small>Ask for the choices and number of servings</small></span>
+ <span class="pick-price">₱8,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="checkbox" name="bar_juice">
+ <img class="pick-photo" src="assets/first-islatel-bar-juice-1.jpg" loading="lazy" alt="Juice bar at The First Islatel">
+ <span class="pick-name">Juice bar<small>Ask for the flavors and number of servings</small></span>
+ <span class="pick-price">₱8,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="checkbox" name="bar_grazing">
+ <img class="pick-photo" src="assets/first-islatel-bar-grazing-1.jpg" loading="lazy" alt="Grazing table at The First Islatel">
+ <span class="pick-name">Grazing table<small>Finger food and snacks (pika-pika)</small></span>
+ <span class="pick-price">₱12,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="checkbox" name="bar_mobile">
+ <img class="pick-photo" src="assets/first-islatel-bar-mobile-1.jpg" loading="lazy" alt="Mobile bar at The First Islatel">
+ <span class="pick-name">Mobile bar<small>Ask if drinks and bartender are included</small></span>
+ <span class="pick-price">₱14,000</span>
+ </label>
  <label class="lechon">The First Islatel lechon <small>Sponsored, not added to our total</small>
  <select name="lechon">
  <option value="">No lechon</option>
@@ -2428,7 +2532,7 @@ th {
  </label>
  <label class="pick-row">
  <input type="radio" name="dj" value="divine">
- <span class="pick-name">DJ Divine Grace<small>No additional transportation fee</small></span>
+ <span class="pick-name">DJ Divine Grace<small>Also guides the program flow · We assign ushers for seating · No transportation fee</small></span>
  <span class="pick-price">₱6,000</span>
  </label>
  <label class="pick-row">
@@ -2522,6 +2626,60 @@ th {
  <span class="pick-name">Mama Mia’s church coordinator<small>Church ceremony only</small></span>
  <span class="pick-price">₱12,000</span>
  </label>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>Souvenirs</legend>
+ <p class="muted">Choose an item, then type how many. You can change the price.</p>
+ <div class="souvenirs">
+ <div class="souvenir" data-group="sponsors">
+ <b>Ninong and ninang</b><small>Count each person, not each couple</small>
+ <select name="sv_sponsors" aria-label="Souvenir for ninong and ninang">
+ <option value="">Not decided yet</option>
+ <option value="honey" data-price="280">Honey, coffee, and salt set · about ₱280</option>
+ <option value="tote" data-price="250">Tote bag, mug, and coffee set · about ₱250</option>
+ <option value="rosary" data-price="150">Rosary in a box · about ₱150</option>
+ <option value="blanket" data-price="750">Handwoven blanket · about ₱750</option>
+ <option value="other">Other item</option>
+ <option value="skip">Not needed</option>
+ </select>
+ <div class="sv-count">
+ <label>How many<input type="number" min="0" step="1" inputmode="numeric" name="sv_sponsors_qty"></label>
+ <label>Price each<input type="number" min="0" step="1" inputmode="numeric" name="sv_sponsors_price" placeholder="₱"></label>
+ </div>
+ <p class="sv-sum"></p>
+ </div>
+ <div class="souvenir" data-group="guests">
+ <b>Guests</b><small>The photobooth print can be their souvenir</small>
+ <select name="sv_guests" aria-label="Souvenir for guests">
+ <option value="booth">Photobooth print</option>
+ <option value="magnet" data-price="25">Ref magnet · about ₱25</option>
+ <option value="hanky" data-price="60">Personalized handkerchief · about ₱60</option>
+ <option value="other">Other item</option>
+ <option value="skip">Not needed</option>
+ </select>
+ <div class="sv-count">
+ <label>How many<input type="number" min="0" step="1" inputmode="numeric" name="sv_guests_qty"></label>
+ <label>Price each<input type="number" min="0" step="1" inputmode="numeric" name="sv_guests_price" placeholder="₱"></label>
+ </div>
+ <p class="sv-sum"></p>
+ </div>
+ <div class="souvenir" data-group="entourage">
+ <b>Close entourage</b><small>Optional: best man, maid of honor, bearers, flower girls</small>
+ <select name="sv_entourage" aria-label="Souvenir for close entourage">
+ <option value="hanky" data-price="60">Personalized handkerchief · about ₱60</option>
+ <option value="rosary" data-price="60">Rosary in a pouch · about ₱60</option>
+ <option value="magnet" data-price="25">Ref magnet · about ₱25</option>
+ <option value="other">Other item</option>
+ <option value="skip" selected>Not needed</option>
+ </select>
+ <div class="sv-count">
+ <label>How many<input type="number" min="0" step="1" inputmode="numeric" name="sv_entourage_qty"></label>
+ <label>Price each<input type="number" min="0" step="1" inputmode="numeric" name="sv_entourage_price" placeholder="₱"></label>
+ </div>
+ <p class="sv-sum"></p>
+ </div>
+ </div>
  </fieldset>
 
  <fieldset class="pick">
@@ -2662,6 +2820,7 @@ const PRICES = {
  coord: { none: 0, partybox: 25000, mamamia: 12000 }
 };
 const BOOTH_PHOTO_PRICE = 5000;
+const BAR_PRICES = { salad: ['Salad bar', 8000], juice: ['Juice bar', 8000], grazing: ['Grazing table', 12000], mobile: ['Mobile bar', 14000] };
 const PHOTO_PRICES = { intimate: 11000, cherish: 15000, heartfelt: 23000, lumiere: 21000, signature: 25000, timeless: 35000, celestial: 48000, prelude: 19000, reminisce: 23000, keepsake: 29000, classic: 39000, essential: 43000, evermore: 52000, heirloom: 60000 };
 const CHOICE_KEY = 'wedding-choices';
 const choiceForm = document.getElementById('choice-form');
@@ -2778,6 +2937,9 @@ function updateTotal() {
  addIncluded('Church styling');
  addIncluded('Church coordinator');
  }
+ if (islatel) Object.keys(BAR_PRICES).forEach(bar => {
+ if (choiceForm.elements['bar_' + bar].checked) addLine('The First Islatel · ' + BAR_PRICES[bar][0], BAR_PRICES[bar][1]);
+ });
  if (islatel && choiceForm.elements.lechon.value) addSponsored('The First Islatel · Lechon, ' + choiceForm.elements.lechon.value);
  addSponsored('Wedding rings');
  const mmChurch = choiceForm.elements.churchpkg.value === 'mamamia';
@@ -2805,9 +2967,31 @@ function updateTotal() {
  if (photoSkipped && !boothPhoto.checked) addSkipped('Photo / video');
  document.getElementById('photo-fare').hidden = !photoPkg;
 
- document.getElementById('set-choice').hidden = !islatel;
+ document.getElementById('set-choice').hidden = document.getElementById('islatel-addons').hidden = !islatel;
  document.getElementById('pavilion-catering').hidden = venue !== 'pavilion';
  const missing = [];
+ const SOUVENIRS = { sponsors: 'ninong and ninang', guests: 'guests', entourage: 'close entourage' };
+ Object.keys(SOUVENIRS).forEach(group => {
+ const box = choiceForm.querySelector('.souvenir[data-group="' + group + '"]');
+ const item = choiceForm.elements['sv_' + group].value;
+ const count = Number(choiceForm.elements['sv_' + group + '_qty'].value);
+ const price = Number(choiceForm.elements['sv_' + group + '_price'].value);
+ const name = 'Souvenirs for ' + SOUVENIRS[group];
+ const counted = item && item !== 'skip' && item !== 'booth';
+ box.querySelector('.sv-count').hidden = !counted;
+ let sum = '';
+ if (item === 'skip') addSkipped(name);
+ else if (item === 'booth') {
+ const hasBooth = choiceForm.elements.booth.value !== 'none';
+ if (hasBooth) addIncluded(name + ': photobooth print');
+ else addNote('The guests’ souvenir is the photobooth print, but no photobooth is chosen yet.');
+ sum = hasBooth ? 'Covered by the photobooth package' : 'Choose a photobooth package first';
+ } else if (counted && count > 0 && price > 0) {
+ addLine(name + ', ' + count + ' pcs', count * price);
+ sum = count + ' × ' + peso(price) + ' = ' + peso(count * price);
+ } else missing.push(name);
+ box.querySelector('.sv-sum').textContent = sum;
+ });
  choiceForm.querySelectorAll('input[data-cost]').forEach(input => {
  const skip = choiceForm.elements['skip_' + input.name];
  if (skip) input.disabled = skip.checked;
@@ -2826,6 +3010,7 @@ function updateTotal() {
  if (photoPkg && boothPhoto.checked) addNote('Two photographers are chosen: Gius Emmanuel and J4C. Remove one if only one is needed.');
  if (styling === 'mmvenue' && mmChurch && mmCoord) addNote('These three cost ₱57,000 separately. Choose the Mama Mia’s bundle for ₱50,000 and save ₱7,000.');
  if (mamaMia || styling === 'mmvenue') addNote('Confirm with the venue if Mama Mia’s is allowed as an outside stylist and if there is a fee.');
+ if (choiceForm.elements.dj.value === 'divine' && choiceForm.elements.coord.value !== 'partybox') addNote('DJ Divine Grace can guide the reception program. Assign ushers or usherettes for the seating plan and guests.');
  if (mamaMia && choiceForm.elements.coord.value === 'partybox') addNote('Mama Mia’s already includes a church coordinator. Check if Party Box is still needed.');
  if (venue && !islatel && styling !== 'none' && !mamaMia && styling !== 'mmvenue') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
  document.getElementById('result-label').textContent = !venue || (islatel && !feno) || missing.length ? 'Total so far' : 'Total';
@@ -2992,6 +3177,9 @@ try {
  else if (field) field.value = saved[name];
  });
 } catch (e) {}
+choiceForm.querySelectorAll('.souvenir select').forEach(select => select.addEventListener('input', () => {
+ choiceForm.elements[select.name + '_price'].value = select.selectedOptions[0].dataset.price || '';
+}));
 choiceForm.addEventListener('input', () => { updateTotal(); saveChoices(); });
 document.getElementById('clear-choice').addEventListener('click', () => { choiceForm.reset(); updateTotal(); saveChoices(); });
 updateTotal();
@@ -3040,7 +3228,7 @@ const stepName = step => (step[0].querySelector('legend') || { textContent: 'Our
 const navName = id => document.querySelector('.nav-link[href="#' + id + '"]').textContent.replace(/^\d+ /, '');
 document.querySelectorAll('.deck > .slide').forEach(section => {
  if (section !== totalSlide) return frames.push({ hash: section.id, section, name: navName(section.id) });
- steps.forEach((step, n) => frames.push({ hash: n ? 'total-' + (n + 1) : 'total', section, step: n, name: stepName(step), islatelOnly: step[0].id === 'set-choice' }));
+ steps.forEach((step, n) => frames.push({ hash: n ? 'total-' + (n + 1) : 'total', section, step: n, name: stepName(step), islatelOnly: ['set-choice', 'islatel-addons'].includes(step[0].id) }));
 });
 let current = 0;
 const inUse = frame => !frame.islatelOnly || choiceForm.elements.venue.value === 'islatel';
@@ -3061,7 +3249,7 @@ choiceForm.addEventListener('input', updatePager);
 function showFrame() {
  const found = frames.findIndex(frame => '#' + frame.hash === location.hash);
  current = found < 0 ? 0 : found;
- if (!inUse(frames[current])) current--; // a link to the Feno sets without that venue
+ while (!inUse(frames[current])) current--; // a link to the Feno sets without that venue
  const { section, step } = frames[current];
  frames.forEach(frame => frame.section.classList.toggle('off', frame.section !== section));
  steps.forEach((parts, n) => parts.forEach(part => part.classList.toggle('off', n !== step)));
