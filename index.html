@@ -840,13 +840,26 @@ th {
 .lechon small { display: block; margin-bottom: 6px; font-weight: 400; font-size: 13px; color: var(--green); }
 .wide #islatel-addons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wide #islatel-addons .lechon { margin-top: 6px; }
-.gear-title { margin: 20px 0 10px; }
-.gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 14px 12px; }
-.gear figure { margin: 0; }
+.gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 14px 12px; }
+.gear figure { position: relative; margin: 0; }
+.gear-count { position: absolute; top: 7px; left: 7px; padding: 2px 9px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; }
+.wide #sound > details[open] { grid-column: 1 / -1; }
+.wide #sound .gear { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .gear img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .gear figcaption { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .gear b { display: block; color: var(--ink); }
 .wide #sound-choice .pick-photo { order: -1; width: 100%; height: 74px; }
+.wide #sound-choice:has(#set-gear) :is(small, .muted) { display: none; }
+.wide #sound-choice:has(#set-gear) .pick-photo { order: 0; width: 54px; height: 40px; }
+.wide #sound-choice:has(#set-gear) .fx .pick-name { flex: 1 0 45%; }
+/* Pictures of the chosen set: right under it on phones, under all sets on a wide screen */
+#set-gear { margin: 4px 0 14px; padding: 12px; border-radius: 12px; background: var(--green-bg); grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
+#set-gear figcaption { font-size: 12px; }
+#set-gear figcaption span { display: none; }
+#set-gear .gear-count { top: 4px; left: 4px; padding: 1px 7px; font-size: 12px; }
+.wide #set-gear { order: 1; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); padding: 8px; margin: 0; }
+.wide #sound-choice > .sub-pick { order: 2; }
+.wide #sound-choice > .fx { order: 3; }
 .sub-pick { margin: 14px 0 8px; font-size: 14px; }
 .pick-row.fx:has(input:disabled) { opacity: 0.55; }
 .wide #sound-choice { grid-template-columns: repeat(20, minmax(0, 1fr)); }
@@ -947,9 +960,9 @@ th {
  .wide .backup { padding: 0; }
  .wide .backup select { padding: 8px 12px; }
  .wide .day-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; }
- .wide .result { margin-top: 6px; padding: 8px 20px; }
+ .wide .result { margin-top: 4px; padding: 6px 20px; }
  .wide #result-lines { columns: 3; column-gap: 30px; }
- .wide .result-warn { margin-top: 4px; line-height: 1.4; break-inside: avoid; }
+ .wide .result-warn { margin-top: 3px; font-size: 13px; line-height: 1.35; break-inside: avoid; }
  .wide #result-notes { columns: 2; column-gap: 30px; }
  .wide .result-line { break-inside: avoid; padding: 3px 0; }
  .wide .pager { grid-template-columns: auto auto minmax(0, 1fr) minmax(230px, auto); padding: 8px 20px; }
@@ -1879,69 +1892,87 @@ th {
  <h3>Lights, sound, and DJ</h3>
  <span class="badge option-ready">Marc Apelado</span>
  </div>
- <div class="option">
-  <b>Set A</b>
-  <div class="venue-price">₱8,000</div>
-  <ul>
-   <li>2 moving head beam 280</li>
-   <li>2 powered speakers and 2 passive bass</li>
-   <li>2 wireless mics</li>
-   <li>10 slim backdrop lights</li>
-   <li>4 PAR LED with stand per side</li>
-   <li>1 smoke machine</li>
-  </ul>
- </div>
- <div class="option">
-  <b>Set B</b>
-  <div class="venue-price">₱10,000</div>
-  <ul>
-   <li>4 moving head beam 280 / 230</li>
-   <li>2 powered speakers and 2 passive bass</li>
-   <li>2 wireless mics</li>
-   <li>14 slim backdrop lights</li>
-   <li>4 PAR LED with stand per side</li>
-   <li>1 smoke machine</li>
-  </ul>
- </div>
- <div class="option">
-  <b>Set C</b>
-  <div class="venue-price">₱15,000</div>
-  <ul>
-   <li>6 moving head beam 280 / 230 / 300</li>
-   <li>4 powered speakers and 4 passive bass</li>
-   <li>4 wireless mics</li>
-   <li>14 slim backdrop lights</li>
-   <li>6 PAR LED with stand per side</li>
-   <li>1 smoke machine and 1 haze machine</li>
-  </ul>
- </div>
- <div class="option">
-  <b>Optional add-ons</b>
-  <ul>
-   <li>Band equipment — ₱7,000. Keyboard, guitar, and bass amps, monitor speakers, drum set, lyrics and keyboard stands</li>
-   <li>Low-lying fog — ₱2,000</li>
-   <li>Sparkular machine — ₱2,000</li>
-   <li>LED wall 9 × 12 — ₱15,000</li>
-   <li>Trusses 30 × 40 — ₱20,000</li>
-  </ul>
- </div>
+ <p class="muted">Tap a set to see what is included.</p>
+ <details class="catering-choice" name="sound-set" data-set="a">
+  <summary>
+   <span>
+    <span class="choice-name">Set A</span>
+    <span class="choice-sub">2 moving heads · 2 speakers and 2 bass · 2 mics</span>
+    <span class="choice-price">₱8,000</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <div class="gear">
+    <figure><img src="assets/gear-moving-head.svg" width="320" height="240" loading="lazy" alt="Illustration: Moving head beam 280"><span class="gear-count">× 2</span><figcaption><b>Moving head beam 280</b><span>Strong light beams that move and change color. The number is the lamp power.</span></figcaption></figure>
+    <figure><img src="assets/gear-speaker.svg" width="320" height="240" loading="lazy" alt="Illustration: Powered speaker"><span class="gear-count">× 2</span><figcaption><b>Powered speaker</b><span>For music and voice.</span></figcaption></figure>
+    <figure><img src="assets/gear-bass.svg" width="320" height="240" loading="lazy" alt="Illustration: Passive bass"><span class="gear-count">× 2</span><figcaption><b>Passive bass</b><span>Deep, strong bass for dancing.</span></figcaption></figure>
+    <figure><img src="assets/gear-mic.svg" width="320" height="240" loading="lazy" alt="Illustration: Wireless mic"><span class="gear-count">× 2</span><figcaption><b>Wireless mic</b><span>For the host, speeches, and singing.</span></figcaption></figure>
+    <figure><img src="assets/gear-backdrop-light.svg" width="320" height="240" loading="lazy" alt="Illustration: Slim backdrop lights"><span class="gear-count">× 10</span><figcaption><b>Slim backdrop lights</b><span>Color the backdrop from below.</span></figcaption></figure>
+    <figure><img src="assets/gear-par-led.svg" width="320" height="240" loading="lazy" alt="Illustration: PAR LED with stand"><span class="gear-count">4 per side</span><figcaption><b>PAR LED with stand</b><span>Color the stage and the hall.</span></figcaption></figure>
+    <figure><img src="assets/gear-smoke.svg" width="320" height="240" loading="lazy" alt="Illustration: Smoke machine"><span class="gear-count">× 1</span><figcaption><b>Smoke machine</b><span>Makes the light beams visible.</span></figcaption></figure>
+   </div>
+  </div>
+ </details>
+ <details class="catering-choice" name="sound-set" data-set="b">
+  <summary>
+   <span>
+    <span class="choice-name">Set B</span>
+    <span class="choice-sub">4 moving heads · 2 speakers and 2 bass · 2 mics</span>
+    <span class="choice-price">₱10,000</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <div class="gear">
+    <figure><img src="assets/gear-moving-head.svg" width="320" height="240" loading="lazy" alt="Illustration: Moving head beam 280 / 230"><span class="gear-count">× 4</span><figcaption><b>Moving head beam 280 / 230</b><span>Strong light beams that move and change color. The number is the lamp power.</span></figcaption></figure>
+    <figure><img src="assets/gear-speaker.svg" width="320" height="240" loading="lazy" alt="Illustration: Powered speaker"><span class="gear-count">× 2</span><figcaption><b>Powered speaker</b><span>For music and voice.</span></figcaption></figure>
+    <figure><img src="assets/gear-bass.svg" width="320" height="240" loading="lazy" alt="Illustration: Passive bass"><span class="gear-count">× 2</span><figcaption><b>Passive bass</b><span>Deep, strong bass for dancing.</span></figcaption></figure>
+    <figure><img src="assets/gear-mic.svg" width="320" height="240" loading="lazy" alt="Illustration: Wireless mic"><span class="gear-count">× 2</span><figcaption><b>Wireless mic</b><span>For the host, speeches, and singing.</span></figcaption></figure>
+    <figure><img src="assets/gear-backdrop-light.svg" width="320" height="240" loading="lazy" alt="Illustration: Slim backdrop lights"><span class="gear-count">× 14</span><figcaption><b>Slim backdrop lights</b><span>Color the backdrop from below.</span></figcaption></figure>
+    <figure><img src="assets/gear-par-led.svg" width="320" height="240" loading="lazy" alt="Illustration: PAR LED with stand"><span class="gear-count">4 per side</span><figcaption><b>PAR LED with stand</b><span>Color the stage and the hall.</span></figcaption></figure>
+    <figure><img src="assets/gear-smoke.svg" width="320" height="240" loading="lazy" alt="Illustration: Smoke machine"><span class="gear-count">× 1</span><figcaption><b>Smoke machine</b><span>Makes the light beams visible.</span></figcaption></figure>
+   </div>
+  </div>
+ </details>
+ <details class="catering-choice" name="sound-set" data-set="c">
+  <summary>
+   <span>
+    <span class="choice-name">Set C</span>
+    <span class="choice-sub">6 moving heads · 4 speakers and 4 bass · 4 mics · Haze</span>
+    <span class="choice-price">₱15,000</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <div class="gear">
+    <figure><img src="assets/gear-moving-head.svg" width="320" height="240" loading="lazy" alt="Illustration: Moving head beam 280 / 230 / 300"><span class="gear-count">× 6</span><figcaption><b>Moving head beam 280 / 230 / 300</b><span>Strong light beams that move and change color. The number is the lamp power.</span></figcaption></figure>
+    <figure><img src="assets/gear-speaker.svg" width="320" height="240" loading="lazy" alt="Illustration: Powered speaker"><span class="gear-count">× 4</span><figcaption><b>Powered speaker</b><span>For music and voice.</span></figcaption></figure>
+    <figure><img src="assets/gear-bass.svg" width="320" height="240" loading="lazy" alt="Illustration: Passive bass"><span class="gear-count">× 4</span><figcaption><b>Passive bass</b><span>Deep, strong bass for dancing.</span></figcaption></figure>
+    <figure><img src="assets/gear-mic.svg" width="320" height="240" loading="lazy" alt="Illustration: Wireless mic"><span class="gear-count">× 4</span><figcaption><b>Wireless mic</b><span>For the host, speeches, and singing.</span></figcaption></figure>
+    <figure><img src="assets/gear-backdrop-light.svg" width="320" height="240" loading="lazy" alt="Illustration: Slim backdrop lights"><span class="gear-count">× 14</span><figcaption><b>Slim backdrop lights</b><span>Color the backdrop from below.</span></figcaption></figure>
+    <figure><img src="assets/gear-par-led.svg" width="320" height="240" loading="lazy" alt="Illustration: PAR LED with stand"><span class="gear-count">6 per side</span><figcaption><b>PAR LED with stand</b><span>Color the stage and the hall.</span></figcaption></figure>
+    <figure><img src="assets/gear-smoke.svg" width="320" height="240" loading="lazy" alt="Illustration: Smoke machine"><span class="gear-count">× 1</span><figcaption><b>Smoke machine</b><span>Makes the light beams visible.</span></figcaption></figure>
+    <figure><img src="assets/gear-haze.svg" width="320" height="240" loading="lazy" alt="Illustration: Haze machine"><span class="gear-count">× 1</span><figcaption><b>Haze machine</b><span>Thin mist across the hall.</span></figcaption></figure>
+   </div>
+  </div>
+ </details>
+ <details class="catering-choice" name="sound-set" data-set="addons">
+  <summary>
+   <span>
+    <span class="choice-name">Optional add-ons</span>
+    <span class="choice-sub">Band equipment, fog, sparkular, LED wall, and trusses</span>
+    <span class="choice-price">₱2,000 to ₱20,000 each</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <div class="gear">
+    <figure><img src="assets/gear-band.svg" width="320" height="240" loading="lazy" alt="Illustration: Band equipment"><span class="gear-count">₱7,000</span><figcaption><b>Band equipment</b><span>Keyboard, guitar, and bass amps, monitor speakers, drum set, lyrics and keyboard stands.</span></figcaption></figure>
+    <figure><img src="assets/gear-fog.svg" width="320" height="240" loading="lazy" alt="Illustration: Low-lying fog"><span class="gear-count">₱2,000</span><figcaption><b>Low-lying fog</b><span>Clouds that stay on the floor for the first dance.</span></figcaption></figure>
+    <figure><img src="assets/gear-spark.svg" width="320" height="240" loading="lazy" alt="Illustration: Sparkular machine"><span class="gear-count">₱2,000</span><figcaption><b>Sparkular machine</b><span>Fountain of cold sparks for the entrance or first dance.</span></figcaption></figure>
+    <figure><img src="assets/gear-led-wall.svg" width="320" height="240" loading="lazy" alt="Illustration: LED wall 9 × 12"><span class="gear-count">₱15,000</span><figcaption><b>LED wall 9 × 12</b><span>Big screen for our photos, video, and names.</span></figcaption></figure>
+    <figure><img src="assets/gear-truss.svg" width="320" height="240" loading="lazy" alt="Illustration: Trusses 30 × 40"><span class="gear-count">₱20,000</span><figcaption><b>Trusses 30 × 40</b><span>Metal frame for hanging lights and the LED wall.</span></figcaption></figure>
+   </div>
+  </div>
+ </details>
  <div class="note"><b>Check first:</b> The First Islatel package already includes basic lights and sounds. Ask what is included, and if the ₱8,000 upgrade is enough, before booking a separate set.</div>
- <h4 class="gear-title">What each item looks like</h4>
- <div class="gear">
-  <figure><img src="assets/gear-moving-head.svg" width="320" height="240" loading="lazy" alt="Illustration of Moving head beam 280"><figcaption><b>Moving head beam 280</b>Strong, narrow light beams that move and change color. The number is the lamp power. Higher is usually brighter.</figcaption></figure>
-  <figure><img src="assets/gear-speaker.svg" width="320" height="240" loading="lazy" alt="Illustration of Powered speaker"><figcaption><b>Powered speaker</b>Main speakers for music and voice. The amplifier is built in.</figcaption></figure>
-  <figure><img src="assets/gear-bass.svg" width="320" height="240" loading="lazy" alt="Illustration of Passive bass"><figcaption><b>Passive bass</b>Big speakers for deep, strong bass when dancing.</figcaption></figure>
-  <figure><img src="assets/gear-mic.svg" width="320" height="240" loading="lazy" alt="Illustration of Wireless mic"><figcaption><b>Wireless mic</b>For the host, speeches, and singing.</figcaption></figure>
-  <figure><img src="assets/gear-backdrop-light.svg" width="320" height="240" loading="lazy" alt="Illustration of Slim backdrop lights"><figcaption><b>Slim backdrop lights</b>Small lights that color the backdrop from below.</figcaption></figure>
-  <figure><img src="assets/gear-par-led.svg" width="320" height="240" loading="lazy" alt="Illustration of PAR LED with stand"><figcaption><b>PAR LED with stand</b>Lights on a stand that color the stage and the hall.</figcaption></figure>
-  <figure><img src="assets/gear-smoke.svg" width="320" height="240" loading="lazy" alt="Illustration of Smoke machine"><figcaption><b>Smoke machine</b>Thick smoke that makes the light beams visible.</figcaption></figure>
-  <figure><img src="assets/gear-haze.svg" width="320" height="240" loading="lazy" alt="Illustration of Haze machine"><figcaption><b>Haze machine</b>Thin mist across the hall. Set C only.</figcaption></figure>
-  <figure><img src="assets/gear-band.svg" width="320" height="240" loading="lazy" alt="Illustration of Band equipment"><figcaption><b>Band equipment</b>Amps, drum set, monitors, and stands for a live band.</figcaption></figure>
-  <figure><img src="assets/gear-fog.svg" width="320" height="240" loading="lazy" alt="Illustration of Low-lying fog"><figcaption><b>Low-lying fog</b>Clouds that stay on the floor for the first dance.</figcaption></figure>
-  <figure><img src="assets/gear-spark.svg" width="320" height="240" loading="lazy" alt="Illustration of Sparkular machine"><figcaption><b>Sparkular machine</b>Fountain of cold sparks for the entrance or first dance.</figcaption></figure>
-  <figure><img src="assets/gear-led-wall.svg" width="320" height="240" loading="lazy" alt="Illustration of LED wall"><figcaption><b>LED wall</b>Big screen for our photos, video, and names.</figcaption></figure>
-  <figure><img src="assets/gear-truss.svg" width="320" height="240" loading="lazy" alt="Illustration of Trusses"><figcaption><b>Trusses</b>Metal frame for hanging lights and the LED wall.</figcaption></figure>
- </div>
  <p class="muted">These are illustrations, not the supplier’s actual equipment. Ask Marc for photos of his past setups.</p>
  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> DJ included in the set price, hours covered, transportation and setup, power supply, and availability for the wedding date. Ask the venue if smoke, haze, fog, and sparkular machines are allowed, and if there is a fee for outside lights and sound.</p>
  </div>
@@ -3124,6 +3155,13 @@ function updateTotal() {
 
  // Lights and sound add-ons go on top of a set
  const sound = choiceForm.elements.sound.value;
+ const oldGear = document.getElementById('set-gear');
+ if (oldGear) oldGear.remove();
+ if (sound !== 'none') {
+ const gear = document.querySelector('#sound [data-set="' + sound + '"] .gear').cloneNode(true);
+ gear.id = 'set-gear';
+ choiceForm.querySelector('[name="sound"]:checked').closest('.pick-row').after(gear);
+ }
  Object.keys(FX_PRICES).forEach(fx => {
  const box = choiceForm.elements['fx_' + fx];
  box.disabled = sound === 'none';
@@ -3194,7 +3232,7 @@ function updateTotal() {
  if (photoPkg && boothPhoto.checked) addNote('Two photographers are chosen: Gius Emmanuel and J4C. Remove one if only one is needed.');
  if (styling === 'mmvenue' && mmChurch && mmCoord) addNote('These three cost ₱57,000 separately. Choose the Mama Mia’s bundle for ₱50,000 and save ₱7,000.');
  if (mamaMia || styling === 'mmvenue') addNote('Confirm with the venue if Mama Mia’s is allowed as an outside stylist and if there is a fee.');
- if (sound !== 'none' && venue) addNote((islatel ? 'The First Islatel already includes basic lights and sounds. Check if this set is still needed. ' : '') + 'Ask the venue if outside lights, sound, and smoke are allowed, and if there is a fee.');
+ if (sound !== 'none' && venue) addNote((islatel ? 'The First Islatel already includes basic lights and sounds. Is this set still needed? ' : '') + 'Ask the venue if outside lights, sound, and smoke are allowed.');
  if (sound === 'none' && !islatel && choiceForm.elements.dj.value !== 'none') addNote('The host needs a sound system and microphone. Ask if the venue provides them, or choose a lights and sound set.');
  if (choiceForm.elements.dj.value === 'divine' && choiceForm.elements.coord.value !== 'partybox') addNote('Divine Grace can guide the reception program. Assign ushers or usherettes for the seating plan and guests.');
  if (mamaMia && choiceForm.elements.coord.value === 'partybox') addNote('Mama Mia’s already includes a church coordinator. Check if Party Box is still needed.');
