@@ -829,6 +829,10 @@ th {
 .backup select { margin-top: 4px; }
 @media (max-width: 640px) { .day-legend { grid-template-columns: 1fr; } }
 
+.pick-row.add-on { margin-top: 18px; border-style: dashed; border-color: var(--green); }
+.pick-row.add-on:has(input:disabled) { opacity: 0.55; cursor: default; }
+.wide .pick > .pick-row.add-on { grid-column: 1 / -1; margin-top: 4px; }
+
 /* Slides: one section, or one Choose & Total step, on screen at a time */
 @media screen {
  .off { display: none !important; }
@@ -930,7 +934,7 @@ th {
  padding: 12px 15px; margin: 8px 0; cursor: pointer; font-size: 14.5px;
 }
 .pick-row:has(input:checked) { border-color: var(--green); background: var(--green-bg); }
-.pick-row input[type="radio"] { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--green); }
+.pick-row input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--green); }
 .pick-name { flex: 1; min-width: 0; }
 .pick-name small { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .pick-price { font-weight: 700; white-space: nowrap; }
@@ -1775,8 +1779,8 @@ th {
  <div class="list">
  <button class="item" aria-expanded="false" data-panel="photo" onclick="toggle('photo', this)">
  <span>
- <span class="item-head"><strong>Photography / videography</strong></span>
- <small>Gius Emmanuel Photography · Hair and makeup included</small>
+ <span class="item-head"><strong>Photography / videography / photobooth</strong></span>
+ <small>Gius Emmanuel Photography with makeup · J4C Photobooth with optional photography</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1809,7 +1813,7 @@ th {
  <div class="panel" id="photo">
  <div class="panel-header">
  <h3>Photo / video options</h3>
- <span class="badge option-ready">1 quotation</span>
+ <span class="badge option-ready">2 quotations</span>
  </div>
  <details open class="catering-choice">
   <summary>
@@ -1944,6 +1948,54 @@ th {
    <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> Wedding date availability, transportation fee to Bani and Alaminos, down payment, cancellation terms, and rate for mothers’ and entourage makeup. The contract is emailed after the down payment, so ask for a copy to read first.</p>
   </div>
  </details>
+ <details open class="catering-choice">
+  <summary>
+   <span>
+    <span class="choice-name">Option 2 · J4C Photobooth</span>
+    <span class="choice-sub">Photobooth package · Add event photography for ₱5,000 more</span>
+    <span class="choice-price">₱4,500 to ₱6,000 · With photography, ₱9,500 to ₱11,000</span>
+   </span>
+  </summary>
+  <div class="choice-body">
+   <details class="set-card">
+    <summary>
+     <span><b>Package 1 · Basic</b></span>
+     <span class="set-price"><b>₱4,500</b></span>
+    </summary>
+    <ul class="set-list"><li>2 hours of unlimited service</li><li>4 × 6 photo with photo stand</li><li>One print per session</li><li>Waterproof, non-fading prints</li><li>Custom layout</li><li>Free use of props</li><li>Online gallery on their Facebook page</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Package 2 · Magnetic</b></span>
+     <span class="set-price"><b>₱6,000</b></span>
+    </summary>
+    <ul class="set-list"><li>2 hours of unlimited service</li><li>4 × 6 photo with magnetic sheet</li><li>One print per session</li><li>Waterproof, non-fading prints</li><li>Custom layout</li><li>Free use of props</li><li>Online gallery on their Facebook page</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Package 4 · Photostrip</b></span>
+     <span class="set-price"><b>₱5,000</b></span>
+    </summary>
+    <ul class="set-list"><li>2 hours of unlimited service</li><li>2 × 6 photostrip with photo bookmark</li><li>One print per session</li><li>Waterproof, non-fading prints</li><li>Custom layout</li><li>Free use of props</li><li>Online gallery on their Facebook page</li></ul>
+   </details>
+   <details class="set-card">
+    <summary>
+     <span><b>Package 5 · Photostrip magnet</b></span>
+     <span class="set-price"><b>₱6,000</b></span>
+    </summary>
+    <ul class="set-list"><li>2 hours of unlimited service</li><li>2 × 6 photostrip with magnetic sheet</li><li>One print per session</li><li>Waterproof, non-fading prints</li><li>Custom layout</li><li>Free use of props</li><li>Online gallery on their Facebook page</li></ul>
+   </details>
+   <p style="margin-top:16px;"><b>Add photography — ₱5,000</b></p>
+   <ul>
+    <li>Available only with a photobooth package</li>
+    <li>Coverage from preparation to reception</li>
+    <li>Unlimited shots</li>
+    <li>Soft copy only, through Google Drive or a USB flash drive</li>
+   </ul>
+   <p><b>Not included:</b> Hair and makeup, and video.</p>
+   <p class="muted" style="margin-bottom:0;"><b>To confirm:</b> Date availability, number of photographers, sample wedding photos, if the photos are edited, transportation fee, and who provides the USB.</p>
+  </div>
+ </details>
  </div>
 
  <div class="panel" id="hmua">
@@ -2032,7 +2084,7 @@ th {
  <tr>
  <td><b>Host and photographer</b></td>
  <td><span class="badge option-ready">Options ready</span></td>
- <td>DJ Divine Grace or Mama Mia’s host. Gius Emmanuel for photo and makeup.</td>
+ <td>DJ Divine Grace or Mama Mia’s host. Gius Emmanuel for photo and makeup, or J4C for photobooth and photos.</td>
  </tr>
  <tr>
  <td><b>Budget</b></td>
@@ -2360,7 +2412,7 @@ th {
 
  <fieldset class="pick">
  <legend>Photo and makeup</legend>
- <p class="muted">Packages from Gius Emmanuel Photography</p>
+ <p class="muted">Packages from Gius Emmanuel Photography. For J4C photography, go to the next step.</p>
  <select name="photopkg" aria-label="Gius Emmanuel Photography package">
  <option value="">Not decided yet</option>
  <option value="skip">Not needed</option>
@@ -2388,6 +2440,41 @@ th {
  </optgroup>
  </select>
  <p class="muted" id="photopkg-info">Gius Emmanuel Photography, 2027 rates. Every package includes hair and makeup for the bride and groom.</p>
+ </fieldset>
+
+ <fieldset class="pick">
+ <legend>Photobooth</legend>
+ <p class="muted">Packages from J4C Photobooth, 2 hours each</p>
+ <label class="pick-row">
+ <input type="radio" name="booth" value="none" checked>
+ <span class="pick-name">Not needed<small>No photobooth</small></span>
+ <span class="pick-price">₱0</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="booth" value="basic">
+ <span class="pick-name">J4C Basic photobooth<small>Package 1 · 4 × 6 photo with photo stand</small></span>
+ <span class="pick-price">₱4,500</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="booth" value="magnetic">
+ <span class="pick-name">J4C Magnetic photobooth<small>Package 2 · 4 × 6 photo with magnetic sheet</small></span>
+ <span class="pick-price">₱6,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="booth" value="strip">
+ <span class="pick-name">J4C Photostrip photobooth<small>Package 4 · 2 × 6 photostrip with photo bookmark</small></span>
+ <span class="pick-price">₱5,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="booth" value="stripmagnet">
+ <span class="pick-name">J4C Photostrip magnet photobooth<small>Package 5 · 2 × 6 photostrip with magnetic sheet</small></span>
+ <span class="pick-price">₱6,000</span>
+ </label>
+ <label class="pick-row add-on" id="boothphoto-row">
+ <input type="checkbox" name="boothphoto">
+ <span class="pick-name">Add J4C photography<small>Preparation to reception · Unlimited shots · Soft copy only · No makeup or video</small></span>
+ <span class="pick-price">+ ₱5,000</span>
+ </label>
  </fieldset>
 
  <fieldset class="pick">
@@ -2542,8 +2629,10 @@ const PRICES = {
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000, mmvenue: 30000, mamamia: 50000 },
  churchpkg: { none: 0, mamamia: 15000, skip: 0 },
  dj: { none: 0, divine: 6000, mamamia: 4000 },
+ booth: { none: 0, basic: 4500, magnetic: 6000, strip: 5000, stripmagnet: 6000 },
  coord: { none: 0, partybox: 25000, mamamia: 12000 }
 };
+const BOOTH_PHOTO_PRICE = 5000;
 const PHOTO_PRICES = { intimate: 11000, cherish: 15000, heartfelt: 23000, lumiere: 21000, signature: 25000, timeless: 35000, celestial: 48000, prelude: 19000, reminisce: 23000, keepsake: 29000, classic: 39000, essential: 43000, evermore: 52000, heirloom: 60000 };
 const CHOICE_KEY = 'wedding-choices';
 const choiceForm = document.getElementById('choice-form');
@@ -2606,7 +2695,7 @@ function updateTotal() {
  if (date.value) showDate('Wedding date', date.value);
  if (backup.value) showDate('Backup date', backup.value);
  showDayInfo(choiceForm.querySelector('input[name="date"]:checked'));
- const SKIPPED = { styling: 'Reception styling', churchpkg: 'Church styling', dj: 'DJ / host', coord: 'Coordinator' };
+ const SKIPPED = { styling: 'Reception styling', churchpkg: 'Church styling', dj: 'DJ / host', booth: 'Photobooth', coord: 'Coordinator' };
  const addNote = text => {
  const p = document.createElement('p');
  p.className = 'result-warn';
@@ -2659,6 +2748,12 @@ function updateTotal() {
  document.getElementById('churchstyle-cost').hidden = mamaMia || churchpkg.value !== 'none';
 
 
+ // J4C photography is only sold on top of a photobooth package
+ const boothPhoto = choiceForm.elements.boothphoto;
+ boothPhoto.disabled = choiceForm.elements.booth.value === 'none';
+ if (boothPhoto.disabled) boothPhoto.checked = false;
+ if (boothPhoto.checked) addLine('J4C photography add-on', BOOTH_PHOTO_PRICE);
+
  const photo = choiceForm.elements.photopkg;
   const photoPkg = photo.value === 'skip' ? '' : photo.value;
  const photoSkipped = photo.value === 'skip';
@@ -2669,8 +2764,8 @@ function updateTotal() {
  if (photoPkg) addLine('Gius Emmanuel Photography · ' + photoOption.textContent.split(' · ')[0], PHOTO_PRICES[photoPkg]);
  document.getElementById('hmua-label').textContent = photoPkg ? 'Extra makeup: mothers and entourage' : 'Hair and makeup';
  if (photoPkg) addIncluded('Hair and makeup, bride and groom');
- document.getElementById('photo-cost').hidden = !!photo.value;
- if (photoSkipped) addSkipped('Photo / video');
+ document.getElementById('photo-cost').hidden = !!photo.value || boothPhoto.checked;
+ if (photoSkipped && !boothPhoto.checked) addSkipped('Photo / video');
  document.getElementById('photo-fare').hidden = !photoPkg;
 
  document.getElementById('set-choice').hidden = !islatel;
@@ -2691,6 +2786,7 @@ function updateTotal() {
  if (!venue) addNote('Choose a venue to complete the total.');
  if (islatel && !feno) addNote('Choose a Feno catering set to complete the total.');
  if (missing.length) addNote('No price yet: ' + missing.join(', ') + '.');
+ if (photoPkg && boothPhoto.checked) addNote('Two photographers are chosen: Gius Emmanuel and J4C. Remove one if only one is needed.');
  if (styling === 'mmvenue' && mmChurch && mmCoord) addNote('These three cost ₱57,000 separately. Choose the Mama Mia’s bundle for ₱50,000 and save ₱7,000.');
  if (mamaMia || styling === 'mmvenue') addNote('Confirm with the venue if Mama Mia’s is allowed as an outside stylist and if there is a fee.');
  if (mamaMia && choiceForm.elements.coord.value === 'partybox') addNote('Mama Mia’s already includes a church coordinator. Check if Party Box is still needed.');
