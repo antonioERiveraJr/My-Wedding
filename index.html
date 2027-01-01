@@ -840,6 +840,18 @@ th {
 .lechon small { display: block; margin-bottom: 6px; font-weight: 400; font-size: 13px; color: var(--green); }
 .wide #islatel-addons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wide #islatel-addons .lechon { margin-top: 6px; }
+.gear-title { margin: 20px 0 10px; }
+.gear { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 14px 12px; }
+.gear figure { margin: 0; }
+.gear img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.gear figcaption { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.gear b { display: block; color: var(--ink); }
+.wide #sound-choice .pick-photo { order: -1; width: 100%; height: 74px; }
+.sub-pick { margin: 14px 0 8px; font-size: 14px; }
+.pick-row.fx:has(input:disabled) { opacity: 0.55; }
+.wide #sound-choice { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+.wide #sound-choice > .pick-row { grid-column: span 5; }
+.wide #sound-choice > .pick-row.fx { grid-column: span 4; }
 .wide .lechon select { padding: 8px; }
 
 .souvenirs { display: grid; gap: 12px; }
@@ -898,7 +910,8 @@ th {
  .wide .sub { max-width: none; }
  .wide .meta { margin-top: 12px; }
  .wide #decisions td:first-child { white-space: nowrap; }
- .wide #decisions td { padding-top: 5px; padding-bottom: 5px; }
+ .wide #decisions td { padding-top: 4px; padding-bottom: 4px; }
+ .wide #decisions .note { margin-top: 10px; padding-top: 8px; padding-bottom: 8px; }
  .wide td, .wide th { padding: 6px 14px; }
  /* an opened item takes the whole slide */
  .wide .slide:has(.panel.open) > :is(.kicker, h2, p, .note), .wide .list:has(.panel.open) > .item[aria-expanded="false"] { display: none; }
@@ -934,9 +947,9 @@ th {
  .wide .backup { padding: 0; }
  .wide .backup select { padding: 8px 12px; }
  .wide .day-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; }
- .wide .result { margin-top: 8px; padding: 14px 22px; }
+ .wide .result { margin-top: 6px; padding: 8px 20px; }
  .wide #result-lines { columns: 3; column-gap: 30px; }
- .wide .result-warn { margin-top: 5px; break-inside: avoid; }
+ .wide .result-warn { margin-top: 4px; line-height: 1.4; break-inside: avoid; }
  .wide #result-notes { columns: 2; column-gap: 30px; }
  .wide .result-line { break-inside: avoid; padding: 3px 0; }
  .wide .pager { grid-template-columns: auto auto minmax(0, 1fr) minmax(230px, auto); padding: 8px 20px; }
@@ -1336,7 +1349,7 @@ th {
   <p><b>Bundle:</b> ₱50,000 for venue styling, church styling, and church coordinator. Booked separately they cost ₱57,000, so the bundle saves ₱7,000.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Availability for the wedding date, number of flower arrangements and hours covered, transportation fee to Bani and Alaminos, setup and removal, and payment terms.</p>
  </div>
- <p><b>Do we still need a reception coordinator?</b> Maybe not a paid one. DJ Divine Grace can guide the program flow with the suppliers. Family and friends must handle the seating plan, guests, and supplier arrivals and setup.</p>
+ <p><b>Do we still need a reception coordinator?</b> Maybe not a paid one. Divine Grace can guide the program flow with the suppliers. Family and friends must handle the seating plan, guests, and supplier arrivals and setup.</p>
  <p class="muted" style="margin-bottom:0;">We can compare a church-only coordinator versus one on-the-day coordination team covering both Bani Church and the reception venue.</p>
  </div>
 
@@ -1389,10 +1402,21 @@ th {
  <button class="item" aria-expanded="false" data-panel="host" onclick="toggle('host', this)">
  <span>
  <span class="item-head">
- <strong>DJ / Reception Host</strong>
+ <strong>Reception host</strong>
  <span class="badge option-ready">2 options</span>
  </span>
- <small>DJ Divine Grace, ₱6,000 · Mama Mia’s traditional host, ₱4,000 plus transportation</small>
+ <small>Divine Grace, ₱6,000 · Mama Mia’s traditional host, ₱4,000 plus transportation</small>
+ </span>
+ <span class="arrow">＋</span>
+ </button>
+
+ <button class="item" aria-expanded="false" data-panel="sound" onclick="toggle('sound', this)">
+ <span>
+ <span class="item-head">
+ <strong>Lights, sound, and DJ</strong>
+ <span class="badge option-ready">3 sets</span>
+ </span>
+ <small>Marc Apelado · Set A ₱8,000, Set B ₱10,000, Set C ₱15,000, plus optional add-ons</small>
  </span>
  <span class="arrow">＋</span>
  </button>
@@ -1829,17 +1853,17 @@ th {
 
  <div class="panel" id="host">
  <div class="panel-header">
- <h3>DJ / Reception Host Options</h3>
+ <h3>Reception host options</h3>
  <span class="badge option-ready">2 options added</span>
  </div>
  <div class="option">
-  <b>Option 1 · DJ Divine Grace</b>
+  <b>Option 1 · Divine Grace</b>
   <div class="venue-price">₱6,000</div>
-  <p><b>Supplier category:</b> DJ / reception host (emcee).</p>
+  <p><b>Supplier category:</b> Reception host (emcee) only. Lights, sound, and DJ are separate.</p>
   <p><b>Transportation:</b> No additional transportation fee — supplier is near the venue.</p>
   <p><b>Can also help with:</b> Coordinating the program flow with the other suppliers while hosting.</p>
   <p><b>We need to provide:</b> Ushers or usherettes from family and friends. With 100 guests and a seating plan, she cannot host and seat guests at the same time.</p>
-  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Whether the ₱6,000 covers DJ performance and hosting together, program coverage/duration, sound equipment, music requests, and availability for the wedding date.</p>
+  <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Hours covered, whether the program flow help is included in the ₱6,000, and availability for the wedding date.</p>
  </div>
  <div class="option">
   <b>Option 2 · Mama Mia’s traditional host</b>
@@ -1848,6 +1872,78 @@ th {
   <p><b>Transportation:</b> Additional ₱500 to ₱1,000. Our total uses ₱1,000 to be safe.</p>
   <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> Program coverage and hours, language used, whether music and sound equipment are included, exact transportation fee, and availability for the wedding date.</p>
  </div>
+ </div>
+
+ <div class="panel" id="sound">
+ <div class="panel-header">
+ <h3>Lights, sound, and DJ</h3>
+ <span class="badge option-ready">Marc Apelado</span>
+ </div>
+ <div class="option">
+  <b>Set A</b>
+  <div class="venue-price">₱8,000</div>
+  <ul>
+   <li>2 moving head beam 280</li>
+   <li>2 powered speakers and 2 passive bass</li>
+   <li>2 wireless mics</li>
+   <li>10 slim backdrop lights</li>
+   <li>4 PAR LED with stand per side</li>
+   <li>1 smoke machine</li>
+  </ul>
+ </div>
+ <div class="option">
+  <b>Set B</b>
+  <div class="venue-price">₱10,000</div>
+  <ul>
+   <li>4 moving head beam 280 / 230</li>
+   <li>2 powered speakers and 2 passive bass</li>
+   <li>2 wireless mics</li>
+   <li>14 slim backdrop lights</li>
+   <li>4 PAR LED with stand per side</li>
+   <li>1 smoke machine</li>
+  </ul>
+ </div>
+ <div class="option">
+  <b>Set C</b>
+  <div class="venue-price">₱15,000</div>
+  <ul>
+   <li>6 moving head beam 280 / 230 / 300</li>
+   <li>4 powered speakers and 4 passive bass</li>
+   <li>4 wireless mics</li>
+   <li>14 slim backdrop lights</li>
+   <li>6 PAR LED with stand per side</li>
+   <li>1 smoke machine and 1 haze machine</li>
+  </ul>
+ </div>
+ <div class="option">
+  <b>Optional add-ons</b>
+  <ul>
+   <li>Band equipment — ₱7,000. Keyboard, guitar, and bass amps, monitor speakers, drum set, lyrics and keyboard stands</li>
+   <li>Low-lying fog — ₱2,000</li>
+   <li>Sparkular machine — ₱2,000</li>
+   <li>LED wall 9 × 12 — ₱15,000</li>
+   <li>Trusses 30 × 40 — ₱20,000</li>
+  </ul>
+ </div>
+ <div class="note"><b>Check first:</b> The First Islatel package already includes basic lights and sounds. Ask what is included, and if the ₱8,000 upgrade is enough, before booking a separate set.</div>
+ <h4 class="gear-title">What each item looks like</h4>
+ <div class="gear">
+  <figure><img src="assets/gear-moving-head.svg" width="320" height="240" loading="lazy" alt="Illustration of Moving head beam 280"><figcaption><b>Moving head beam 280</b>Strong, narrow light beams that move and change color. The number is the lamp power. Higher is usually brighter.</figcaption></figure>
+  <figure><img src="assets/gear-speaker.svg" width="320" height="240" loading="lazy" alt="Illustration of Powered speaker"><figcaption><b>Powered speaker</b>Main speakers for music and voice. The amplifier is built in.</figcaption></figure>
+  <figure><img src="assets/gear-bass.svg" width="320" height="240" loading="lazy" alt="Illustration of Passive bass"><figcaption><b>Passive bass</b>Big speakers for deep, strong bass when dancing.</figcaption></figure>
+  <figure><img src="assets/gear-mic.svg" width="320" height="240" loading="lazy" alt="Illustration of Wireless mic"><figcaption><b>Wireless mic</b>For the host, speeches, and singing.</figcaption></figure>
+  <figure><img src="assets/gear-backdrop-light.svg" width="320" height="240" loading="lazy" alt="Illustration of Slim backdrop lights"><figcaption><b>Slim backdrop lights</b>Small lights that color the backdrop from below.</figcaption></figure>
+  <figure><img src="assets/gear-par-led.svg" width="320" height="240" loading="lazy" alt="Illustration of PAR LED with stand"><figcaption><b>PAR LED with stand</b>Lights on a stand that color the stage and the hall.</figcaption></figure>
+  <figure><img src="assets/gear-smoke.svg" width="320" height="240" loading="lazy" alt="Illustration of Smoke machine"><figcaption><b>Smoke machine</b>Thick smoke that makes the light beams visible.</figcaption></figure>
+  <figure><img src="assets/gear-haze.svg" width="320" height="240" loading="lazy" alt="Illustration of Haze machine"><figcaption><b>Haze machine</b>Thin mist across the hall. Set C only.</figcaption></figure>
+  <figure><img src="assets/gear-band.svg" width="320" height="240" loading="lazy" alt="Illustration of Band equipment"><figcaption><b>Band equipment</b>Amps, drum set, monitors, and stands for a live band.</figcaption></figure>
+  <figure><img src="assets/gear-fog.svg" width="320" height="240" loading="lazy" alt="Illustration of Low-lying fog"><figcaption><b>Low-lying fog</b>Clouds that stay on the floor for the first dance.</figcaption></figure>
+  <figure><img src="assets/gear-spark.svg" width="320" height="240" loading="lazy" alt="Illustration of Sparkular machine"><figcaption><b>Sparkular machine</b>Fountain of cold sparks for the entrance or first dance.</figcaption></figure>
+  <figure><img src="assets/gear-led-wall.svg" width="320" height="240" loading="lazy" alt="Illustration of LED wall"><figcaption><b>LED wall</b>Big screen for our photos, video, and names.</figcaption></figure>
+  <figure><img src="assets/gear-truss.svg" width="320" height="240" loading="lazy" alt="Illustration of Trusses"><figcaption><b>Trusses</b>Metal frame for hanging lights and the LED wall.</figcaption></figure>
+ </div>
+ <p class="muted">These are illustrations, not the supplier’s actual equipment. Ask Marc for photos of his past setups.</p>
+ <p class="muted" style="margin-bottom:0;"><b>To confirm before booking:</b> DJ included in the set price, hours covered, transportation and setup, power supply, and availability for the wedding date. Ask the venue if smoke, haze, fog, and sparkular machines are allowed, and if there is a fee for outside lights and sound.</p>
  </div>
 
  <div class="footer">
@@ -2188,9 +2284,9 @@ th {
  <td>Mama Mia’s, The First Islatel, or Party Box.</td>
  </tr>
  <tr>
- <td><b>Host and photographer</b></td>
+ <td><b>Host, DJ, and photos</b></td>
  <td><span class="badge option-ready">Options ready</span></td>
- <td>DJ Divine Grace or Mama Mia’s host. Gius Emmanuel for photo and makeup, or J4C for photos.</td>
+ <td>Divine Grace or Mama Mia’s host. Marc Apelado for DJ. Gius Emmanuel or J4C for photos.</td>
  </tr>
  <tr>
  <td><b>Theme colors</b></td>
@@ -2545,21 +2641,77 @@ th {
  </fieldset>
 
  <fieldset class="pick">
- <legend>Host or DJ</legend>
+ <legend>Host</legend>
  <label class="pick-row">
  <input type="radio" name="dj" value="none" checked>
- <span class="pick-name">Not needed<small>No DJ or host, simple meal only</small></span>
+ <span class="pick-name">Not needed<small>No host, simple meal only</small></span>
  <span class="pick-price">₱0</span>
  </label>
  <label class="pick-row">
  <input type="radio" name="dj" value="divine">
- <span class="pick-name">DJ Divine Grace<small>Also guides the program flow · We assign ushers for seating · No transportation fee</small></span>
+ <span class="pick-name">Divine Grace<small>Also guides the program flow · We assign ushers for seating · No transportation fee</small></span>
  <span class="pick-price">₱6,000</span>
  </label>
  <label class="pick-row">
  <input type="radio" name="dj" value="mamamia">
  <span class="pick-name">Mama Mia’s traditional host<small>Host only · Plus ₱500 to ₱1,000 transportation</small></span>
  <span class="pick-price">₱4,000</span>
+ </label>
+ </fieldset>
+
+ <fieldset class="pick" id="sound-choice">
+ <legend>Lights, sound, and DJ</legend>
+ <p class="muted">Marc Apelado. Every set has a smoke machine and PAR LED lights.</p>
+ <label class="pick-row">
+ <input type="radio" name="sound" value="none" checked>
+ <span class="pick-name">Not needed<small>No lights, sound, or DJ</small></span>
+ <span class="pick-price">₱0</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="sound" value="a">
+ <span class="pick-name">Marc Apelado Set A<small>2 moving heads · 2 speakers + 2 bass · 2 mics · 10 backdrop lights</small></span>
+ <span class="pick-price">₱8,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="sound" value="b">
+ <span class="pick-name">Marc Apelado Set B<small>4 moving heads · 2 speakers + 2 bass · 2 mics · 14 backdrop lights</small></span>
+ <span class="pick-price">₱10,000</span>
+ </label>
+ <label class="pick-row">
+ <input type="radio" name="sound" value="c">
+ <span class="pick-name">Marc Apelado Set C<small>6 moving heads · 4 speakers + 4 bass · 4 mics · 14 backdrop lights · Haze</small></span>
+ <span class="pick-price">₱15,000</span>
+ </label>
+ <p class="sub-pick"><b>Add-ons</b> · Choose a set first</p>
+ <label class="pick-row fx">
+ <input type="checkbox" name="fx_band">
+ <img class="pick-photo" src="assets/gear-band.svg" alt="">
+ <span class="pick-name">Band equipment<small>For a live band</small></span>
+ <span class="pick-price">+ ₱7,000</span>
+ </label>
+ <label class="pick-row fx">
+ <input type="checkbox" name="fx_fog">
+ <img class="pick-photo" src="assets/gear-fog.svg" alt="">
+ <span class="pick-name">Low-lying fog<small>Clouds on the floor for the first dance</small></span>
+ <span class="pick-price">+ ₱2,000</span>
+ </label>
+ <label class="pick-row fx">
+ <input type="checkbox" name="fx_spark">
+ <img class="pick-photo" src="assets/gear-spark.svg" alt="">
+ <span class="pick-name">Sparkular machine<small>Cold sparks · Ask the venue first</small></span>
+ <span class="pick-price">+ ₱2,000</span>
+ </label>
+ <label class="pick-row fx">
+ <input type="checkbox" name="fx_led">
+ <img class="pick-photo" src="assets/gear-led-wall.svg" alt="">
+ <span class="pick-name">LED wall 9 × 12<small>Big screen for photos and video</small></span>
+ <span class="pick-price">+ ₱15,000</span>
+ </label>
+ <label class="pick-row fx">
+ <input type="checkbox" name="fx_truss">
+ <img class="pick-photo" src="assets/gear-truss.svg" alt="">
+ <span class="pick-name">Trusses 30 × 40<small>Frame for hanging lights</small></span>
+ <span class="pick-price">+ ₱20,000</span>
  </label>
  </fieldset>
 
@@ -2837,10 +2989,12 @@ const PRICES = {
  styling: { none: 0, basic: 30000, premium: 50000, b8: 12000, b12: 15000, b18: 15000, mmvenue: 30000, mamamia: 50000 },
  churchpkg: { none: 0, mamamia: 15000, skip: 0 },
  dj: { none: 0, divine: 6000, mamamia: 4000 },
+ sound: { none: 0, a: 8000, b: 10000, c: 15000 },
  booth: { none: 0, basic: 4500, magnetic: 6000, strip: 5000, stripmagnet: 6000 },
  coord: { none: 0, partybox: 25000, mamamia: 12000 }
 };
 const BOOTH_PHOTO_PRICE = 5000;
+const FX_PRICES = { band: ['Band equipment', 7000], fog: ['Low-lying fog', 2000], spark: ['Sparkular machine', 2000], led: ['LED wall 9 × 12', 15000], truss: ['Trusses 30 × 40', 20000] };
 const BAR_PRICES = { salad: ['Salad bar', 8000], juice: ['Juice bar', 8000], grazing: ['Grazing table', 12000], mobile: ['Mobile bar', 14000] };
 const PHOTO_PRICES = { intimate: 11000, cherish: 15000, heartfelt: 23000, lumiere: 21000, signature: 25000, timeless: 35000, celestial: 48000, prelude: 19000, reminisce: 23000, keepsake: 29000, classic: 39000, essential: 43000, evermore: 52000, heirloom: 60000 };
 const CHOICE_KEY = 'wedding-choices';
@@ -2910,7 +3064,7 @@ function updateTotal() {
  if (date.value) showDate('Wedding date', date.value);
  if (backup.value) showDate('Backup date', backup.value);
  showDayInfo(choiceForm.querySelector('input[name="date"]:checked'));
- const SKIPPED = { styling: 'Reception styling', churchpkg: 'Church styling', dj: 'DJ / host', booth: 'Photobooth', coord: 'Coordinator' };
+ const SKIPPED = { styling: 'Reception styling', churchpkg: 'Church styling', dj: 'Host', sound: 'Lights, sound, and DJ', booth: 'Photobooth', coord: 'Coordinator' };
  const addNote = text => {
  const p = document.createElement('p');
  p.className = 'result-warn';
@@ -2967,6 +3121,15 @@ function updateTotal() {
  const mmCoord = choiceForm.elements.coord.value === 'mamamia';
  document.getElementById('churchstyle-cost').hidden = mamaMia || churchpkg.value !== 'none';
 
+
+ // Lights and sound add-ons go on top of a set
+ const sound = choiceForm.elements.sound.value;
+ Object.keys(FX_PRICES).forEach(fx => {
+ const box = choiceForm.elements['fx_' + fx];
+ box.disabled = sound === 'none';
+ if (box.disabled) box.checked = false;
+ if (box.checked) addLine('Marc Apelado · ' + FX_PRICES[fx][0], FX_PRICES[fx][1]);
+ });
 
  // J4C photography is only sold on top of a photobooth package
  const boothPhoto = choiceForm.elements.boothphoto;
@@ -3031,7 +3194,9 @@ function updateTotal() {
  if (photoPkg && boothPhoto.checked) addNote('Two photographers are chosen: Gius Emmanuel and J4C. Remove one if only one is needed.');
  if (styling === 'mmvenue' && mmChurch && mmCoord) addNote('These three cost ₱57,000 separately. Choose the Mama Mia’s bundle for ₱50,000 and save ₱7,000.');
  if (mamaMia || styling === 'mmvenue') addNote('Confirm with the venue if Mama Mia’s is allowed as an outside stylist and if there is a fee.');
- if (choiceForm.elements.dj.value === 'divine' && choiceForm.elements.coord.value !== 'partybox') addNote('DJ Divine Grace can guide the reception program. Assign ushers or usherettes for the seating plan and guests.');
+ if (sound !== 'none' && venue) addNote((islatel ? 'The First Islatel already includes basic lights and sounds. Check if this set is still needed. ' : '') + 'Ask the venue if outside lights, sound, and smoke are allowed, and if there is a fee.');
+ if (sound === 'none' && !islatel && choiceForm.elements.dj.value !== 'none') addNote('The host needs a sound system and microphone. Ask if the venue provides them, or choose a lights and sound set.');
+ if (choiceForm.elements.dj.value === 'divine' && choiceForm.elements.coord.value !== 'partybox') addNote('Divine Grace can guide the reception program. Assign ushers or usherettes for the seating plan and guests.');
  if (mamaMia && choiceForm.elements.coord.value === 'partybox') addNote('Mama Mia’s already includes a church coordinator. Check if Party Box is still needed.');
  if (venue && !islatel && styling !== 'none' && !mamaMia && styling !== 'mmvenue') addNote('This styling quote is from The First Islatel. Confirm if they can style another venue and at what price.');
  document.getElementById('result-label').textContent = !venue || (islatel && !feno) || missing.length ? 'Total so far' : 'Total';
